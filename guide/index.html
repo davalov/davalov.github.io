@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Новогодний гайд по интерактивам Паши Давалова: для детей и взрослых, с механиками. Забирай всё по подписке за 3490 ₽">
+<title>Гайд по интерактивам Давалова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Caveat:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Composition after the chosen reference: red poster over a festive photo, spruce garland seams,
+   crumpled paper sections with polaroids on a string, a dark-green "map" with torn paper notes. */
+:root{--red:#A61C24;--red-deep:#7E1219;--green:#1F3D2D;--green-2:#2C5A40;--btn:#2F6B45;--paper:#F4EEE6;--ink:#2B1B1B;--ink-2:#5A4646;--cream:#FBF4E8;--gold:#E7C77F;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--green);color:var(--ink);font:400 16px/1.6 Manrope,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+figure{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));position:relative}
+h1,h2,h3{font-family:Forum,"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0;text-wrap:balance;letter-spacing:.01em}
+.up{text-transform:uppercase}
+.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;padding:15px 26px;border-radius:8px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.green{background:var(--btn);color:#fff;box-shadow:0 14px 28px -14px rgba(0,0,0,.6)}
+.btn.cream{background:var(--cream);color:var(--red-deep)}
+.sticker{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+
+/* torn edges: top edge of a section is ripped */
+.torn{position:relative;margin-top:-26px;padding-top:26px;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='26' viewBox='0 0 300 26'%3E%3Cpath d='M0 26V14l9-5 7 6 11-9 8 7 10-8 9 6 12-6 6 8 13-10 9 9 10-5 8 6 12-9 7 7 11-6 9 8 10-10 12 9 6-5 13 7 9-8 11 9 8-6 10 5 12-8 9 6 6 7V26z'/%3E%3C/svg%3E") top left/300px 26px repeat-x,linear-gradient(#000,#000) 0 25px/100% calc(100% - 25px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='26' viewBox='0 0 300 26'%3E%3Cpath d='M0 26V14l9-5 7 6 11-9 8 7 10-8 9 6 12-6 6 8 13-10 9 9 10-5 8 6 12-9 7 7 11-6 9 8 10-10 12 9 6-5 13 7 9-8 11 9 8-6 10 5 12-8 9 6 6 7V26z'/%3E%3C/svg%3E") top left/300px 26px repeat-x,linear-gradient(#000,#000) 0 25px/100% calc(100% - 25px) no-repeat}
+.paper{background:var(--paper) url(a/paper.webp) center/900px auto repeat;color:var(--ink)}
+.garland{position:relative;z-index:5;height:clamp(70px,9vw,120px);margin:-48px 0 -40px;background:url(a/garland.webp) center/auto 100% repeat-x;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));pointer-events:none}
+
+/* HERO */
+.hero{position:relative;background:#2a1612 url(a/hall.webp) center/cover;padding:26px 0 120px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,8,.72),rgba(20,10,8,.25) 55%,rgba(20,10,8,.35))}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--cream);position:relative;z-index:2}
+.logo{font-family:Forum,serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.top nav{display:flex;gap:22px;font-size:13px;font-weight:600}
+.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:end;margin-top:40px}
+.env-col{position:relative;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:18px}
+.env-col .env{position:relative;width:min(250px,60vw);transform:rotate(-8deg);filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.env-col p{margin:0;color:var(--cream);font-size:15px;max-width:300px;opacity:.9}
+.poster{position:relative;background:var(--red);color:var(--cream);padding:42px 40px 40px;min-height:540px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+.poster h1{font-size:clamp(38px,5.2vw,64px);line-height:1;text-transform:uppercase;max-width:9.5em}
+.poster .sub{margin:16px 0 0;font-size:16px;max-width:min(300px,52%);opacity:.92}
+.poster .pnote{position:relative;display:inline-block;margin:22px 0 0;transform:rotate(-5deg);font-size:28px;line-height:1.05;color:var(--cream);max-width:46%}
+.poster .tree{left:auto;right:42%;bottom:-50px;width:21%}
+.poster .pasha{right:-4%;bottom:-70px;width:44%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.poster .stars{position:absolute;left:8%;bottom:60px;color:var(--gold);font-size:22px;letter-spacing:12px;transform:rotate(-12deg)}
+
+/* INTRO paper */
+.intro{padding-block:90px 60px}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.intro h2{font-size:clamp(30px,4.4vw,50px);line-height:1.02;color:var(--green-2);text-transform:uppercase}
+.intro p{margin:0;color:var(--ink-2);max-width:460px}
+.intro .ball{right:1%;top:-34px;width:80px}
+.line{position:relative;margin-top:50px}
+.line svg{position:absolute;left:0;right:0;top:0;width:100%;height:80px;overflow:visible}
+.pols{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding-top:24px}
+.pol{position:relative;background:#fff;padding:10px 10px 0;box-shadow:0 18px 30px -16px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));margin-top:var(--m,0)}
+.pol img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pol figcaption{font-family:Caveat,cursive;font-size:22px;line-height:1.1;text-align:center;padding:10px 4px 12px;color:#3a2a2a}
+.pin{position:absolute;left:50%;top:-16px;width:16px;height:30px;margin-left:-8px;border-radius:3px;background:linear-gradient(90deg,#b72a2a,#d8463f 45%,#9e1f1f);box-shadow:0 2px 3px rgba(0,0,0,.35);z-index:2}
+.pin.g{background:linear-gradient(90deg,#24543a,#3a7a54 45%,#1d4430)}
+.pin::after{content:"";position:absolute;left:3px;right:3px;top:12px;height:3px;background:rgba(255,255,255,.55);border-radius:2px}
+
+/* SOON red */
+.soon{background:var(--red);color:var(--cream);padding-block:90px 80px}
+.soon h2{font-size:clamp(32px,4.6vw,54px);text-transform:uppercase;line-height:1}
+.soon .lead{margin:14px 0 0;opacity:.9;max-width:520px}
+.soon .gift{right:4%;top:40px;width:120px}
+.soon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin-top:44px;align-items:start}
+.note{position:relative;background:#fff;color:var(--ink);padding:30px 28px 28px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55);transform:rotate(var(--r,0deg))}
+.tape{position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(240,226,190,.85);transform:rotate(-3deg);box-shadow:0 2px 3px rgba(0,0,0,.12)}
+.note .lbl{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--green-2);padding:5px 10px;border-radius:4px}
+.note h3{font-size:30px;line-height:1.05;margin:12px 0 8px;color:var(--red-deep)}
+.note p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+.note ul,.note ol{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:8px}
+.note li{font-size:14.5px;color:var(--ink-2);padding-left:20px;position:relative}
+.note li::before{content:"✦";position:absolute;left:0;color:var(--red);font-size:11px;top:2px}
+.note li b{color:var(--ink)}
+.note .promo{font-family:Caveat,cursive;font-size:26px;line-height:1.1;color:var(--red);margin:6px 0 14px}
+.note .btn{padding:12px 20px}
+.nvid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:4px 0 14px;box-shadow:0 10px 18px -10px rgba(0,0,0,.5);background:#1f3d2d}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:18px 4px 18px}
+.duo .pol img{aspect-ratio:1}
+.duo .pol figcaption{font-size:19px;padding:8px 2px 10px}
+.duo .vs{font-size:28px;color:var(--red)}
+.note .small{font-size:13px;color:var(--ink-2);margin-top:8px}
+
+
+/* NEW YEAR block */
+.ny{background:var(--red);color:var(--cream);padding-block:100px 90px}
+.ny .sec-h .hand{color:var(--gold)}
+.ny .gift{right:4%;top:50px;width:110px}
+.nygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 30px;margin-top:50px;align-items:start}
+.nycard{position:relative;background:#fff;color:var(--ink);padding:14px 14px 22px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55);transform:rotate(var(--r,0deg))}
+.nycard .tape{width:90px;margin-left:-45px}
+.nycard img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.nycard .aud{font-family:Caveat,cursive;font-size:22px;color:var(--red);margin:12px 6px 0;line-height:1}
+.nycard h3{font-size:25px;line-height:1.05;color:var(--green);text-transform:uppercase;margin:4px 6px 0}
+.nycard .hook{margin:8px 6px 0;font-size:14.5px;color:var(--ink-2)}
+.nycard .how-t,.nycard .how{margin-left:6px;margin-right:6px}
+.deal{margin-top:60px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:30px;align-items:center;background:var(--cream);color:var(--ink);padding:30px 34px;box-shadow:0 24px 44px -20px rgba(0,0,0,.6);transform:rotate(-.6deg)}
+.deal .hand{font-size:28px;color:var(--red);line-height:1}
+.deal-big{font-family:Forum,serif;font-size:clamp(40px,5vw,58px);line-height:1.05;color:var(--red-deep)}
+.deal-big s{font-size:.5em;color:#9b8c8c;margin-left:8px}
+.deal p{margin:6px 0 0;color:var(--ink-2);font-size:15px}
+.deal p b{color:var(--red)}
+.deal-r{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.deal-r li{padding-left:24px;position:relative;font-size:14.5px;color:var(--ink)}
+.deal-r li::before{content:"✓";position:absolute;left:0;color:var(--btn);font-weight:800}
+@media (max-width:980px){.nygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.deal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.deal .btn{grid-column:1/-1}}
+@media (max-width:620px){.nygrid{grid-template-columns:minmax(0,1fr)}.deal{grid-template-columns:minmax(0,1fr);padding:24px 20px}.ny .gift{width:64px}}
+
+/* KIDS green map */
+.kids{background:var(--green) ;color:var(--cream);padding-block:100px 90px;position:relative}
+.kids::before{content:"";position:absolute;inset:0;opacity:.14;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px) 0 0/34px 34px,radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 2px) 0 0/52px 52px}
+.sec-h{text-align:center;position:relative}
+.sec-h h2{font-size:clamp(34px,5vw,58px);text-transform:uppercase;line-height:1}
+.sec-h p{margin:12px auto 0;max-width:560px;opacity:.85}
+.sec-h .hand{display:block;font-size:30px;color:var(--gold);margin-bottom:4px}
+.kids .hat{left:4%;top:60px;width:96px}
+.trail{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 60px;margin-top:56px}
+.trail::before{content:"";position:absolute;left:50%;top:40px;bottom:40px;border-left:3px dashed rgba(231,199,127,.55)}
+.knote{position:relative;background:#fff;color:var(--ink);padding:22px 22px 22px;box-shadow:0 20px 36px -18px rgba(0,0,0,.6);transform:rotate(var(--r,0deg));clip-path:var(--clip)}
+.trail .knote:nth-child(even){margin-top:90px}
+.knote .head{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:16px;align-items:start}
+.knote .num{font-family:Caveat,cursive;font-size:24px;color:var(--red);line-height:1}
+.knote h3{font-size:26px;line-height:1.05;color:var(--green);text-transform:uppercase;margin-top:4px}
+.knote .hook{margin:8px 0 0;font-size:14.5px;color:var(--ink-2)}
+.knote .ph{background:#fff;padding:6px 6px 0;box-shadow:0 10px 18px -8px rgba(0,0,0,.45);transform:rotate(3deg);margin-top:-6px}
+.knote .ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.knote .ph span{display:block;height:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tg{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#EEE6DA;color:var(--ink-2)}
+.tg.ny{background:var(--red);color:#fff}
+.how-t{font-family:Caveat,cursive;font-size:22px;color:var(--green-2);margin:12px 0 4px}
+.how{margin:0;padding:0;list-style:none;display:grid;gap:7px;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.how li::before{content:counter(s);width:20px;height:20px;border-radius:50%;background:var(--green-2);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.how b{color:var(--ink)}
+
+/* ADULTS paper with strings */
+.adults{padding-block:100px 90px}
+.adults .sec-h h2{color:var(--red-deep)}
+.adults .sec-h p{color:var(--ink-2)}
+.adults .sec-h .hand{color:var(--red)}
+.adults .mic{right:5%;top:50px;width:70px}
+.rows{display:grid;gap:70px;margin-top:40px}
+.row3{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;padding-top:30px}
+.row3>svg{position:absolute;left:-2%;width:104%;top:0;height:60px;overflow:visible;pointer-events:none}
+.acard{position:relative;display:flex;flex-direction:column;gap:12px}
+.acard .pol{--r:0deg}
+.acard:nth-child(3n+2) .pol{--r:2deg;margin-top:18px}
+.acard:nth-child(3n+3) .pol{--r:-1.5deg;margin-top:6px}
+.acard:nth-child(3n+4) .pol{--r:-2deg}
+.acard h3{font-size:25px;line-height:1.05;color:var(--red-deep);text-transform:uppercase;margin-top:6px}
+.acard .hook{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+/* FINAL */
+.final{position:relative;background:#2a1612 url(a/hall.webp) center/cover;padding:110px 0 90px;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:rgba(20,10,8,.55)}
+.fposter{position:relative;z-index:2;background:var(--red);color:var(--cream);max-width:820px;margin:0 auto;padding:50px 46px 46px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.fposter h2{font-size:clamp(34px,5.4vw,62px);line-height:1;text-transform:uppercase}
+.fposter .hand.big{font-size:clamp(34px,5vw,52px);color:var(--gold);display:block;margin-top:6px}
+.fposter p{margin:14px auto 0;max-width:520px;opacity:.9}
+.recap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:26px 0 0;padding:0;list-style:none}
+.recap li{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;margin-top:30px}
+.box{background:#fff;color:var(--ink);padding:20px;transform:rotate(var(--r,0deg));box-shadow:0 14px 26px -14px rgba(0,0,0,.6)}
+.box .l{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.box .b{font-family:Forum,serif;font-size:clamp(36px,5vw,50px);line-height:1.05;margin:6px 0 4px}
+.box.old .b{color:#8d7c7c;text-decoration:line-through;text-decoration-thickness:2px}
+.box.new .b{color:var(--red)}
+.box .b small{font-family:Manrope,sans-serif;font-size:14px;color:var(--ink-2)}
+.box p{margin:0;font-size:13px;color:var(--ink-2)}
+.x8{font-family:Caveat,cursive;font-size:30px;line-height:1;color:var(--gold)}
+.terms{list-style:none;padding:0;margin:26px auto 0;display:grid;gap:6px;max-width:460px;text-align:left}
+.terms li{padding-left:24px;position:relative}
+.terms li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.fposter .btn{margin-top:28px;font-size:17px;padding:18px 34px}
+.fposter .hint{font-size:13px;opacity:.75;margin-top:12px}
+.final .env2{left:4%;top:60px;width:150px;z-index:3;transform:rotate(-10deg)}
+.final .gift2{right:5%;bottom:60px;width:150px;z-index:3;transform:rotate(8deg)}
+
+.fposter{max-width:960px;text-align:center}
+.fposter .kick{display:block;font-size:30px;color:var(--gold);margin-bottom:6px}
+.fposter .fl{font-size:17px;max-width:620px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:40px 0 10px}
+.val{position:relative;background:#fff;color:var(--ink);padding:24px 18px 20px;transform:rotate(var(--r,0deg));box-shadow:0 16px 30px -16px rgba(0,0,0,.6)}
+.val .tape{width:80px;margin-left:-40px}
+.val .v{font-family:Forum,serif;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--red)}
+.val p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+.pay{display:flex;gap:18px;align-items:center;text-align:left;margin:34px auto 0;max-width:720px;background:rgba(0,0,0,.16);padding:18px 22px;border-radius:6px;font-size:15.5px}
+.pay img{width:44px;flex:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.pay b{color:var(--gold)}
+.fh{font-size:clamp(26px,3vw,34px);text-transform:uppercase;margin:40px 0 18px}
+.gets{list-style:none;padding:0;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;max-width:820px;text-align:left}
+.gets li{position:relative;padding-left:30px;font-size:15px;line-height:1.45;opacity:.95}
+.gets li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--cream);color:var(--red);font-weight:800;font-size:12px;display:grid;place-items:center}
+.gets b{color:var(--gold);font-weight:700}
+.steps3{list-style:none;padding:0;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:820px}
+.steps3 li{background:var(--cream);color:var(--ink);padding:18px 14px;font-size:15px;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:8px}
+.steps3 span{font-family:Forum,serif;font-size:34px;line-height:1;color:var(--red)}
+.btn.big{margin-top:34px;font-size:18px;padding:20px 40px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 14px 28px -14px rgba(0,0,0,.6),0 0 0 0 rgba(47,107,69,.55)}50%{box-shadow:0 14px 28px -14px rgba(0,0,0,.6),0 0 0 12px rgba(47,107,69,0)}}
+@media (prefers-reduced-motion:reduce){.btn.big{animation:none}}
+.faq{margin:34px auto 0;max-width:680px;text-align:left;display:grid;gap:8px}
+.faq details{background:rgba(0,0,0,.16);padding:14px 18px;border-radius:6px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none}
+.faq summary::after{content:"+";float:right;color:var(--gold);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:8px 0 0;font-size:14.5px;opacity:.9}
+@media (max-width:780px){.vals,.steps3,.gets{grid-template-columns:minmax(0,1fr)}.vals{gap:26px}}
+
+footer{background:var(--green);color:rgba(251,244,232,.7);text-align:center;font-size:14px;padding:26px 18px 34px}
+footer a{color:var(--cream);font-weight:700}
+
+@media (max-width:980px){
+  .pols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:780px){
+  .top nav{display:none}
+  .hero{padding-bottom:100px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);margin-top:24px;gap:40px}
+  .poster{order:-1;padding:30px 24px 26px;min-height:0}
+  .poster .sub{max-width:62%}
+  .poster .pnote{position:relative;right:auto;top:auto;transform:rotate(-6deg);font-size:24px;margin:16px 0 0 auto;max-width:180px}
+  .poster .pasha{position:relative;right:auto;bottom:auto;width:62%;margin:10px -10px -50px auto;display:block}
+  .poster .tree{width:34%;left:-4%;bottom:-30px}
+  .poster .stars{display:none}
+  .env-col{min-height:0;flex-direction:row;align-items:center}
+  .env-col .env{width:130px;flex:none}
+  .intro-grid,.soon-grid{grid-template-columns:minmax(0,1fr)}
+  .trail{grid-template-columns:minmax(0,1fr);gap:34px}
+  .trail::before{left:24px}
+  .trail .knote:nth-child(even){margin-top:0}
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .fposter{padding:36px 22px 30px}
+  .final .env2,.final .gift2{width:90px}
+  .final .env2{top:30px;left:2%}.final .gift2{bottom:20px;right:2%}
+  .intro .ball,.soon .gift,.kids .hat,.adults .mic{width:64px}
+}
+@media (max-width:560px){
+  .pols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .pol figcaption{font-size:18px}
+  .row3{grid-template-columns:minmax(0,1fr);gap:44px}
+  .row3>svg{display:none}
+  .acard .pin{display:block}
+  .knote .head{grid-template-columns:minmax(0,1fr)}
+  .knote .ph{max-width:78%;margin:4px 0 0 auto}
+  .btn{width:100%}
+  .env-col .btn{width:auto;flex:1}
+}
+
+/* ===== guide v6: mechanics cards, program map, stickers off text ===== */
+.plan{margin-top:80px}
+.plan .sec-h h2{color:var(--green-2)}
+.plan .sec-h p{color:var(--ink-2)}
+.plan .sec-h .hand{color:var(--red)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:34px}
+.pcol{background:#fff;padding:26px 26px 22px;box-shadow:0 18px 32px -18px rgba(0,0,0,.4)}
+.pcol:nth-child(1){transform:rotate(-.6deg)}.pcol:nth-child(2){transform:rotate(.6deg)}
+.pcol h3{font-size:30px;text-transform:uppercase;color:var(--red-deep);margin-bottom:14px}
+.pcol ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pcol li{position:relative;padding-left:44px;min-height:32px}
+.pcol .step{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--green-2);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.pcol b{display:block;font-family:Caveat,cursive;font-size:24px;line-height:1.1;color:var(--green-2);margin-bottom:4px}
+.pcol a{display:table;margin:3px 0;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px dashed rgba(166,28,36,.5)}
+.pcol a:hover{color:var(--red)}
+
+.mcard{position:relative;background:#fff;color:var(--ink);box-shadow:0 22px 40px -18px rgba(0,0,0,.55);transform:rotate(var(--r,0deg));display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;padding:18px;align-items:start;scroll-margin-top:30px}
+.mcard .tape{width:90px;margin-left:-45px}
+.mcard .cov{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.mbody{min-width:0}
+.mbody h3{font-size:28px;line-height:1.02;color:var(--green);text-transform:uppercase;margin:8px 0 10px}
+.mbody .tags{margin-top:0}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.meta div{background:#F5EFE6;padding:8px 10px;border-radius:4px}
+.meta dt{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.meta dd{margin:2px 0 0;font-size:13px;line-height:1.3;color:var(--ink)}
+.mbody .how li{font-size:14.5px}
+.tip{margin:14px 0 0;padding:10px 14px;background:#FFF6D9;border-left:3px solid var(--gold);font-size:14px;color:var(--ink);line-height:1.45}
+.tip span{font-family:Caveat,cursive;font-size:21px;color:var(--red);margin-right:4px}
+.nygrid{grid-template-columns:minmax(0,1fr)!important;gap:44px!important}
+.nygrid .mcard{padding:22px}
+/* kids: full-width notes down the trail */
+.trail{grid-template-columns:minmax(0,1fr)!important;gap:40px!important}
+.trail::before{display:none}
+.knote{padding:20px!important;clip-path:none!important}
+.trail .knote:nth-child(even){margin-top:0!important}
+.knote .num{margin-bottom:4px}
+/* adults: polaroid left, text right */
+.agrid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;margin-top:46px}
+.acard2{background:transparent;box-shadow:none;transform:none;padding:0;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:34px}
+.acard2 .pol{margin-top:14px}
+.acard2 .mbody{background:rgba(255,255,255,.82);padding:20px 22px;box-shadow:0 16px 30px -18px rgba(0,0,0,.35)}
+.acard2 .mbody h3{color:var(--red-deep)}
+/* decorative stickers sit on section seams, never over text */
+section>.wrap>.sticker,section>.sticker{top:-58px;bottom:auto}
+.intro .ball{right:3%;top:-104px!important;width:58px}
+.ny .gift{right:3%;width:100px}
+.kids .hat{left:auto;right:4%;width:84px}
+.adults .mic{right:4%;width:62px}
+.soon .gift{right:4%;width:80px}
+.final .env2{left:3%;top:30px!important;width:120px}
+.final .gift2{right:3%;bottom:24px!important;top:auto!important;width:120px}
+@media (max-width:1120px){.final .env2,.final .gift2{display:none}}
+@media (max-width:860px){
+  .mcard,.acard2{grid-template-columns:minmax(0,1fr)}
+  .acard2 .pol{max-width:420px}
+  .plans{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .meta{grid-template-columns:minmax(0,1fr)}
+  .mbody h3{font-size:24px}
+  .intro .ball,.ny .gift,.kids .hat,.adults .mic,.soon .gift{width:48px;top:-50px!important}
+  .intro .ball{top:-96px!important}
+}
+
+/* v7: video demos + rail of the rest */
+.vwrap{position:relative}
+.mcard .cov{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1b1b1b;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.vtag{position:absolute;left:8px;bottom:8px;font-family:Caveat,cursive;font-size:19px;color:#fff;background:rgba(0,0,0,.55);padding:2px 10px;border-radius:999px;pointer-events:none}
+.more-l{margin:-6px auto 18px;max-width:560px;opacity:.85;font-size:15px}
+.rail-wrap{position:relative;margin:0 -10px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 10px 18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rail:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rcard{flex:0 0 min(300px,78%);scroll-snap-align:start;background:#fff;color:var(--ink);text-align:left;display:flex;flex-direction:column;box-shadow:0 14px 26px -14px rgba(0,0,0,.6);scroll-margin-top:30px}
+.rvid{background:#111;aspect-ratio:16/9;overflow:hidden}
+.rv{width:100%;height:100%;object-fit:cover;display:block}
+.rnovid{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2C5A40,#1F3D2D)}
+.rnovid{flex-direction:column;gap:4px;padding:10px;text-align:center}.rnovid .nt{font-family:Forum,serif;font-size:26px;line-height:1.05;color:var(--cream);text-transform:uppercase}.rnovid .hand{font-size:24px;color:var(--gold)}
+.rbody{padding:14px 16px 16px}
+.rbody h4{font-family:Forum,serif;font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;color:var(--green);margin:6px 0 6px}
+.rwhen{margin:0 0 8px;font-size:13px;color:var(--ink-2)}
+.rwhen b{color:var(--red)}
+.rbody .how li{font-size:13.5px}
+.rbtn{position:absolute;top:40%;width:42px;height:42px;border-radius:50%;border:0;background:var(--cream);color:var(--red-deep);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 8px 16px -8px rgba(0,0,0,.6)}
+.rbtn.prev{left:-30px}.rbtn.next{right:-30px}
+@media (max-width:700px){.rbtn{display:none}}
+
+/* v8: value staircase */
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.th{background:#fff;padding:6px 6px 8px;transform:rotate(var(--r,0deg));box-shadow:0 10px 20px -12px rgba(0,0,0,.6);color:var(--ink);text-decoration:none}
+.th img,.th video,.th .rv{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
+.th span{display:block;font-family:Caveat,cursive;font-size:19px;line-height:1.05;margin-top:6px;color:#3a2a2a}
+.stair{margin:52px 0 16px}
+.stair .st{display:block;font-size:clamp(28px,3.6vw,38px);color:var(--gold);line-height:1}
+.fh2{font-family:Forum,serif;font-weight:400;font-size:clamp(30px,4.2vw,46px);text-transform:uppercase;line-height:1;margin:6px 0 0}
+.bonus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:640px;margin:0 auto}
+.bn{position:relative;background:#fff;color:var(--ink);padding:16px 14px 16px;transform:rotate(var(--r,0deg));box-shadow:0 14px 26px -14px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:6px}
+.bn .tape{width:80px;margin-left:-40px}
+.bn img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:4px}.duo2 img{aspect-ratio:8/9}
+.plus4{aspect-ratio:16/9;display:grid;place-items:center;font-family:Forum,serif;font-size:64px;color:var(--red);background:#F5EFE6}
+.bn b{font-family:Forum,serif;font-weight:400;font-size:21px;text-transform:uppercase;color:var(--green);line-height:1.05;margin-top:4px}
+.bn span:last-child{font-size:13.5px;color:var(--ink-2)}
+.price{margin:56px auto 0;max-width:560px;background:var(--cream);color:var(--ink);padding:26px 24px 22px;transform:rotate(-.6deg);box-shadow:0 24px 44px -20px rgba(0,0,0,.6)}
+.pl{font-family:Caveat,cursive;font-size:28px;color:var(--red);line-height:1}
+.pold{font-family:Forum,serif;font-size:32px;color:#9b8c8c;text-decoration:line-through;margin-top:6px}
+.pnew{font-family:Forum,serif;font-size:clamp(52px,8vw,76px);line-height:1;color:var(--red-deep)}
+.pnew small{font-family:Manrope,sans-serif;font-size:16px;color:var(--ink-2)}
+.price p{margin:10px 0 0;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:780px){.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.bonus{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(114133357,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/114133357" style="position:absolute;left:-9999px" alt=""></div></noscript>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">Давалов</div>
+      <nav aria-label="Разделы"><a href="#ny">Новый год</a><a href="#uni">Универсальные</a><a href="#soon">Скоро</a></nav>
+    </div>
+    <div class="hero-grid">
+      <div class="env-col">
+        <img class="env" src="a/envelope.webp" alt="" width="418" height="464">
+        <div>
+          <p>Гайд для ведущих: 22 механики для корпоратива, ёлки и любого праздника. Что поставить в сценарий и как это провести.</p>
+          <div style="margin-top:16px"><a class="btn green" href="#ny">Смотреть механики</a></div>
+        </div>
+      </div>
+      <div class="poster">
+        <h1>Новогодние интерактивы</h1>
+        <p class="sub">Гайд для ведущих и аниматоров: какие экранные игры вставить в сценарий и как их провести, чтобы зал не сидел.</p>
+        <div class="pnote hand">от Паши Давалова, с любовью к залу</div>
+        <div class="stars" aria-hidden="true">★ ★ ★</div>
+        <img class="sticker tree" src="a/tree.webp" alt="" width="353" height="520">
+        <img class="sticker pasha" src="a/pasha.webp" alt="Паша Давалов" width="667" height="1000">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="garland" aria-hidden="true"></div>
+
+<section class="paper torn intro">
+  <div class="wrap">
+    <img class="sticker ball" src="a/ball.webp" alt="" width="336" height="520">
+    <div class="intro-grid">
+      <h2>Праздник, где каждый гость становится частью шоу</h2>
+      <p>Привет, я Паша Давалов. 8 лет работал детским аниматором, а теперь делаю интерактивы, которые работают сами: включаешь слайд, и зал уже в игре. В этом гайде механики, которые можно сразу вставить в свой сценарий: когда их ставить, кто играет, что нужно и как провести, плюс мои фишки из практики.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ny torn" id="ny">
+  <div class="wrap">
+    <img class="sticker gift" src="a/gift.webp" alt="" width="417" height="473">
+    <div class="sec-h">
+      <span class="hand">главное к 31 декабря</span>
+      <h2>Новогодние интерактивы</h2>
+      <p>Шесть механик, которые делают Новый год: для детской ёлки и для корпоратива. Каждая расписана по шагам.</p>
+    </div>
+    <div class="nygrid" id="nyList"></div>
+  </div>
+</section>
+
+<div class="garland" aria-hidden="true"></div>
+
+<section class="kids torn" id="uni">
+  <div class="wrap">
+    <img class="sticker hat" src="a/hat.webp" alt="" width="432" height="520">
+    <div class="sec-h">
+      <span class="hand">на любой праздник</span>
+      <h2>Универсальные</h2>
+      <p>Работают и на корпоративе, и на детском празднике, и на дне рождения. Включаешь в любой момент программы.</p>
+    </div>
+    <div class="trail" id="uniList"></div>
+  </div>
+</section>
+
+
+
+
+<section class="final torn" id="sub">
+  <img class="sticker env2" src="a/envelope.webp" alt="" width="418" height="464">
+  <img class="sticker gift2" src="a/gift.webp" alt="" width="417" height="473">
+  <div class="wrap">
+    <div class="fposter">
+      <span class="hand kick">понравились механики?</span>
+      <h2>Забирай все эти интерактивы за&nbsp;3&nbsp;490&nbsp;₽</h2>
+      <p class="fl">Все новогодние и универсальные из гайда, со всеми механиками и инструкциями.</p>
+      <div class="thumbs" id="mainThumbs"></div>
+
+      <div class="stair">
+        <span class="hand st">а если тебе их мало…</span>
+        <h3 class="fh2">я добавлю тебе ещё и эти</h3>
+        <p class="more-l">Ещё 14 интерактивов для детей и взрослых. Листай вбок.</p>
+      </div>
+      <div class="rail-wrap"><div class="rail" id="rail" tabindex="0" aria-label="Ещё интерактивы в подписке"></div>
+        <button class="rbtn prev" type="button" aria-label="Назад">‹</button><button class="rbtn next" type="button" aria-label="Вперёд">›</button></div>
+
+      <div class="stair">
+        <span class="hand st">и даже это не всё</span>
+        <h3 class="fh2">сверху ещё и новинки</h3>
+      </div>
+      <div class="bonus">
+        <div class="bn" style="--r:-1.5deg"><span class="tape"></span><img src="a/ng_games.jpg" alt="" width="960" height="540"><b>Новогодние игры</b><span>премьера, 2 версии: детская и взрослая</span></div>
+        <div class="bn" style="--r:-.8deg"><span class="tape"></span><div class="plus4">+4</div><b>Новые интерактивы</b><span>ещё 4 за 4 недели подписки</span></div>
+      </div>
+
+      <div class="price">
+        <div class="pl">всё это вместе</div>
+        <div class="pold">27&nbsp;646&nbsp;₽</div>
+        <div class="pnew">3&nbsp;490&nbsp;₽ <small>/ месяц</small></div>
+        <p>Дешевле, чем один «Ёлки-Палки» отдельно (4&nbsp;790&nbsp;₽). Выгода 24&nbsp;156&nbsp;₽, и подписка окупается на первом же празднике.</p>
+      </div>
+      <a class="btn green big" href="https://t.me/Davalovsbot" data-goal="guide_sub" data-item="final_top">Забрать всё за 3&nbsp;490&nbsp;₽</a>
+
+      <h3 class="fh">Как забрать</h3>
+      <ol class="steps3">
+        <li><span>1</span>Нажми кнопку ниже, откроется бот</li>
+        <li><span>2</span>В боте выбери «💎 Подписка»</li>
+        <li><span>3</span>Оплати и сразу забирай всю коллекцию</li>
+      </ol>
+
+      <a class="btn green big" href="https://t.me/Davalovsbot" data-goal="guide_sub" data-item="final">Забрать всё за 3&nbsp;490&nbsp;₽</a>
+      <p class="hint">Платишь один раз за месяц. Продлевать или нет, решаешь сам</p>
+
+      <div class="faq">
+        <details><summary>А если мне нужен только один интерактив?</summary><p>Можно купить его отдельно в боте. Но если ведёшь в декабре хотя бы пару праздников, подписка выходит дешевле уже со второго интерактива.</p></details>
+        <details><summary>Что будет, когда месяц закончится?</summary><p>Подписка не продлевается автоматически, деньги сами не спишутся.</p></details>
+        <details><summary>Подойдёт мой ноутбук?</summary><p>У многих игр есть лёгкие версии без переходов, они работают даже на слабых ноутбуках. Если сомневаешься, напиши Паше до оплаты.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soon torn" id="soon">
+  <div class="wrap">
+    <img class="sticker gift" src="a/tree.webp" alt="" width="353" height="520">
+    <span class="hand" style="font-size:30px;color:var(--gold)">премьеры к Новому году</span>
+    <h2>Скоро выйдут</h2>
+    <p class="lead">Две большие новинки. Обе войдут в подписку.</p>
+    <div class="soon-grid">
+      <article class="note" style="--r:-1.5deg">
+        <span class="tape"></span>
+        <span class="lbl">Предзаказ</span>
+        <h3>Новогодние игры</h3>
+        <p>Сразу две полноценные презентации: взрослая и детская.</p>
+        <video class="nvid" src="a/ng_games.mp4" poster="a/ng_games.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Обложка «Новогодние игры»"></video>
+        <ul>
+          <li><b>15 испытаний</b> на ловкость, скорость и координацию</li>
+          <li>Задания для одного и для нескольких участников</li>
+          <li>Успеть за время, сделать быстрее соперника, проявить смекалку</li>
+        </ul>
+        <div class="promo">Выход совсем скоро, следи за каналом!</div>
+        <a class="btn green" href="https://t.me/davalovslides/326" data-goal="guide_preorder" data-item="ng_games">Смотреть анонс</a>
+      </article>
+      <article class="note" style="--r:1.2deg">
+        <span class="tape"></span>
+        <span class="lbl">Релиз 1 декабря</span>
+        <h3>Игорь Синяк против Серёжи Грейвайса</h3>
+        <p>Командная игра: команда Игоря против команды Серёжи. Подходит даже для праздников, где есть дети.</p>
+        <div class="duo">
+          <figure class="pol" style="--r:-4deg"><span class="pin"></span><img src="a/sinyak.webp" alt="Игорь Синяк" width="520" height="520" loading="lazy"><figcaption>Игорь Синяк</figcaption></figure>
+          <span class="vs hand">против</span>
+          <figure class="pol" style="--r:3deg"><span class="pin g"></span><img src="a/graves.webp" alt="Серёжа Грейвайс" width="520" height="520" loading="lazy"><figcaption>Серёжа Грейвайс</figcaption></figure>
+        </div>
+        <ol>
+          <li><b>ИИ-фильм.</b> Знакомит гостей с героями</li>
+          <li><b>Модная викторина</b> с подковыркой и неочевидными ответами</li>
+          <li><b>«Сердце ангела».</b> Мужчины выполняют задания для своих дам</li>
+          <li><b>«Сумка это или нет?»</b> Угадать по тени</li>
+          <li><b>«Что в сумке у Серёжи?»</b> Объяснить предмет команде за время</li>
+          <li><b>Модный показ</b> в предлагаемых обстоятельствах</li>
+          <li><b>Финал.</b> Герои сами поздравляют гостей с Новым годом</li>
+        </ol>
+        <div class="promo">Предзапись: в день релиза скидка 50%</div>
+        <a class="btn green" href="https://t.me/davalovslides?direct" data-goal="guide_preorder" data-item="sinyak">Записаться</a>
+        <p class="small">Напиши в сообщения канала слово «ЗАПИСЬ»</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>Вопросы? <a href="https://t.me/davalovslides?direct">Напиши Паше</a> · <a href="https://t.me/davalovslides">Канал</a> · <a href="https://t.me/Davalovsbot">Бот</a></footer>
+
+<script>
+/* Each interactive: c cover, t title, a audience (kids|adults), ny, both, when, who, props, how[], tip */
+const ITEMS=[
+{c:'26',t:'Ёлки-Палки детские',a:'kids',ny:1,when:'Основной игровой блок ёлки',who:'Все дети, лучше двумя командами',props:'Только экран',
+ how:['<b>«Замри».</b> На экране человечки в смешных позах. Дети повторяют позу и замирают. Можно играть на выбывание или просто на смех',
+      '<b>«Что я вижу?».</b> На картинке зашифрована известная фраза. Дети угадывают, а после ответа ты включаешь аудиофрагмент с оригиналом',
+      '<b>«Что было раньше?».</b> На экране две вещи: традиции, изобретения, события. Дети выбирают, что появилось первым. Правильные ответы и пояснения есть в инструкции',
+      '<b>«Покажи-ка».</b> Команда получает ситуацию с экрана и всей группой изображает её живым стоп-кадром'],
+ tip:'Раунды независимые: можно провести все 4 подряд или разнести их по празднику между Дедом Морозом и хороводом.'},
+{c:'27',t:'Норм или стрём. Детский',a:'kids',ny:1,when:'Пауза между подвижными играми',who:'Весь зал прямо с мест',props:'Ничего',
+ how:['Листаешь слайды: на каждом смешная новогодняя ситуация',
+      'Дети хором кричат: «норм!» или «стрём!»',
+      'Спрашиваешь двух-трёх человек, почему они так решили',
+      'Правильных ответов нет, поэтому каждый чувствует себя правым'],
+ tip:'Идеальная передышка после «Замри» и танцев: дети отдыхают, но продолжают играть.'},
+{c:'21',t:'Новогодняя музыкальная викторина',a:'kids',ny:1,both:1,when:'Любой момент, отлично после застолья',who:'Команды или весь зал',props:'Только экран',
+ how:['На экране 4 блока по 4 задания, участники открывают их по очереди',
+      '<b>Картинка.</b> Угадать новогоднюю песню по нарисованной нейросетью картинке',
+      '<b>Две сразу.</b> Играют две песни одновременно, нужно расслышать обе',
+      '<b>Кадр.</b> Узнать песню по кадру из мультфильма',
+      '<b>Наоборот.</b> Трек играет задом наперёд, угадать его'],
+ tip:'Паша проверял викторину на детских ёлках два сезона подряд. Есть версия без переходов для слабого ноутбука.'},
+{c:'22',t:'Не Ёлка?',a:'kids',ny:1,when:'Разогрев или короткая вставка',who:'Весь зал, голосование руками',props:'Только экран',
+ how:['Показываешь крупный фрагмент картинки',
+      'Зал голосует: ёлка это или НЕ ёлка?',
+      'Кликаешь, кадр отдаляется, и ветка оказывается совсем не тем, чем казалась',
+      'Всего 10 картинок, на весь раунд хватает пары минут'],
+ tip:'В комплекте новогодний микс на 25 минут: включи его фоном, пока гости рассаживаются.'},
+{c:'24',t:'Ёлки-Палки!',a:'adults',ny:1,when:'Главный новогодний блок корпоратива',who:'Команды по столам',props:'Только экран',
+ how:['<b>«Допой».</b> Включаешь новогодний хит, в какой-то момент приглушаешь или выключаешь музыку, гости допевают сами',
+      '<b>«Что я вижу?».</b> Разгадать известную фразу по нейрокартинке, после ответа звучит аудиофрагмент',
+      '<b>«Что было раньше?».</b> Выбрать, что появилось первым, и услышать короткую историческую справку',
+      '<b>«Замри».</b> Команда изображает ситуацию с экрана и замирает. Остальные столы оценивают'],
+ tip:'Можно провести одним блоком на 4 раунда или разбить: «Допой» между тостами, «Замри» перед танцами.'},
+{c:'25',t:'Новогодний «Норм или стрём»',a:'adults',ny:1,when:'Застольная часть',who:'Все гости, не вставая',props:'Ничего',
+ how:['На экране новогодняя ситуация, всего их 14',
+      'Гости отвечают: это норм или стрём?',
+      'Спорят, доказывают, вспоминают свои истории',
+      'Шаблон без переходов: меняешь текст и добавляешь свои ситуации'],
+ tip:'Впиши 2 или 3 ситуации про конкретный коллектив или именинника: зал узнаёт себя и смеётся громче всего.'},
+{c:'16',t:'Большая перемена',a:'kids',when:'Основная программа для школьников',who:'Весь класс: пары и команды',props:'Листы и ручки для раунда «Буква»',
+ how:['<b>Су-е-фа.</b> Под музыку все играют парами до трёх побед, дальше победители и проигравшие играют на выбывание до одного',
+      '<b>Тезис.</b> На экране задание вроде «Быстрее моргает», все выполняют вместе, в конце общие обнимашки',
+      '<b>Ложный факт.</b> Спокойный раунд: найти ложь среди правдивых фактов',
+      '<b>Буква.</b> Рулетка выбирает букву, команды по таймеру пишут слова. Проигравшие поют куплет известной песни одной этой буквой',
+      '<b>Позы.</b> Все повторяют позы с экрана, а ты фотографируешь каждую'],
+ tip:'Это конструктор: задания легко упростить для младших и усложнить для подростков. Проверено на семиклассниках.'},
+{c:'08',t:'Разминка',a:'kids',when:'Самое начало праздника',who:'Все дети сразу',props:'Ничего',
+ how:['Запускаешь короткое видео с забавными персонажами',
+      'Дети повторяют движения прямо за экраном',
+      'Через минуту даже стеснительные прыгают вместе со всеми'],
+ tip:'Включай, пока не все собрались: опоздавшие сразу вливаются в движение.'},
+{c:'02',t:'Знает каждый',a:'kids',when:'Разогрев',who:'Весь зал хором',props:'Ничего',
+ how:['На школьной доске появляется очень простой вопрос',
+      'Все хором кричат ответ',
+      'Почти сразу открывается правильный ответ, и зал радуется, что угадал'],
+ tip:'Первые минуты праздника решают всё: здесь каждый ребёнок отвечает правильно и сразу включается.'},
+{c:'04',t:'А дальше?',a:'kids',both:1,when:'Застолье или спокойная пауза',who:'Весь зал, кто быстрее',props:'Ничего',
+ how:['На экране старый телевизор, в нём идёт советский мультфильм',
+      'Видео останавливается на известной фразе',
+      'Кто первым её продолжит, тот получает очко'],
+ tip:'Родители тоже не удержатся и начнут подсказывать: отличный способ подключить взрослых.'},
+{c:'07',t:'Семь раз отрежь',a:'kids',when:'Спокойная пауза',who:'Весь зал или команды',props:'Ничего',
+ how:['На экране начало пословицы в русском стиле',
+      'Участники продолжают её',
+      'Открываешь правильный вариант'],
+ tip:'Для детей это настоящая проверка, а взрослые справляются уверенно: можно устроить битву «дети против родителей».'},
+{c:'06',t:'Разгляделки',a:'kids',both:1,when:'Любой момент',who:'Весь зал',props:'Ничего',
+ how:['На экране чёрный силуэт героя из мультфильма или игры',
+      'Не узнали? Следующий слайд подсвечивает характерную деталь',
+      'Открываешь героя целиком'],
+ tip:'Дети угадывают быстрее взрослых, и это отдельное веселье на семейных праздниках.'},
+{c:'09',t:'Итальянские животные',a:'kids',both:1,when:'Финал игровой части',who:'Весь зал',props:'Ничего',
+ how:['На экране «пример»: 🐊 + ✈️',
+      'Нужно сложить детали и назвать трендового персонажа',
+      'В финале короткое видео с героями, под него танцуют все'],
+ tip:'Дети 7-12 лет включаются мгновенно, а взрослых смешит абсурд.'},
+{c:'01',t:'Повтори?',a:'kids',both:1,when:'Активный блок',who:'Один участник или команда',props:'Телефон для фото',
+ how:['На экране необычная поза для одного человека или для команды',
+      'Нужно повторить её как можно точнее и быстрее',
+      'Ты фотографируешь каждую позу'],
+ tip:'Отправь фото родителям или в общий чат: получится готовый фоторяд с праздника.'},
+{c:'14',t:'Караоке-допой',a:'adults',both:1,when:'Перед танцевальным блоком',who:'Один, двое или весь зал',props:'Микрофон',
+ how:['На экране 16 микрофонов, за каждым спрятана песня',
+      'Золотой текст поёт один участник, разноцветный поют двое',
+      'Можно мешать поющему, давать задания, как петь, убирать громкость',
+      'Центральный микрофон нажимаешь в самом конце: там песня, которую поёт весь зал'],
+ tip:'Финальная песня поднимает всех из-за столов, и ты плавно уводишь гостей в танцы.'},
+{c:'19',t:'Музыкальное лото 90-х',a:'adults',both:1,when:'Активный блок',who:'Команды по столам',props:'Бланки (в комплекте)',
+ how:['На экране магнитофон с 32 кнопками, за каждой хит 90-х',
+      'Гости по очереди выбирают номер вслепую',
+      'Песня играет сразу с припева, у кого она есть в бланке, тот зачёркивает',
+      'Побеждает команда, которая первой закроет нужные строки'],
+ tip:'Песни танцевальные: на сильных хитах выводи всех в круг, и лото превращается в танцпол.'},
+{c:'20',t:'Лото ТикТок',a:'adults',both:1,when:'Активный блок, молодая аудитория',who:'Команды по столам',props:'Бланки',
+ how:['Гости выбирают номер, звучит трендовая песня',
+      'Отмечают её в бланке',
+      'Кто первым закрыл строку, тот выиграл',
+      'Всё сразу с кульминации, есть 4 версии презентации под любой ноутбук'],
+ tip:'Хорошо заходит на выпускных и в молодых коллективах.'},
+{c:'17',t:'Dance Code',a:'adults',both:1,when:'Танцевальный блок',who:'Команды или отдельные смельчаки',props:'Ничего',
+ how:['Три категории: кино, мультфильмы и интернет, в каждой по 5 танцев',
+      'Участники выбирают категорию, потом танец',
+      'На экране оригинальный фрагмент, задача повторить его точно или максимально эффектно',
+      'Можно устроить соревнование команд или вставлять танцы по одному в течение вечера'],
+ tip:'Посмотри все видео заранее: будешь знать, где что идёт и сколько длится.'},
+{c:'03',t:'Знает не каждый',a:'adults',when:'Застольная часть',who:'Команды по столам',props:'Ничего',
+ how:['На школьной доске сложный вопрос: факты, логика, эрудиция',
+      'Команды совещаются',
+      'Угадать почти невозможно, нужен точный ответ'],
+ tip:'Для компании, которая любит посоревноваться умом. Можно чередовать с «Знает каждый» для контраста.'},
+{c:'05',t:'Базовый максимум',a:'adults',when:'Застольная часть',who:'Все гости с мест',props:'Ничего',
+ how:['На экране тезис, например «деньги»',
+      'Ведущий спрашивает зал: для вас это базовый минимум или роскошный максимум?',
+      'Гости отвечают, спорят и узнают друг друга лучше'],
+ tip:'Работает как ледокол на корпоративе, где коллеги мало знают друг друга.'},
+{c:'12',t:'Угадай надпись',a:'adults',both:1,when:'Застольная часть',who:'Весь зал',props:'Ничего',
+ how:['На экране мем с обрезанной надписью',
+      'Гости гадают, что там написано. Логики нет, и это самое смешное',
+      'Картинка открывается целиком вместе с оригиналом'],
+ tip:'Чем абсурднее варианты из зала, тем лучше. Поощряй самые дикие ответы.'},
+{c:'10',t:'Хмельная память',a:'adults',when:'Застольная часть, после пары тостов',who:'Команды по столам',props:'Ничего',
+ how:['<b>Бутылки.</b> На экране бутылка без названия, нужно угадать пиво по форме и этикетке',
+      'После ответа появляется бутылка с названием',
+      '<b>Реклама.</b> Видео из «пивной бочки» останавливается перед названием бренда, надо его назвать'],
+ tip:'Только для взрослой компании. Знатоки за столами быстро находятся сами.'}
+];
+const VID={'26':'elki_kids','27':'normkids','21':'muz','22':'neelka','24':'elki','25':'norm','17':'dance','20':'tiktok','14':'karaoke','19':'lotto90','16':'peremena'};
+const UNI=['17','20'];
+const NY=ITEMS.filter(x=>x.ny),UN=ITEMS.filter(x=>UNI.includes(x.c)),REST=ITEMS.filter(x=>!x.ny&&!UNI.includes(x.c));
+const id=x=>'i'+x.c;
+const media=(x,cls)=>VID[x.c]?`<video class="${cls}" src="v/${VID[x.c]}.mp4" poster="v/${VID[x.c]}.jpg" muted loop playsinline preload="none" aria-label="Видео: ${x.t}"></video>`:'';
+const tags=x=>`<div class="tags">${x.ny?'<span class="tg ny">🎄 Новый год</span>':''}<span class="tg">${x.a==='kids'?'для детей':'для взрослых'}</span>${x.both?`<span class="tg">${x.a==='kids'?'и для взрослых':'и для детей'}</span>`:''}</div>`;
+const meta=x=>`<dl class="meta"><div><dt>когда</dt><dd>${x.when}</dd></div><div><dt>кто играет</dt><dd>${x.who}</dd></div><div><dt>реквизит</dt><dd>${x.props}</dd></div></dl>`;
+const how=x=>`<div class="how-t">как провести</div><ol class="how">${x.how.map(s=>`<li><span>${s}</span></li>`).join('')}</ol><p class="tip"><span>фишка ведущего:</span> ${x.tip}</p>`;
+const body=x=>`${tags(x)}<h3>${x.t}</h3>${meta(x)}${how(x)}`;
+const card=(x,i,extra='')=>`
+<article class="mcard${extra}" id="${id(x)}" style="--r:${[-.8,.7,-.5,.9,-.7,.5][i%6]}deg"><span class="tape"></span>
+  <div class="vwrap">${media(x,'cov')}<span class="vtag">▶ так это выглядит</span></div>
+  <div class="mbody">${body(x)}</div>
+</article>`;
+document.getElementById('nyList').innerHTML=NY.map((x,i)=>card(x,i)).join('');
+document.getElementById('uniList').innerHTML=UN.map((x,i)=>card(x,i,' knote')).join('');
+document.getElementById('mainThumbs').innerHTML=[...NY,...UN].map((x,i)=>`<a class="th" href="#${id(x)}" style="--r:${[-2,1.5,-1,2,-1.5,1,-2,1.5][i%8]}deg">${VID[x.c]?`<video class="rv" src="v/${VID[x.c]}.mp4" poster="v/${VID[x.c]}.jpg" muted loop playsinline preload="none"></video>`:`<img src="c/${x.c}.webp" alt="">`}<span>${x.t}</span></a>`).join('');
+document.getElementById('rail').innerHTML=REST.map((x,i)=>`
+<article class="rcard" id="${id(x)}">
+  ${VID[x.c]?`<div class="rvid">${media(x,'rv')}</div>`:`<div class="rvid"><img class="rv" src="c/${x.c}.webp" alt="${x.t}" width="640" height="360" loading="lazy"></div>`}
+  <div class="rbody">${tags(x)}<h4>${x.t}</h4><p class="rwhen"><b>Когда:</b> ${x.when}</p>
+  <ol class="how">${x.how.slice(0,3).map(s=>`<li><span>${s}</span></li>`).join('')}</ol></div>
+</article>`).join('');
+(function(){const r=document.getElementById('rail');const st=d=>r.scrollBy({left:d*(r.clientWidth*.8),behavior:'smooth'});document.querySelector('.rbtn.prev').onclick=()=>st(-1);document.querySelector('.rbtn.next').onclick=()=>st(1)})();
+/* play videos only while visible */
+try{const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});document.querySelectorAll('video.cov,video.rv').forEach(v=>vio.observe(v))}catch(_){}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-goal]');if(!a)return;try{ym(114133357,'reachGoal',a.dataset.goal,{item:a.dataset.item})}catch(_){}});
+try{const seen={};const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!seen[en.target.id]){seen[en.target.id]=1;try{ym(114133357,'reachGoal','guide_'+en.target.id)}catch(_){}}}),{rootMargin:'0px 0px -35% 0px'});['ny','uni','soon','sub'].forEach(id=>io.observe(document.getElementById(id)))}catch(_){}
+</script>
+</body>
+</html>
