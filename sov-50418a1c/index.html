@@ -150,7 +150,7 @@ const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.c
   s.clip.ontimeupdate=()=>{if(k===idx&&s.step===0&&s.clip.currentTime>=x.st-0.04){s.clip.pause();s.clip.currentTime=x.st;qStep(s,1)}};
   s.clip.onended=()=>{s.done=1};
   box.onclick=()=>fwd();const h=document.createElement('button');h.className='back';h.textContent='◀  В МЕНЮ';h.onclick=e=>{e.stopPropagation();show(1)};box.appendChild(h)}
- else{const bg=document.createElement('video');bg.src='menu_bg.mp4';bg.muted=true;bg.loop=true;bg.playsInline=true;bg.autoplay=true;bg.preload='auto';if(!s.menu)bg.style.filter='blur(5px)';box.appendChild(bg);s.bg=bg;
+ else{const bg=document.createElement('video');bg.src='menu_bg.mp4';bg.muted=true;bg.loop=true;bg.playsInline=true;bg.autoplay=false;bg.preload='auto';if(!s.menu)bg.style.filter='blur(5px)';box.appendChild(bg);s.bg=bg;
   const ov=document.createElement('div');ov.className=s.menu?'ovm':'ovr';box.appendChild(ov);
   if(s.menu){const t=document.createElement('div');t.className='ttl';box.appendChild(t);
    const g=document.createElement('div');g.className='btns';S.forEach((r,j)=>{if(!r.rn)return;const b=document.createElement('button');b.className='rb';b.style.backgroundImage='url(r'+r.rn+'.png)';b.setAttribute('aria-label',r.r[0]+'. '+r.r[1]);b.onclick=()=>show(j);g.appendChild(b)});box.appendChild(g);const ob=document.createElement('button');ob.className='ogb ogm';ob.textContent='Слово товарищу Огурцову  ▶';ob.onclick=e=>{e.stopPropagation();show(S.findIndex(x=>x.fin))};box.appendChild(ob)}
@@ -272,6 +272,7 @@ document.getElementById('rsAll').onclick=()=>{if(!confirm('Сбросить вс
 document.getElementById('next').onclick=fwd;document.getElementById('menu').onclick=()=>{if(k<0)return;show(1)};
 document.getElementById('fs').onclick=()=>{const e=document.documentElement;(e.requestFullscreen?e.requestFullscreen():Promise.reject()).catch(()=>{})};
 addEventListener('keydown',e=>{if(k<0)return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'||e.key===' ')fwd();if(e.key==='ArrowLeft')back()});
+(function(){let lt=-1,stuck=0;setInterval(()=>{try{S.forEach(s=>{if(!s.bg)return;const v=s.bg;if(s===S[k]){if(v.paused){v.play().catch(()=>{})}else{if(Math.abs(v.currentTime-lt)<0.01){if(++stuck>=2){v.currentTime=v.currentTime>=v.duration-0.3?0:v.currentTime+0.05;v.play().catch(()=>{});stuck=0}}else stuck=0;lt=v.currentTime}}else if(!v.paused)v.pause()})}catch(e){}},500)})();
 L.textContent='Нажмите ▶, чтобы начать';
 }
 </script><script>(function(){const b=document.getElementById('bar');let t=null;const hide=()=>{if(b.matches(':hover')||document.body.classList.contains('editing')){arm();return}b.classList.add('hid')};const arm=()=>{clearTimeout(t);t=setTimeout(hide,3000)};const show=()=>{b.classList.remove('hid');arm()};['mousemove','mousedown','touchstart'].forEach(e=>document.addEventListener(e,show,{passive:true}));arm()})();</script>
