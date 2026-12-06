@@ -11,7 +11,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 .sp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .sp i{position:absolute;border-radius:50%;background:#eaf2ff;box-shadow:0 0 .45cqw rgba(225,240,255,.95);animation:tw linear infinite}
 @keyframes tw{0%{transform:translateY(0) scale(.5);opacity:0}18%{opacity:.9}55%{transform:translateY(-5cqw) scale(1);opacity:.7}100%{transform:translateY(-12cqw) scale(.4);opacity:0}}
-.ttl{position:absolute;left:3%;top:4.5%;width:26%}
+.ttl{position:absolute;left:0;right:0;top:3.2%;text-align:center;font:400 6cqw 'BadScript',cursive;color:#eaf3ff;z-index:2;
+ text-shadow:0 0 1.6cqw rgba(120,190,255,.75),0 0 4cqw rgba(60,140,255,.45),0 .3cqw .6cqw rgba(0,0,0,.5)}
 .hint{position:absolute;right:3%;top:6%;display:flex;align-items:center;gap:1.2cqw;
  font:700 1.55cqw 'Montserrat',sans-serif;letter-spacing:.06em;color:#eaf3ff;
  background:linear-gradient(180deg,rgba(26,56,112,.68),rgba(8,20,52,.72));border:.1cqw solid rgba(190,215,245,.5);
@@ -56,14 +57,15 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 .bar .nx{font:700 1.9cqw 'Montserrat',sans-serif;color:#07142e;cursor:pointer;border:0;border-radius:1.1cqw;padding:1cqw 2.6cqw;
  background:linear-gradient(180deg,#eaf3ff,#a9c4e4 55%,#dceaff);box-shadow:0 .4cqw 1cqw rgba(0,0,0,.55),inset 0 .14cqw 0 rgba(255,255,255,.9);visibility:hidden}
 .bar .nx.on{visibility:visible}
-.ms{position:absolute;right:2.2%;top:4.4%;font:700 1.1cqw 'Montserrat',sans-serif;color:#cfe0f5;background:rgba(10,20,45,.5);
+.ms{position:absolute;left:2.2%;top:4.4%;font:700 1.1cqw 'Montserrat',sans-serif;color:#cfe0f5;background:rgba(10,20,45,.5);
  border:.12cqw solid rgba(190,215,245,.4);border-radius:.8cqw;padding:.5cqw 1cqw;cursor:pointer;z-index:6}
 .ms.off{color:#7d8ea6;border-color:rgba(150,170,195,.3)}
 </style></head><body>
 <div class="st">
+ <button class="ms" id="ms">♪ Музыка</button>
  <video class="hall" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video>
  <div class="vig"></div><div class="sp" id="sp"></div>
- <img class="ttl" src="titul_r2.png" alt="Хит-табло" onerror="this.style.display='none'">
+ <div class="ttl">Хит-табло</div>
  <div class="hint" id="hint">ПОМОЩЬ ДРУГА <b id="hc">2</b></div>
  <div class="board" id="b"></div>
  <div class="dim" id="dim"></div>
@@ -135,21 +137,26 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 hint.onclick=()=>{ if(hints>0){hints--;hc.textContent=hints;if(!hints)hint.classList.add('off');} };
 document.getElementById('mn').onclick=()=>{location.href='menu.html';};
 /* музыка с меню */
-const mu=new Audio('music.mp3');mu.loop=true;mu.volume=.8;
+let fade=null;
+const mu=new Audio('music.mp3');mu.loop=true;mu.volume=0;
 const mt=parseFloat(sessionStorage.getItem('mt')||'0');if(mt>0)try{mu.currentTime=mt}catch(e){}
 const msb=document.getElementById('ms');let off=sessionStorage.getItem('mOff')==='1';
 function msDraw(){msb.textContent=off?'♪ Музыка выкл':'♪ Музыка';msb.classList.toggle('off',off);}
 msDraw();
-if(!off){mu.play().catch(()=>{});
- document.addEventListener('click',()=>{if(!off&&mu.paused)mu.play().catch(()=>{})},{once:true});}
+const VOL=.3;
+function fadeTo(to,ms){clearInterval(fade);const f=mu.volume,st=Date.now();
+ fade=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);mu.volume=Math.max(0,Math.min(1,f+(to-f)*k));
+  if(k>=1){clearInterval(fade);if(to===0)mu.pause();}},40);}
+function muStart(){if(off)return;mu.volume=0;mu.play().then(()=>fadeTo(VOL,1200)).catch(()=>{
+ const go=()=>{document.removeEventListener('click',go);document.removeEventListener('keydown',go);muStart();};
+ document.addEventListener('click',go);document.addEventListener('keydown',go);});}
+muStart();
 msb.onclick=e=>{e.stopPropagation();off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
- if(off){mu.pause();}else{mu.volume=.8;mu.play().catch(()=>{});}};
+ if(off){fadeTo(0,350);}else{mu.volume=0;mu.play().catch(()=>{});fadeTo(VOL,600);}};
 setInterval(()=>{if(!mu.paused)sessionStorage.setItem('mt',mu.currentTime)},500);
 addEventListener('pagehide',()=>sessionStorage.setItem('mt',mu.currentTime));
-let fade=null;
-function muDown(){if(off)return;clearInterval(fade);fade=setInterval(()=>{mu.volume=Math.max(0,mu.volume-0.07);if(mu.volume<=0.01){clearInterval(fade);mu.pause();}},60);}
-function muUp(){if(off)return;clearInterval(fade);if(mu.paused){mu.volume=0;mu.play().catch(()=>{});}
- fade=setInterval(()=>{mu.volume=Math.min(.8,mu.volume+0.05);if(mu.volume>=.79)clearInterval(fade);},60);}
+function muDown(){if(off)return;fadeTo(0.03,700);}
+function muUp(){if(off)return;if(mu.paused)mu.play().catch(()=>{});fadeTo(VOL,900);}
 const sp=document.getElementById('sp');
 for(let i=0;i<30;i++){const e=document.createElement('i');const z=(Math.random()*.42+.14).toFixed(2);
  e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*95).toFixed(1)+'%;animation-duration:'+(Math.random()*8+7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s;opacity:0';sp.appendChild(e);}
