@@ -89,7 +89,12 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  text-shadow:0 0 .6cqw rgba(90,170,255,.8);opacity:0;transition:opacity .4s}
 .nm{position:absolute;left:0;right:0;bottom:-4.4cqw;text-align:center;font:700 1.25cqw 'Montserrat',sans-serif;letter-spacing:.08em;
  color:rgba(230,242,255,.95);opacity:0;transition:opacity .4s;text-transform:uppercase}
+.cell.heard .nm{opacity:.75}
 body.ans .yr,body.ans .nm{opacity:1}
+body.ans .cell .nm{opacity:1}
+.cell{transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.cell.drag{opacity:.45}
+.cell.over .cas{outline:.2cqw dashed rgba(170,215,255,.8);outline-offset:.3cqw}
 .scr{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;
  width:72cqw;aspect-ratio:16/9;background:#000;border-radius:1.4cqw;border:.4cqw solid rgba(190,220,255,.35);overflow:hidden;
  box-shadow:0 0 2cqw rgba(60,140,255,.7),0 0 7cqw rgba(30,90,230,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;z-index:20}
@@ -103,6 +108,12 @@ body.ans .yr,body.ans .nm{opacity:1}
 .bar .mn{font:700 1.5cqw 'Montserrat',sans-serif;color:#dbe7f7;background:rgba(10,20,45,.6);border:.12cqw solid rgba(190,215,245,.45);border-radius:1cqw;padding:.8cqw 1.6cqw;cursor:pointer}
 .bar .nx{font:700 1.9cqw 'Montserrat',sans-serif;color:#07142e;cursor:pointer;border:0;border-radius:1.1cqw;padding:1cqw 2.6cqw;
  background:linear-gradient(180deg,#eaf3ff,#a9c4e4 55%,#dceaff);box-shadow:0 .4cqw 1cqw rgba(0,0,0,.55),inset 0 .14cqw 0 rgba(255,255,255,.9)}
+.ms{position:absolute;left:2.2%;top:11.5%;font:700 1.1cqw 'Montserrat',sans-serif;color:#cfe0f5;background:rgba(10,20,45,.5);
+ border:.12cqw solid rgba(190,215,245,.4);border-radius:.8cqw;padding:.5cqw 1cqw;cursor:pointer;z-index:6}
+.ms.off{color:#7d8ea6;border-color:rgba(150,170,195,.3)}
+.hint{position:absolute;left:0;right:0;top:85.5%;text-align:center;font:600 1.1cqw 'Montserrat',sans-serif;
+ letter-spacing:.06em;color:rgba(200,220,245,.5);z-index:4;pointer-events:none;transition:opacity .4s}
+body.ans .hint{opacity:0}
 .fs{position:absolute;left:2.2%;top:4.4%;font:700 1.1cqw 'Montserrat',sans-serif;color:#cfe0f5;background:rgba(10,20,45,.5);
  border:.12cqw solid rgba(190,215,245,.4);border-radius:.8cqw;padding:.5cqw 1cqw;cursor:pointer;z-index:6}
 </style></head><body>
@@ -110,9 +121,12 @@ body.ans .yr,body.ans .nm{opacity:1}
  <video class="hall" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video><div class="beams" id="bm"></div><div class="bok" id="bk"></div><div class="glow"></div>
  <div class="snow" id="sn"></div><div class="vig"></div><div class="sp" id="sp"></div>
  <button class="fs" id="fs">На весь экран</button>
+ <button class="ms" id="ms">♪ Музыка</button>
+ <audio id="mu" src="music.mp3" loop></audio>
  <div class="cnt" id="cnt"></div>
  <div class="ttl">Машина времени</div>
  <div class="row" id="row"></div>
+ <div class="hint" id="hint">кассеты можно перетаскивать мышкой</div>
  <div class="dim" id="dim"></div>
  <div class="scr" id="scr"><video id="vid" playsinline></video><div class="tag" id="vtag"></div><button class="cl" id="cl">✕</button></div>
  <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Показать ответ</button></div>
@@ -136,43 +150,79 @@ const SONGS={
  v14:{t:'Мокрые кроссы',a:'Тима Белорусских',y:2018},
  v15:{t:'Пчеловод',a:'Rasa',y:2019}
 };
-const TROIKI=[['v03','v01','v02'],['v05','v04','v06'],['v09','v07','v08'],['v11','v12','v10'],['v14','v13','v15']];
+const TROIKI=[['v01','v02','v03'],['v04','v06','v11'],['v07','v08','v09'],['v05','v10','v12'],['v13','v14','v15']];
 /* ================================ */
 const row=document.getElementById('row'),cnt=document.getElementById('cnt'),nx=document.getElementById('nx'),
  scr=document.getElementById('scr'),vid=document.getElementById('vid'),vtag=document.getElementById('vtag'),dim=document.getElementById('dim');
-let cur=0,ans=false;
+let cur=0,ans=false,dragEl=null;
+
+/* ---------- фоновая музыка ---------- */
+const mu=document.getElementById('mu'),msb=document.getElementById('ms');
+const VOL=0.3;let fdt=null,off=sessionStorage.getItem('mOff')==='1';
+try{const t=parseFloat(sessionStorage.getItem('mt')||'0');if(t>0)mu.currentTime=t;}catch(e){}
+function fade(to,ms){clearInterval(fdt);const from=mu.volume,st=Date.now();
+ fdt=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);mu.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+  if(k>=1){clearInterval(fdt);if(to===0)mu.pause();}},40);}
+function muStart(){if(off)return;mu.volume=0;mu.play().then(()=>fade(VOL,1400)).catch(()=>{
+ const go=()=>{document.removeEventListener('click',go);document.removeEventListener('keydown',go);muStart();};
+ document.addEventListener('click',go);document.addEventListener('keydown',go);});}
+function muDown(){if(off)return;fade(0.04,700);}
+function muUp(){if(off)return;if(mu.paused)mu.play().catch(()=>{});fade(VOL,900);}
+function msDraw(){msb.textContent=off?'♪ Музыка выкл':'♪ Музыка';msb.classList.toggle('off',off);}
+msb.onclick=()=>{off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
+ if(off){fade(0,400);}else{mu.volume=0;mu.play().catch(()=>{});fade(VOL,700);}};
+msDraw();muStart();
+addEventListener('beforeunload',()=>{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}});
+
+/* ---------- кассеты ---------- */
 function cas(n){return '<div class="cas"><div class="lid"></div><div class="vhs">VHS</div>'+
  '<div class="scw s1"></div><div class="scw s2"></div><div class="scw s3"></div><div class="scw s4"></div>'+
  '<div class="win wl"><div class="tape"></div><div class="hub"></div><div class="glass"></div></div>'+
  '<div class="win wr"><div class="tape"></div><div class="hub"></div><div class="glass"></div></div>'+
  '<div class="lab"><b>'+n+'</b><u></u><s>ТЕЛЕАРХИВ</s></div></div>';}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function flip(fn){const kids=[...row.children],was=kids.map(c=>c.getBoundingClientRect());
+ fn();
+ kids.forEach((c,i)=>{const d=was[i].left-c.getBoundingClientRect().left;if(!d)return;
+  c.style.transition='none';c.style.transform='translateX('+d+'px)';
+  requestAnimationFrame(()=>{c.style.transition='';c.style.transform='';});});}
 function draw(){
  row.innerHTML='';ans=false;document.body.classList.remove('ans');
  nx.textContent='Показать ответ';cnt.innerHTML='ТРОЙКА <b>'+(cur+1)+'</b> / '+TROIKI.length;
- TROIKI[cur].forEach((id,i)=>{const s=SONGS[id];const c=document.createElement('div');c.className='cell';
+ shuf(TROIKI[cur].slice()).forEach((id,i)=>{const s=SONGS[id];
+  const c=document.createElement('div');c.className='cell';c.dataset.id=id;c.draggable=true;
   c.innerHTML='<div class="yr">'+s.y+'</div>'+cas(i+1)+'<div class="nm">'+s.t+'</div>';
-  c.querySelector('.cas').onclick=()=>play(id,i+1);row.appendChild(c);});
+  c.querySelector('.cas').onclick=()=>play(c);
+  c.addEventListener('dragstart',e=>{if(ans){e.preventDefault();return;}dragEl=c;c.classList.add('drag');
+   e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','c');}catch(x){}});
+  c.addEventListener('dragend',()=>{c.classList.remove('drag');dragEl=null;
+   [...row.children].forEach(x=>x.classList.remove('over'));});
+  c.addEventListener('dragover',e=>{if(!dragEl||dragEl===c||ans)return;e.preventDefault();c.classList.add('over');});
+  c.addEventListener('dragleave',()=>c.classList.remove('over'));
+  c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');
+   if(!dragEl||dragEl===c||ans)return;const d=dragEl;
+   flip(()=>{const k=[...row.children];(k.indexOf(d)<k.indexOf(c))?c.after(d):c.before(d);});});
+  row.appendChild(c);});
 }
-function play(id,n){
+function play(c){const id=c.dataset.id,n=c.querySelector('.lab b').textContent;
  vid.src='clips/'+id+'.mp4';vid.poster='clips/'+id+'.jpg';vtag.textContent='КАССЕТА '+n;
- scr.classList.add('on');dim.classList.add('on');vid.currentTime=0;vid.play().catch(()=>{});
- [...row.children][n-1].classList.add('done');
+ scr.classList.add('on');dim.classList.add('on');vid.currentTime=0;muDown();vid.play().catch(()=>{});
+ c.classList.add('done','heard');
 }
-function stop(){vid.pause();scr.classList.remove('on');dim.classList.remove('on');setTimeout(()=>{vid.removeAttribute('src');vid.load();},400);}
+function stop(){vid.pause();scr.classList.remove('on');dim.classList.remove('on');muUp();
+ setTimeout(()=>{vid.removeAttribute('src');vid.load();},400);}
 vid.onended=stop;document.getElementById('cl').onclick=stop;dim.onclick=stop;
 addEventListener('keydown',e=>{if(e.key==='Escape')stop();});
 nx.onclick=()=>{
  if(!ans){ans=true;document.body.classList.add('ans');
-  const cells=[...row.children],ids=TROIKI[cur];
-  const order=ids.map((id,i)=>({i,y:SONGS[id].y})).sort((a,b)=>a.y-b.y);
-  order.forEach((o,pos)=>{cells[o.i].style.order=pos;});
-  nx.textContent=(cur<TROIKI.length-1)?'Следующая тройка →':'К финалу раунда';
+  flip(()=>{[...row.children].sort((a,b)=>SONGS[a.dataset.id].y-SONGS[b.dataset.id].y).forEach(k=>row.appendChild(k));});
+  nx.textContent=(cur<TROIKI.length-1)?'Следующая тройка →':'← В главное меню';
  } else {
   if(cur<TROIKI.length-1){cur++;draw();}
-  else{nx.textContent='Раунд сыгран';nx.disabled=true;}
+  else{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}location.href='menu.html';}
  }
 };
-document.getElementById('mn').onclick=()=>{location.href='menu.html';};
+document.getElementById('mn').onclick=()=>{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}location.href='menu.html';};
 document.getElementById('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();};
 /* фон */
 const bm=document.getElementById('bm');
