@@ -67,15 +67,20 @@ const gl=document.getElementById('glit');
 for(let i=0;i<55;i++){const e=document.createElement('i');const z=(Math.random()*.34+.18).toFixed(2);
  e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+(Math.random()*5+5).toFixed(1)+'s;animation-delay:-'+(Math.random()*9).toFixed(1)+'s';
  gl.appendChild(e);}
-const mu=new Audio('music.mp3');mu.loop=true;mu.volume=.8;
+const mu=new Audio('music.mp3');mu.loop=true;mu.volume=0;
 const t=parseFloat(sessionStorage.getItem('mt')||'0');if(t>0)try{mu.currentTime=t}catch(e){}
 const msb=document.getElementById('ms');let off=sessionStorage.getItem('mOff')==='1';
 function msDraw(){msb.textContent=off?'♪ Музыка выкл':'♪ Музыка';msb.classList.toggle('off',off);}
 msDraw();
-if(!off){mu.play().catch(()=>{});
- document.addEventListener('click',()=>{if(!off&&mu.paused)mu.play().catch(()=>{})},{once:true});}
+const VOL=.45;let fd=null;
+function fadeTo(to,ms){clearInterval(fd);const f=mu.volume,st=Date.now();
+ fd=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);mu.volume=Math.max(0,Math.min(1,f+(to-f)*k));
+  if(k>=1){clearInterval(fd);if(to===0)mu.pause();}},40);}
+function muStart(){if(off)return;mu.volume=0;mu.play().then(()=>fadeTo(VOL,1400)).catch(()=>{
+ const go=()=>{document.removeEventListener('click',go);muStart();};document.addEventListener('click',go);});}
+muStart();
 msb.onclick=e=>{e.stopPropagation();off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
- if(off)mu.pause();else{mu.volume=.8;mu.play().catch(()=>{});}};
+ if(off){fadeTo(0,350);}else{mu.volume=0;mu.play().catch(()=>{});fadeTo(VOL,700);}};
 setInterval(()=>{if(!mu.paused)sessionStorage.setItem('mt',mu.currentTime)},500);
 addEventListener('pagehide',()=>sessionStorage.setItem('mt',mu.currentTime));
 </script></body></html>
