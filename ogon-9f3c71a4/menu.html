@@ -17,17 +17,17 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 
 .lg{position:absolute;right:5.7%;top:3.5%;width:10cqw;z-index:2;aspect-ratio:1;background:url(logo.png) center/contain no-repeat;
  filter:drop-shadow(0 .3cqw .6cqw rgba(0,0,0,.6)) drop-shadow(0 0 1.4cqw rgba(120,185,255,.45))}
-.col{position:absolute;right:4.5%;top:23.4%;width:44.5%;display:flex;flex-direction:column;gap:.96cqw;z-index:3}
-.col button{position:relative;display:flex;align-items:center;gap:0;width:100%;height:6.24cqw;box-sizing:border-box;cursor:pointer;
- padding:0 2.3cqw 0 0;border-radius:1.55cqw;text-align:left;
- font:700 2.42cqw/1.05 'Montserrat',sans-serif;color:#f2f8ff;letter-spacing:0;text-shadow:none;white-space:nowrap;
+.col{position:absolute;right:4%;top:26%;width:46%;display:flex;flex-direction:column;gap:1.5cqw;z-index:3}
+.col button{position:relative;display:flex;align-items:center;gap:0;width:100%;height:7.5cqw;box-sizing:border-box;cursor:pointer;
+ padding:0 2.3cqw 0 0;border-radius:1.8cqw;text-align:left;
+ font:700 2.7cqw/1.05 'Montserrat',sans-serif;color:#f2f8ff;letter-spacing:0;text-shadow:none;white-space:nowrap;
  background:linear-gradient(155deg,rgba(25,50,84,.79),rgba(7,22,50,.96) 65%);
  border:.09cqw solid rgba(213,231,255,.5);
  box-shadow:inset 0 .09cqw .4cqw rgba(220,236,255,.32),0 0 .6cqw rgba(143,187,255,.15),0 .4cqw 1.2cqw rgba(0,0,0,.4);
  backdrop-filter:blur(8px);transition:transform .15s,box-shadow .15s,border-color .15s}
-.col button i{font-style:normal;font-weight:700;font-size:3cqw;color:#dbeaff;width:7cqw;flex:none;text-align:center;
+.col button i{font-style:normal;font-weight:700;font-size:3cqw;color:#dbeaff;width:8cqw;flex:none;text-align:center;
  text-shadow:0 0 .8cqw rgba(140,200,255,.55)}
-.col button s{text-decoration:none;width:.09cqw;height:3.04cqw;flex:none;margin-right:2.3cqw;background:rgba(225,237,255,.5)}
+.col button s{text-decoration:none;width:.09cqw;height:3.7cqw;flex:none;margin-right:2.3cqw;background:rgba(225,237,255,.5)}
 .col button:hover{transform:translateX(-.5cqw);border-color:#cfe4ff;
  box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.5),0 0 2.2cqw rgba(110,180,255,.55),inset 0 .14cqw 0 rgba(255,255,255,.5)}
 .fin{position:absolute;right:3.4%;bottom:7.5%;cursor:pointer;font:700 2.3cqw 'Montserrat',sans-serif;color:#f2f8ff;
@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  background:linear-gradient(180deg,rgba(26,56,112,.62),rgba(8,20,52,.62));border:.11cqw solid rgba(176,212,255,.5);
  box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.45),inset 0 .14cqw 0 rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .fin:hover{border-color:#cfe4ff;box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.5),0 0 2.2cqw rgba(110,180,255,.55)}
-.ms{position:absolute;left:12.6%;bottom:3.4%;font:700 1.15cqw 'Montserrat',sans-serif;color:#d7e6fa;cursor:pointer;
+.ms{position:absolute;left:2.4%;bottom:9.4%;font:700 1.15cqw 'Montserrat',sans-serif;color:#d7e6fa;cursor:pointer;
  background:rgba(10,20,45,.45);border:.1cqw solid rgba(190,215,245,.35);border-radius:.8cqw;padding:.55cqw 1.1cqw;z-index:6}
 .ms.off{color:#8296ad;border-color:rgba(150,170,195,.28)}
 .fs{position:absolute;left:2.4%;bottom:3.4%;font:700 1.15cqw 'Montserrat',sans-serif;color:#d7e6fa;cursor:pointer;
@@ -57,7 +57,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
   <button onclick="location.href='r1.html'"><i>1</i><s></s>Машина времени</button>
   <button onclick="location.href='r2.html'"><i>2</i><s></s>Хит-табло</button>
   <button onclick="alert('Раунд 3 в работе')"><i>3</i><s></s>Тост в прямом эфире</button>
-  <button onclick="alert('Раунд 4 в работе')"><i>4</i><s></s>Привет из прошлого</button>
  </div>
  <button class="ms" id="ms">♪ Музыка</button>
  <button class="fs" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">На весь экран</button>
