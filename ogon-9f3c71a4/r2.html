@@ -44,6 +44,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 .q .ans{margin-top:2.6cqw;font:700 3cqw/1.2 'Montserrat',sans-serif;color:#ffd9ec;opacity:0;transition:opacity .35s;
  text-shadow:0 0 1.2cqw rgba(255,130,190,.5)}
 .q.show .ans{opacity:1}
+.qv{width:52cqw;aspect-ratio:16/9;margin-top:2.2cqw;border-radius:1.2cqw;display:none;background:#000;
+ border:.25cqw solid rgba(190,220,255,.35);box-shadow:0 0 1.6cqw rgba(60,140,255,.6)}
+.q.clip .qv{display:block}
+.q.clip .txt{font-size:2.2cqw}
+.q.clip .ans{margin-top:1.4cqw;font-size:2.2cqw}
 .dim{position:absolute;inset:0;background:rgba(2,6,22,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
 .dim.on{opacity:1}
 .bar{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:space-between;align-items:center;padding:0 2.5%;box-sizing:border-box;z-index:30}
@@ -59,7 +64,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <div class="hint" id="hint">ПОМОЩЬ ДРУГА <b id="hc">2</b></div>
  <div class="board" id="b"></div>
  <div class="dim" id="dim"></div>
- <div class="q" id="q"><div class="tag" id="qt"></div><div class="txt" id="qx"></div><div class="ans" id="qa"></div></div>
+ <div class="q" id="q"><div class="tag" id="qt"></div><div class="txt" id="qx"></div><div class="ans" id="qa"></div>
+  <video class="qv" id="qv" playsinline></video></div>
  <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Показать ответ</button></div>
 </div>
 <script>
@@ -101,15 +107,26 @@ for(let i=0;i<4;i++){
  TEMY.forEach((t,c)=>{const d=document.createElement('div');d.className='cl';d.textContent=i+1;
   d.onclick=()=>open(c,i,d);b.appendChild(d);});
 }
+let curId='';
 function open(c,i,el){
- cur=el;const t=TEMY[c];
+ cur=el;const t=TEMY[c];curId='q'+(c+1)+(i+1);
  qt.textContent=t.n+' · вопрос '+(i+1);qx.textContent=t.q[i][0];qa.textContent=t.q[i][1];
  q.classList.remove('show');q.classList.add('on');dim.classList.add('on');
  nx.classList.add('on');nx.textContent='Показать ответ';
 }
-function close(){q.classList.remove('on','show');dim.classList.remove('on');nx.classList.remove('on');
+function close(){q.classList.remove('on','show','clip');dim.classList.remove('on');nx.classList.remove('on');
+ try{qv.pause();qv.removeAttribute('src');qv.load();}catch(e){}
+ muUp();
  if(cur){cur.classList.add('done');cur=null;}}
-nx.onclick=()=>{ if(!q.classList.contains('show')){q.classList.add('show');nx.textContent='Закрыть →';} else close(); };
+const qv=document.getElementById('qv');
+nx.onclick=()=>{
+ if(!q.classList.contains('show')){
+  q.classList.add('show');nx.textContent='Закрыть →';
+  qv.src='clips2/'+curId+'.mp4';q.classList.add('clip');muDown();
+  qv.play().catch(()=>{});
+ } else close();
+};
+qv.onended=()=>{muUp();};
 dim.onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 hint.onclick=()=>{ if(hints>0){hints--;hc.textContent=hints;if(!hints)hint.classList.add('off');} };
