@@ -51,6 +51,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 .tower.lit i{background:linear-gradient(180deg,#2a63c8,#143a86);box-shadow:0 0 2.4cqw rgba(90,160,255,.75)}
 .tower.lit .tw-ring{background:linear-gradient(180deg,#5aa0ff,#2a63c8);box-shadow:0 0 3cqw rgba(120,190,255,.9)}
+.fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:20;opacity:0;pointer-events:none;transition:opacity .5s;background:#000}
+.fv.on{opacity:1}
+.skip{position:absolute;right:2.2%;bottom:3.4%;z-index:22;display:none;font:700 1.3cqw 'Montserrat',sans-serif;color:#dbe7f7;
+ background:rgba(10,20,45,.65);border:.12cqw solid rgba(190,215,245,.45);border-radius:1cqw;padding:.7cqw 1.4cqw;cursor:pointer}
+.skip.on{display:block}
 .cmd{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(.85);opacity:0;z-index:12;text-align:center;
  transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.3,1.3);pointer-events:none}
 .cmd.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -93,6 +98,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <audio id="sFw" src="sfx_fw.mp3?v=1" preload="auto"></audio>
  <audio id="sTick" src="sfx_tick.mp3?v=1" preload="auto"></audio>
  <div class="ttl">Вся страна у экрана</div>
+ <video class="fv" id="fv" playsinline preload="auto"></video>
+ <button class="skip" id="skip">Пропустить видео →</button>
  <div class="cmd" id="cmd"></div>
  <div class="num" id="num"></div>
  <div class="fw" id="fw"></div>
@@ -175,8 +182,22 @@ function show(b,s){cmd.innerHTML='<b>'+b+'</b>'+(s?'<s>'+s+'</s>':'');cmd.classL
 function hide(){cmd.classList.remove('on');}
 
 let step=0,cdTimer=null;
+const fv=document.getElementById('fv'),skip=document.getElementById('skip');
+function playFrag(src,after){
+ fv.src=src;fv.classList.add('on');skip.classList.add('on');nx.disabled=true;
+ fade(0.03,500);fv.currentTime=0;fv.play().catch(()=>{endFrag(after);});
+ fv.onended=()=>endFrag(after);
+ skip.onclick=()=>{try{fv.pause();}catch(e){}endFrag(after);};
+}
+function endFrag(after){
+ fv.onended=null;fv.classList.remove('on');skip.classList.remove('on');nx.disabled=false;
+ setTimeout(()=>{try{fv.removeAttribute('src');fv.load();}catch(e){}},600);
+ if(!off)fade(VOL,1200);
+ if(after)after();
+}
 nx.onclick=()=>{
- if(step===0){step=1;show('ПОАПЛОДИРУЙТЕ СЕБЕ!','В ЭТОМ ГОДУ ВЫ СДЕЛАЛИ МНОГО ДЛЯ СЕБЯ И ДЛЯ ОКРУЖАЮЩИХ');nx.textContent='Зажечь первый квартал';}
+ if(step===0){step=1;nx.textContent='Зажечь первый квартал';
+  playFrag('fin/fin_1.mp4',()=>show('ПОАПЛОДИРУЙТЕ СЕБЕ!','В ЭТОМ ГОДУ ВЫ СДЕЛАЛИ МНОГО ДЛЯ СЕБЯ И ДЛЯ ОКРУЖАЮЩИХ'));}
  else if(step===1){step=2;hide();light(1,.85);sfx(sClap,'ok');
   setTimeout(()=>{show('ПОДНИМИТЕ БОКАЛЫ!','ЧОКНИТЕСЬ С СОСЕДНИМ СТОЛИКОМ');},900);
   nx.textContent='Зажечь второй квартал';}
