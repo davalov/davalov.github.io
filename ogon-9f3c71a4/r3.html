@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Голубой огонёк: раунд 3</title>
+<style>
+@font-face{font-family:'BadScript';src:url(fonts/marck-script-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'BadScript';src:url(fonts/marck-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
+.st{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);overflow:hidden;container-type:inline-size;background:#04081e}
+.hall{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;filter:blur(.6cqw) brightness(.42) saturate(1.15)}
+.beams{position:absolute;left:50%;top:-30%;width:120%;height:110%;transform:translateX(-50%);pointer-events:none;mix-blend-mode:screen;opacity:.3}
+.beams i{position:absolute;top:0;width:14cqw;height:100%;transform-origin:50% 0;filter:blur(.9cqw);
+ background:linear-gradient(180deg,rgba(130,195,255,.5),rgba(90,160,255,.14) 45%,rgba(60,130,255,0) 80%);animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(var(--a))}to{transform:rotate(calc(var(--a) + 5deg))}}
+.bok{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bok i{position:absolute;border-radius:50%;filter:blur(.5cqw);animation:drift linear infinite}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(.9);opacity:.15}50%{transform:translate3d(1.5cqw,-3cqw,0) scale(1.1);opacity:.5}100%{transform:translate3d(0,-6cqw,0) scale(.9);opacity:.15}}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;border-radius:50%;background:rgba(235,245,255,.9);box-shadow:0 0 .4cqw rgba(200,225,255,.8);animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-6cqw);opacity:0}10%{opacity:.9}100%{transform:translateY(62cqw) translateX(3cqw);opacity:0}}
+.glow{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:86cqw;height:40cqw;pointer-events:none;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(70,150,255,.3),rgba(70,150,255,0) 70%)}
+.vig{position:absolute;inset:0;background:radial-gradient(80% 68% at 50% 46%,rgba(0,0,0,0),rgba(2,6,22,.7) 100%),linear-gradient(180deg,rgba(2,8,26,.45) 0%,rgba(0,0,0,0) 20%)}
+.sp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sp i{position:absolute;border-radius:50%;background:#eaf2ff;box-shadow:0 0 .45cqw rgba(225,240,255,.95);animation:tw linear infinite}
+@keyframes tw{0%{transform:translateY(0) scale(.5);opacity:0}18%{opacity:.95}55%{transform:translateY(-5cqw) scale(1);opacity:.75}100%{transform:translateY(-12cqw) scale(.4);opacity:0}}
+.ttl{position:absolute;top:9.5%;left:0;right:0;text-align:center;font:400 7.4cqw/1 'BadScript',cursive;
+ background:linear-gradient(180deg,#ffffff 0%,#e8f2ff 28%,#9fb6cf 55%,#f2f8ff 72%,#b9c9dc 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 .12cqw .06cqw rgba(0,0,0,.55)) drop-shadow(0 0 1.1cqw rgba(120,185,255,.45))}
+.cnt{position:absolute;right:2.2%;top:4.4%;font:700 1.75cqw 'Montserrat',sans-serif;letter-spacing:.12em;color:#eaf3ff;
+ background:linear-gradient(180deg,rgba(28,48,96,.75),rgba(8,18,48,.8));border:.12cqw solid rgba(190,215,245,.55);
+ border-radius:1cqw;padding:.7cqw 1.4cqw;box-shadow:0 .3cqw .9cqw rgba(0,0,0,.5),inset 0 .12cqw 0 rgba(255,255,255,.25)}
+.cnt b{color:#9fd0ff}
+.ms{position:absolute;left:2.2%;top:11.5%;font:700 1.1cqw 'Montserrat',sans-serif;color:#cfe0f5;background:rgba(10,20,45,.5);
+ border:.12cqw solid rgba(190,215,245,.4);border-radius:.8cqw;padding:.5cqw 1cqw;cursor:pointer;z-index:6}
+.ms.off{color:#7d8ea6;border-color:rgba(150,170,195,.3)}
+.fs{position:absolute;left:2.2%;top:4.4%;font:700 1.1cqw 'Montserrat',sans-serif;color:#cfe0f5;background:rgba(10,20,45,.5);
+ border:.12cqw solid rgba(190,215,245,.4);border-radius:.8cqw;padding:.5cqw 1cqw;cursor:pointer;z-index:6}
+.card{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%);width:74cqw;box-sizing:border-box;
+ padding:2.4cqw 3.2cqw;border-radius:2cqw;z-index:4;text-align:center;
+ background:linear-gradient(180deg,rgba(16,34,74,.86),rgba(6,16,44,.92));
+ border:.14cqw solid rgba(170,205,245,.45);
+ box-shadow:0 1.4cqw 3.4cqw rgba(0,0,0,.6),inset 0 .14cqw 0 rgba(255,255,255,.22),0 0 3.5cqw rgba(60,140,255,.28)}
+.card{transition:opacity .35s}
+.card.quiet{opacity:.42}
+.card .tag{font:700 1.35cqw 'Montserrat',sans-serif;letter-spacing:.2em;color:#9fd0ff;text-transform:uppercase}
+.card .nm{margin-top:1.1cqw;font:700 3.5cqw 'Montserrat',sans-serif;color:#fff;text-shadow:0 .2cqw .5cqw rgba(0,0,0,.6)}
+.card .sub{margin-top:.9cqw;font:700 1.45cqw 'Montserrat',sans-serif;color:rgba(215,232,255,.72);letter-spacing:.04em}
+.words{margin-top:1.8cqw;display:flex;gap:1.8cqw;justify-content:center;flex-wrap:wrap}
+.words b{display:block;font:700 2.5cqw 'Montserrat',sans-serif;color:#07142e;padding:1cqw 2.2cqw;border-radius:1.2cqw;
+ background:linear-gradient(180deg,#f2f8ff,#b7cdea 60%,#e6f1ff);box-shadow:0 .5cqw 1.1cqw rgba(0,0,0,.5),inset 0 .14cqw 0 rgba(255,255,255,.95)}
+.trio{margin-top:1.5cqw;display:flex;gap:3.4cqw;justify-content:center}
+.trio div{font:700 1.3cqw 'Montserrat',sans-serif;color:#dbe7f7;letter-spacing:.06em}
+.trio i{display:block;margin:0 auto .7cqw;width:5cqw;height:5cqw;border-radius:50%;font-style:normal;
+ font:700 2.6cqw/5cqw 'Montserrat',sans-serif;color:#07142e;
+ background:linear-gradient(180deg,#eaf3ff,#a9c4e4 55%,#dceaff);box-shadow:0 .4cqw 1cqw rgba(0,0,0,.5)}
+.tmr{margin-top:1.6cqw;font:700 4.6cqw 'Montserrat',sans-serif;color:#eaf3ff;letter-spacing:.06em;
+ text-shadow:0 0 2cqw rgba(120,190,255,.6);min-height:5cqw}
+.tmr.hot{color:#ffd45e;text-shadow:0 0 2.4cqw rgba(255,190,80,.7)}
+.live{position:absolute;left:50%;top:30%;white-space:nowrap;transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:25;pointer-events:none;
+ padding:2.4cqw 4.6cqw;border-radius:1.8cqw;text-align:center;transition:transform .4s cubic-bezier(.2,.9,.3,1.3),opacity .3s;
+ background:linear-gradient(180deg,rgba(220,60,70,.95),rgba(150,20,35,.95));border:.18cqw solid rgba(255,220,220,.75);
+ box-shadow:0 0 4cqw rgba(255,80,90,.6),inset 0 .16cqw 0 rgba(255,255,255,.4)}
+.live.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.live b{display:block;font:700 3cqw 'Montserrat',sans-serif;color:#fff;letter-spacing:.06em}
+.live s{display:block;text-decoration:none;margin-top:.7cqw;font:700 1.4cqw 'Montserrat',sans-serif;color:rgba(255,228,228,.9);letter-spacing:.22em}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.conf i{position:absolute;top:-6%;width:.85cqw;height:1.5cqw;border-radius:.15cqw;opacity:0;animation:cfall linear forwards}
+@keyframes cfall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}6%{opacity:1}100%{opacity:.15;transform:translate3d(var(--dx),66cqw,0) rotate(var(--rot))}}
+.bar{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:space-between;align-items:center;padding:0 2.2%;box-sizing:border-box;z-index:5}
+.bar .mn{font:700 1.5cqw 'Montserrat',sans-serif;color:#dbe7f7;background:rgba(10,20,45,.6);border:.12cqw solid rgba(190,215,245,.45);border-radius:1cqw;padding:.8cqw 1.6cqw;cursor:pointer}
+.bar .nx{font:700 1.9cqw 'Montserrat',sans-serif;color:#07142e;cursor:pointer;border:0;border-radius:1.1cqw;padding:1cqw 2.6cqw;
+ background:linear-gradient(180deg,#eaf3ff,#a9c4e4 55%,#dceaff);box-shadow:0 .4cqw 1cqw rgba(0,0,0,.55),inset 0 .14cqw 0 rgba(255,255,255,.9)}
+</style></head><body>
+<div class="st" id="st">
+ <video class="hall" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video>
+ <div class="beams" id="bm"></div><div class="bok" id="bk"></div><div class="glow"></div>
+ <div class="snow" id="sn"></div><div class="vig"></div><div class="sp" id="sp"></div>
+ <button class="fs" id="fs">На весь экран</button>
+ <button class="ms" id="ms">♪ Музыка</button>
+ <audio id="mu" src="music.mp3" loop></audio>
+ <audio id="sFan" src="sfx_fanfare.mp3" preload="auto"></audio>
+ <div class="cnt" id="cnt"></div>
+ <div class="ttl">Тост в прямом эфире</div>
+ <div class="card" id="card"></div>
+ <div class="live" id="live"><b>ТОСТ ПРИНЯТ В ЭФИР!</b><s>ОСТАНКИНО · ПРЯМОЕ ВКЛЮЧЕНИЕ</s></div>
+ <div class="conf" id="conf"></div>
+ <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Таймер 20 секунд</button></div>
+</div>
+<script>
+/* ===== ЗАДАНИЯ: правятся тут ===== */
+const TOSTY=[
+ {n:'Тост за коллектив',w:['премия','пингвин','ипотека']},
+ {n:'Тост за руководителя',w:['селёдка','Мальдивы','совещание']},
+ {n:'Романтический тост',w:['батарея','поцелуй','отчёт']},
+ {n:'Тост из будущего',w:['робот','отпуск','оливье']},
+ {n:'Финальный тост',w:['мандарин','зарплата','я тебя люблю'],trio:true}
+];
+const SEC=20;
+/* ================================== */
+const card=document.getElementById('card'),cnt=document.getElementById('cnt'),nx=document.getElementById('nx'),
+ live=document.getElementById('live'),cf=document.getElementById('conf');
+let cur=0,phase=0,tid=null,left=SEC;
+
+/* музыка */
+const mu=document.getElementById('mu'),msb=document.getElementById('ms'),sFan=document.getElementById('sFan');
+const VOL=0.3;let fdt=null,off=sessionStorage.getItem('mOff')==='1';
+try{const t=parseFloat(sessionStorage.getItem('mt')||'0');if(t>0)mu.currentTime=t;}catch(e){}
+function fade(to,ms){clearInterval(fdt);const from=mu.volume,st=Date.now();
+ fdt=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);mu.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+  if(k>=1){clearInterval(fdt);if(to===0)mu.pause();}},40);}
+function muStart(){if(off)return;mu.volume=0;mu.play().then(()=>fade(VOL,1400)).catch(()=>{
+ const go=()=>{document.removeEventListener('click',go);document.removeEventListener('keydown',go);muStart();};
+ document.addEventListener('click',go);document.addEventListener('keydown',go);});}
+function msDraw(){msb.textContent=off?'♪ Музыка выкл':'♪ Музыка';msb.classList.toggle('off',off);}
+msb.onclick=()=>{off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
+ if(off){fade(0,400);}else{mu.volume=0;mu.play().catch(()=>{});fade(VOL,700);}};
+msDraw();muStart();
+addEventListener('beforeunload',()=>{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}});
+
+const CC=['#ffd45e','#8fd4ff','#ff7b9c','#aaf0c8','#ffffff','#b9a3ff'];
+function confetti(){cf.innerHTML='';
+ for(let i=0;i<110;i++){const e=document.createElement('i');
+  e.style.cssText='left:'+(Math.random()*100).toFixed(1)+'%;background:'+CC[i%CC.length]+';--dx:'+((Math.random()-.5)*34).toFixed(1)+'cqw;--rot:'+(Math.random()*900-450).toFixed(0)+'deg;animation-duration:'+(Math.random()*1.6+2.2).toFixed(2)+'s;animation-delay:'+(Math.random()*.5).toFixed(2)+'s;height:'+(Math.random()*1.2+.9).toFixed(2)+'cqw';
+  cf.appendChild(e);}
+ setTimeout(()=>{cf.innerHTML='';},4500);}
+
+function draw(){
+ const t=TOSTY[cur];phase=0;left=SEC;clearInterval(tid);
+ cnt.innerHTML='ТОСТ <b>'+(cur+1)+'</b> / '+TOSTY.length;
+ card.innerHTML='<div class="tag">суфлёр · задание '+(cur+1)+'</div><div class="nm">'+t.n+'</div>'+
+  (t.trio?'<div class="sub">три человека из трёх разных столиков</div>':'<div class="sub">в тосте должны прозвучать все три слова</div>')+
+  '<div class="words">'+t.w.map(w=>'<b>'+w+'</b>').join('')+'</div>'+
+  (t.trio?'<div class="trio"><div><i>1</i>начинает</div><div><i>2</i>продолжает</div><div><i>3</i>заканчивает</div></div>':'')+
+  '<div class="tmr" id="tm"></div>';
+ nx.textContent='Таймер '+SEC+' секунд';
+}
+function tick(){
+ const tm=document.getElementById('tm');
+ tm.textContent=left>0?left:'ВРЕМЯ!';
+ tm.classList.toggle('hot',left<=5);
+ if(left<=0){clearInterval(tid);nx.textContent='Тост принят в эфир!';phase=2;}
+ left--;
+}
+nx.onclick=()=>{
+ if(phase===0){phase=1;left=SEC;tick();tid=setInterval(tick,1000);nx.textContent='Пропустить таймер';}
+ else if(phase===1){clearInterval(tid);left=0;tick();}
+ else if(phase===2){
+  phase=3;live.classList.add('on');card.classList.add('quiet');confetti();
+  try{sFan.currentTime=0;sFan.volume=off?0:.9;sFan.play().catch(()=>{});}catch(e){}
+  fade(0.05,500);setTimeout(()=>{if(!off)fade(VOL,1200);},5200);
+  nx.textContent=(cur<TOSTY.length-1)?'Следующий тост →':'← В главное меню';
+ } else {
+  live.classList.remove('on');card.classList.remove('quiet');
+  if(cur<TOSTY.length-1){cur++;draw();}
+  else{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}location.href='menu.html';}
+ }
+};
+document.getElementById('mn').onclick=()=>{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}location.href='menu.html';};
+document.getElementById('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();};
+/* фон */
+const bm=document.getElementById('bm');
+[[-26,8],[-14,22],[12,62],[24,78],[-4,40]].forEach(([a,l])=>{const e=document.createElement('i');
+ e.style.cssText='left:'+l+'%;--a:'+a+'deg;animation-delay:-'+(Math.random()*10).toFixed(1)+'s';bm.appendChild(e);});
+const bk=document.getElementById('bk'),cols=['rgba(120,185,255,.3)','rgba(255,220,160,.2)','rgba(190,225,255,.26)','rgba(90,150,255,.24)'];
+for(let i=0;i<22;i++){const e=document.createElement('i');const z=(Math.random()*4+1.4).toFixed(1);
+ e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;background:radial-gradient(circle,'+cols[i%4]+',rgba(0,0,0,0) 70%);animation-duration:'+(Math.random()*12+14).toFixed(1)+'s;animation-delay:-'+(Math.random()*20).toFixed(1)+'s';bk.appendChild(e);}
+const sn=document.getElementById('sn');
+for(let i=0;i<40;i++){const e=document.createElement('i');const z=(Math.random()*.3+.12).toFixed(2);
+ e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;top:0;animation-duration:'+(Math.random()*14+16).toFixed(1)+'s;animation-delay:-'+(Math.random()*26).toFixed(1)+'s;opacity:0';sn.appendChild(e);}
+const sp=document.getElementById('sp');
+for(let i=0;i<30;i++){const e=document.createElement('i');const z=(Math.random()*.42+.14).toFixed(2);
+ e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*95).toFixed(1)+'%;animation-duration:'+(Math.random()*8+7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s;opacity:0';sp.appendChild(e);}
+draw();
+</script></body></html>
