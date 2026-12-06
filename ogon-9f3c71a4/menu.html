@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Голубой огонёк: меню</title>
+<style>
+@font-face{font-family:'BadScript';src:url(fonts/marck-script-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'BadScript';src:url(fonts/marck-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Lobster';src:url(fonts/lobster-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Lobster';src:url(fonts/lobster-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Comfortaa';font-weight:700;src:url(fonts/comfortaa-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Comfortaa';font-weight:700;src:url(fonts/comfortaa-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.st{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);overflow:hidden;container-type:inline-size}
+.st video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,40,.5) 0%,rgba(4,10,40,0) 25%,rgba(4,10,40,0) 75%,rgba(4,10,40,.5) 100%),linear-gradient(180deg,rgba(4,10,40,.55) 0%,rgba(4,10,40,0) 22%)}
+.ttl{position:absolute;top:2.2%;left:0;right:0;text-align:center;font:400 7.6cqw/1.1 'BadScript',cursive;color:#fff;letter-spacing:.01em;-webkit-text-stroke:.06cqw #fff;
+ text-shadow:0 0 .08em #fff,0 0 .25em #7fd0ff,0 0 .6em #2b7bff,0 .06em .02em #0b2a8a}
+.ttl b{font-weight:400}
+.lg{position:absolute;right:2.2%;top:3.4%;width:9%;aspect-ratio:1;background:url(logo.png) center/contain no-repeat;opacity:1;filter:drop-shadow(0 0 .6cqw rgba(0,0,0,.6)) drop-shadow(0 0 1.2cqw rgba(120,185,255,.5))}
+.air{position:absolute;right:9.6%;top:6.2%;display:flex;align-items:center;gap:.6cqw;font:700 1.15cqw 'Montserrat',sans-serif;letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.35);border:.1cqw solid rgba(255,255,255,.35);border-radius:.6cqw;padding:.45cqw .9cqw}.air i{width:.9cqw;height:.9cqw;border-radius:50%;background:#ff2b4a;box-shadow:0 0 .8cqw #ff2b4a;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.25}}
+@keyframes lgp{0%,100%{filter:drop-shadow(0 0 .5cqw rgba(120,190,255,.9)) drop-shadow(0 0 1.4cqw rgba(43,123,255,.7))}50%{filter:drop-shadow(0 0 .8cqw rgba(160,210,255,1)) drop-shadow(0 0 2.2cqw rgba(43,123,255,.9))}}
+.btns{position:absolute;top:33%;width:33%;display:flex;flex-direction:column;gap:1.8cqw}
+.btns button{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font:700 2.15cqw/1.2 'Comfortaa',sans-serif;min-height:8.4cqw;box-sizing:border-box;color:#fff;padding:1cqw 3.4cqw 1cqw 6cqw;border-radius:1.6cqw;cursor:pointer;
+ background:linear-gradient(135deg,rgba(18,40,140,.82),rgba(8,18,70,.82));border:.18cqw solid rgba(255,255,255,.55);box-shadow:0 0 1.2cqw rgba(60,140,255,.55),inset 0 0 .8cqw rgba(120,190,255,.35);
+ backdrop-filter:blur(4px);transition:transform .15s,box-shadow .15s}
+.btns button i{position:absolute;left:1.4cqw;top:50%;transform:translateY(-50%);font-family:'Montserrat',sans-serif;width:3.6cqw;height:3.6cqw;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:2cqw;background:#ff4fa3;box-shadow:0 0 .8cqw #ff4fa3}
+.btns button:hover{transform:translateX(-.4cqw) scale(1.03);box-shadow:0 0 2cqw rgba(255,79,163,.8),inset 0 0 .8cqw rgba(255,160,210,.4);border-color:#ffd1e8}
+.btns.l{left:1.8%}.btns.r{right:1.8%}.btns.r button i{left:auto;right:1.4cqw}.btns.r button{padding:1cqw 6cqw 1cqw 3.4cqw}
+.host{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fin{position:absolute;left:1.6%;bottom:2.5%;font:700 1.1cqw 'Montserrat',sans-serif;color:#fff;background:rgba(0,0,0,.35);border:.12cqw solid rgba(255,255,255,.5);border-radius:.8cqw;padding:.5cqw .9cqw;cursor:pointer}
+.fs{position:absolute;right:1.6%;bottom:2.5%;font:700 1cqw 'Montserrat',sans-serif;color:#fff;background:rgba(0,0,0,.35);border:.12cqw solid rgba(255,255,255,.5);border-radius:.8cqw;padding:.5cqw .9cqw;cursor:pointer}
+</style></head><body>
+<div class="st">
+ <video id="bg" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video>
+ <div class="sh"></div>
+ <div class="lg"></div>
+ <div class="ttl">Голубой <b>огонёк</b></div>
+ <div class="btns l">
+  <button onclick="location.href='r1.html'"><i>1</i>Машина времени</button>
+  <button onclick="alert('Раунд 2 в работе')"><i>2</i>Хит-табло</button>
+ </div>
+ <div class="btns r">
+  <button onclick="alert('Раунд 3 в работе')"><i>3</i>Тост в прямом эфире</button>
+  <button onclick="alert('Раунд 4 в работе')"><i>4</i>Привет из прошлого</button>
+ </div>
+ <button class="fin" onclick="alert('Финал в работе')">★ Финал</button>
+ <button class="fs" onclick="document.documentElement.requestFullscreen()">На весь экран</button>
+</div>
+<script>
+const bg=document.getElementById('bg');
+const mu=new Audio('music.mp3');mu.loop=true;mu.volume=.8;document.addEventListener('click',()=>{mu.paused&&mu.play().catch(()=>{})},{once:true});
+</script>
+</body></html>
