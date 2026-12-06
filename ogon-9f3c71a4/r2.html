@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Голубой огонёк: раунд 2</title>
+<style>
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
+.st{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);overflow:hidden;container-type:inline-size;background:#04081e}
+.hall{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;filter:blur(.75cqw) brightness(.36) saturate(1.15)}
+.vig{position:absolute;inset:0;background:radial-gradient(82% 70% at 50% 46%,rgba(0,0,0,0),rgba(2,6,22,.78) 100%),linear-gradient(180deg,rgba(2,8,26,.5) 0%,rgba(0,0,0,0) 22%)}
+.sp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sp i{position:absolute;border-radius:50%;background:#eaf2ff;box-shadow:0 0 .45cqw rgba(225,240,255,.95);animation:tw linear infinite}
+@keyframes tw{0%{transform:translateY(0) scale(.5);opacity:0}18%{opacity:.9}55%{transform:translateY(-5cqw) scale(1);opacity:.7}100%{transform:translateY(-12cqw) scale(.4);opacity:0}}
+.ttl{position:absolute;left:3%;top:4.5%;width:26%}
+.hint{position:absolute;right:3%;top:6%;display:flex;align-items:center;gap:1.2cqw;
+ font:700 1.55cqw 'Montserrat',sans-serif;letter-spacing:.06em;color:#eaf3ff;
+ background:linear-gradient(180deg,rgba(26,56,112,.68),rgba(8,20,52,.72));border:.1cqw solid rgba(190,215,245,.5);
+ border-radius:1cqw;padding:.8cqw 1.5cqw;cursor:pointer;box-shadow:0 .3cqw .9cqw rgba(0,0,0,.45),inset 0 .12cqw 0 rgba(255,255,255,.3)}
+.hint b{color:#9fd0ff;font-size:2cqw}
+.hint.off{opacity:.35;cursor:default}
+.board{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:92cqw;display:grid;grid-template-columns:repeat(5,1fr);gap:1.1cqw}
+.th{font:700 1.5cqw/1.15 'Montserrat',sans-serif;letter-spacing:.04em;color:#eaf3ff;text-align:center;text-transform:uppercase;
+ padding:1.1cqw .6cqw;border-radius:1cqw;min-height:2.4cqw;display:grid;place-items:center;
+ background:linear-gradient(180deg,rgba(40,80,150,.6),rgba(10,24,58,.72));border:.1cqw solid rgba(190,215,245,.45);
+ box-shadow:inset 0 .12cqw 0 rgba(255,255,255,.3),0 .3cqw .8cqw rgba(0,0,0,.4)}
+.cl{position:relative;height:7.4cqw;display:grid;place-items:center;cursor:pointer;border-radius:1.1cqw;
+ font:700 3.6cqw 'Montserrat',sans-serif;color:#dbeaff;text-shadow:0 0 .9cqw rgba(140,200,255,.6);
+ background:linear-gradient(155deg,rgba(25,50,84,.72),rgba(7,22,50,.92) 65%);
+ border:.09cqw solid rgba(213,231,255,.45);
+ box-shadow:inset 0 .09cqw .4cqw rgba(220,236,255,.28),0 .35cqw 1cqw rgba(0,0,0,.4);
+ backdrop-filter:blur(6px);transition:transform .15s,box-shadow .15s,border-color .15s,opacity .3s}
+.cl:hover{transform:translateY(-.4cqw);border-color:#cfe4ff;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.5),0 0 1.8cqw rgba(110,180,255,.6)}
+.cl.done{opacity:.28;pointer-events:none;color:#8fa6c4;text-shadow:none}
+.q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;
+ width:74cqw;min-height:34cqw;box-sizing:border-box;padding:4cqw 4.5cqw;border-radius:2cqw;z-index:20;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+ background:linear-gradient(160deg,rgba(14,34,74,.94),rgba(5,13,36,.97));
+ border:.12cqw solid rgba(190,220,255,.45);
+ box-shadow:0 2cqw 4cqw rgba(0,0,0,.6),0 0 3cqw rgba(60,140,255,.45),inset 0 .14cqw 0 rgba(255,255,255,.3);
+ transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+.q.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.q .tag{font:700 1.4cqw 'Montserrat',sans-serif;letter-spacing:.2em;color:#9fd0ff;text-transform:uppercase;margin-bottom:2cqw}
+.q .txt{font:700 3.2cqw/1.3 'Montserrat',sans-serif;color:#f4f9ff}
+.q .ans{margin-top:2.6cqw;font:700 3cqw/1.2 'Montserrat',sans-serif;color:#ffd9ec;opacity:0;transition:opacity .35s;
+ text-shadow:0 0 1.2cqw rgba(255,130,190,.5)}
+.q.show .ans{opacity:1}
+.dim{position:absolute;inset:0;background:rgba(2,6,22,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+.dim.on{opacity:1}
+.bar{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:space-between;align-items:center;padding:0 2.5%;box-sizing:border-box;z-index:30}
+.bar .mn{font:700 1.5cqw 'Montserrat',sans-serif;color:#dbe7f7;background:rgba(10,20,45,.6);border:.12cqw solid rgba(190,215,245,.45);border-radius:1cqw;padding:.8cqw 1.6cqw;cursor:pointer}
+.bar .nx{font:700 1.9cqw 'Montserrat',sans-serif;color:#07142e;cursor:pointer;border:0;border-radius:1.1cqw;padding:1cqw 2.6cqw;
+ background:linear-gradient(180deg,#eaf3ff,#a9c4e4 55%,#dceaff);box-shadow:0 .4cqw 1cqw rgba(0,0,0,.55),inset 0 .14cqw 0 rgba(255,255,255,.9);visibility:hidden}
+.bar .nx.on{visibility:visible}
+</style></head><body>
+<div class="st">
+ <video class="hall" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video>
+ <div class="vig"></div><div class="sp" id="sp"></div>
+ <img class="ttl" src="titul_r2.png" alt="Хит-табло" onerror="this.style.display='none'">
+ <div class="hint" id="hint">ПОМОЩЬ ДРУГА <b id="hc">2</b></div>
+ <div class="board" id="b"></div>
+ <div class="dim" id="dim"></div>
+ <div class="q" id="q"><div class="tag" id="qt"></div><div class="txt" id="qx"></div><div class="ans" id="qa"></div></div>
+ <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Показать ответ</button></div>
+</div>
+<script>
+/* ===== ВОПРОСЫ: правятся тут ===== */
+const TEMY=[
+ {n:'Женские имена',q:[
+  ['Как зовут маму в песне группы «Серебро»?','Люба'],
+  ['Как зовут девушку в хите Андрея Губина?','Лиза'],
+  ['Кому передаёт «Салют» Валерий Меладзе?','Вере'],
+  ['Как зовут мадам у Аллы Пугачёвой?','Брошкина']]},
+ {n:'Числа',q:[
+  ['Сколько минут у Людмилы Гурченко?','Пять'],
+  ['Сколько лет героине «Руки Вверх»?','Восемнадцать'],
+  ['Какой по счёту лепесток у группы Hi-Fi?','Седьмой'],
+  ['В каком классе учится девочка у Виктора Цоя?','В восьмом, «Восьмиклассница»']]},
+ {n:'Цвета',q:[
+  ['Какого цвета глаза у такси Михаила Боярского?','Зелёные'],
+  ['Какие цветы и какого цвета у Наташи Королёвой?','Жёлтые тюльпаны'],
+  ['Какого цвета луна у Бориса Моисеева и Николая Трубача?','Голубая'],
+  ['Какого цвета мотылёк у Валерия Меладзе?','Белый, «Самба белого мотылька»']]},
+ {n:'Города',q:[
+  ['Куда хочет мальчик у Мурата Насырова?','В Тамбов'],
+  ['О каком городе «Лучший город Земли» у Муслима Магомаева?','Москва'],
+  ['Какой город и какой год у «Мумий Тролля»?','Владивосток 2000'],
+  ['Как называется город у Игоря Корнелюка?','Никак, это «Город, которого нет»']]},
+ {n:'Животные',q:[
+  ['Кем работает герой песни RASA?','Пчеловод'],
+  ['Какой зверь сравнивает себя с шоколадкой у Пьера Нарцисса?','Заяц'],
+  ['Какая птица у Виктора Цоя?','Кукушка'],
+  ['Кто пара дельфину у Наташи Королёвой?','Русалка']]}
+];
+/* ================================= */
+const b=document.getElementById('b'),q=document.getElementById('q'),dim=document.getElementById('dim'),
+ qt=document.getElementById('qt'),qx=document.getElementById('qx'),qa=document.getElementById('qa'),
+ nx=document.getElementById('nx'),hint=document.getElementById('hint'),hc=document.getElementById('hc');
+let cur=null,hints=2;
+TEMY.forEach(t=>{const d=document.createElement('div');d.className='th';d.textContent=t.n;b.appendChild(d);});
+for(let i=0;i<4;i++){
+ TEMY.forEach((t,c)=>{const d=document.createElement('div');d.className='cl';d.textContent=i+1;
+  d.onclick=()=>open(c,i,d);b.appendChild(d);});
+}
+function open(c,i,el){
+ cur=el;const t=TEMY[c];
+ qt.textContent=t.n+' · вопрос '+(i+1);qx.textContent=t.q[i][0];qa.textContent=t.q[i][1];
+ q.classList.remove('show');q.classList.add('on');dim.classList.add('on');
+ nx.classList.add('on');nx.textContent='Показать ответ';
+}
+function close(){q.classList.remove('on','show');dim.classList.remove('on');nx.classList.remove('on');
+ if(cur){cur.classList.add('done');cur=null;}}
+nx.onclick=()=>{ if(!q.classList.contains('show')){q.classList.add('show');nx.textContent='Закрыть →';} else close(); };
+dim.onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+hint.onclick=()=>{ if(hints>0){hints--;hc.textContent=hints;if(!hints)hint.classList.add('off');} };
+document.getElementById('mn').onclick=()=>{location.href='menu.html';};
+const sp=document.getElementById('sp');
+for(let i=0;i<30;i++){const e=document.createElement('i');const z=(Math.random()*.42+.14).toFixed(2);
+ e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*95).toFixed(1)+'%;animation-duration:'+(Math.random()*8+7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s;opacity:0';sp.appendChild(e);}
+</script></body></html>
