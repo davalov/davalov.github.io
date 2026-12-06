@@ -143,8 +143,8 @@ body.ans .hint{opacity:0}
  <div class="row" id="row"></div>
  <div class="conf" id="conf"></div>
  <div class="bliz" id="bliz"></div>
- <audio id="sOk" src="sfx_ok.mp3" preload="auto"></audio>
- <audio id="sBad" src="sfx_bad.mp3" preload="auto"></audio>
+ <audio id="sOk" src="sfx_ok.mp3?v=2" preload="auto"></audio>
+ <audio id="sBad" src="sfx_bad.mp3?v=2" preload="auto"></audio>
  <div class="hint" id="hint">кассеты можно перетаскивать мышкой</div>
  <div class="dim" id="dim"></div>
  <div class="scr" id="scr"><video id="vid" playsinline></video><div class="tag" id="vtag"></div><button class="cl" id="cl">✕</button></div>
@@ -253,11 +253,22 @@ function blizzard(){bz.innerHTML='';
  bz.classList.add('on');row.classList.add('shake');
  setTimeout(()=>{row.classList.remove('shake');},1300);
  setTimeout(()=>{bz.classList.remove('on');setTimeout(()=>bz.innerHTML='',600);},3000);}
-function sfx(a){try{a.currentTime=0;a.volume=off?0:.85;a.play().catch(()=>{});}catch(e){}}
+let AC=null;
+function beep(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const t0=AC.currentTime;
+ const seq=kind==='bad'?[[330,0,.35],[262,.25,.5]]:[[523,0,.2],[659,.18,.2],[784,.36,.45]];
+ seq.forEach(([f,d,l])=>{const o=AC.createOscillator(),g=AC.createGain();
+  o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);
+  g.gain.exponentialRampToValueAtTime(.3,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+l);
+  o.connect(g);g.connect(AC.destination);o.start(t0+d);o.stop(t0+d+l+.05);});}catch(e){}}
+function sfx(a,kind){
+ if(!a||!a.src||(a.readyState===0&&a.networkState===3)){beep(kind);return;}
+ try{a.currentTime=0;a.volume=.9;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>beep(kind));}catch(e){beep(kind);}
+ if(a.error)beep(kind);}
 nx.onclick=()=>{
  if(!ans){ans=true;document.body.classList.add('ans');
   const ok=rightOrder();
-  if(ok){confetti();sfx(sOk);}else{blizzard();sfx(sBad);}
+  if(ok){confetti();sfx(sOk,'ok');}else{blizzard();sfx(sBad,'bad');}
   setTimeout(()=>{
    flip(()=>{[...row.children].sort((a,b)=>SONGS[a.dataset.id].y-SONGS[b.dataset.id].y).forEach(k=>row.appendChild(k));});
   },ok?250:900);
