@@ -82,10 +82,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <button class="ms" id="ms">♪ Музыка</button>
  <audio id="mu" src="music.mp3" loop></audio>
  <audio id="sFan" src="sfx_fanfare.mp3" preload="auto"></audio>
+ <audio id="sTime" src="sfx_time.mp3" preload="auto"></audio>
  <div class="cnt" id="cnt"></div>
  <div class="ttl">Тост в прямом эфире</div>
  <div class="card" id="card"></div>
- <div class="live" id="live"><b>ТОСТ ПРИНЯТ В ЭФИР!</b><s>ОСТАНКИНО · ПРЯМОЕ ВКЛЮЧЕНИЕ</s></div>
+ <div class="live" id="live"><b>ТОСТ ПРИНЯТ В ЭФИР!</b></div>
  <div class="conf" id="conf"></div>
  <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Таймер 20 секунд</button></div>
 </div>
@@ -93,13 +94,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 /* ===== ЗАДАНИЯ: правятся тут ===== */
 const TOSTY=[
  {n:'Тост за коллектив',w:['премия','пингвин','ипотека']},
- {n:'Тост за руководителя',w:['селёдка','Мальдивы','совещание']},
+ {n:'Тост за уходящий год',w:['гирлянда','чемодан','спасибо']},
  {n:'Романтический тост',w:['батарея','поцелуй','отчёт']},
  {n:'Тост из будущего',w:['робот','отпуск','оливье']},
  {n:'Финальный тост',w:['мандарин','зарплата','я тебя люблю'],trio:true}
 ];
 const SEC=20;
 /* ================================== */
+const sTime=document.getElementById('sTime');
 const card=document.getElementById('card'),cnt=document.getElementById('cnt'),nx=document.getElementById('nx'),
  live=document.getElementById('live'),cf=document.getElementById('conf');
 let cur=0,phase=0,tid=null,left=SEC;
@@ -141,7 +143,9 @@ function tick(){
  const tm=document.getElementById('tm');
  tm.textContent=left>0?left:'ВРЕМЯ!';
  tm.classList.toggle('hot',left<=5);
- if(left<=0){clearInterval(tid);nx.textContent='Тост принят в эфир!';phase=2;}
+ if(left<=0){clearInterval(tid);nx.textContent='Тост принят в эфир!';phase=2;
+  try{sTime.currentTime=0;sTime.volume=off?0:.9;sTime.play().catch(()=>{});}catch(e){}
+  tm.classList.add('hot');}
  left--;
 }
 nx.onclick=()=>{
