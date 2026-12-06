@@ -114,6 +114,17 @@ dim.onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 hint.onclick=()=>{ if(hints>0){hints--;hc.textContent=hints;if(!hints)hint.classList.add('off');} };
 document.getElementById('mn').onclick=()=>{location.href='menu.html';};
+/* музыка с меню */
+const mu=new Audio('music.mp3');mu.loop=true;mu.volume=.8;
+const mt=parseFloat(sessionStorage.getItem('mt')||'0');if(mt>0)try{mu.currentTime=mt}catch(e){}
+mu.play().catch(()=>{});
+document.addEventListener('click',()=>{mu.paused&&mu.play().catch(()=>{})},{once:true});
+setInterval(()=>{if(!mu.paused)sessionStorage.setItem('mt',mu.currentTime)},500);
+addEventListener('pagehide',()=>sessionStorage.setItem('mt',mu.currentTime));
+let fade=null;
+function muDown(){clearInterval(fade);fade=setInterval(()=>{mu.volume=Math.max(0,mu.volume-0.07);if(mu.volume<=0.01){clearInterval(fade);mu.pause();}},60);}
+function muUp(){clearInterval(fade);if(mu.paused){mu.volume=0;mu.play().catch(()=>{});}
+ fade=setInterval(()=>{mu.volume=Math.min(.8,mu.volume+0.05);if(mu.volume>=.79)clearInterval(fade);},60);}
 const sp=document.getElementById('sp');
 for(let i=0;i<30;i++){const e=document.createElement('i');const z=(Math.random()*.42+.14).toFixed(2);
  e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*95).toFixed(1)+'%;animation-duration:'+(Math.random()*8+7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s;opacity:0';sp.appendChild(e);}

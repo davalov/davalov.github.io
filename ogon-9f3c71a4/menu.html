@@ -7,6 +7,7 @@
 @font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
+@keyframes fin{from{opacity:0}to{opacity:1}}
 .st{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);overflow:hidden;container-type:inline-size;background:#04081e}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sh{position:absolute;inset:0;background:
@@ -36,12 +37,19 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 .fin:hover{border-color:#cfe4ff;box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.5),0 0 2.2cqw rgba(110,180,255,.55)}
 .fs{position:absolute;left:2.4%;bottom:3.4%;font:700 1.15cqw 'Montserrat',sans-serif;color:#d7e6fa;cursor:pointer;
  background:rgba(8,18,45,.5);border:.1cqw solid rgba(176,212,255,.4);border-radius:.9cqw;padding:.6cqw 1.2cqw}
+.glit{position:absolute;right:3%;top:52%;width:48%;height:46%;pointer-events:none;overflow:hidden;z-index:1}
+.glit i{position:absolute;top:-3%;border-radius:50%;background:#fff;
+ box-shadow:0 0 .5cqw rgba(255,255,255,1),0 0 1.6cqw rgba(170,215,255,.9),0 0 3cqw rgba(90,160,255,.5);animation:gfall linear infinite}
+@keyframes gfall{0%{transform:translateY(-2cqw) scale(.5) rotate(0deg);opacity:0}
+ 12%{opacity:1}
+ 100%{transform:translateY(26cqw) translateX(2cqw) scale(1) rotate(220deg);opacity:0}}
 </style></head><body>
-<div class="st">
+<div class="st" style="animation:fin .8s ease">
  <video class="bg" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video>
  <div class="sh"></div>
  <div class="lg"></div>
  <img class="ttl" src="titul.png" alt="Голубой огонёк">
+ <div class="glit" id="glit"></div>
  <div class="col">
   <button onclick="location.href='r1.html'"><i>1</i><s></s>Машина времени</button>
   <button onclick="location.href='r2.html'"><i>2</i><s></s>Хит-табло</button>
@@ -51,6 +59,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <button class="fs" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">На весь экран</button>
 </div>
 <script>
+const gl=document.getElementById('glit');
+for(let i=0;i<55;i++){const e=document.createElement('i');const z=(Math.random()*.34+.18).toFixed(2);
+ e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+(Math.random()*5+5).toFixed(1)+'s;animation-delay:-'+(Math.random()*9).toFixed(1)+'s';
+ gl.appendChild(e);}
 const mu=new Audio('music.mp3');mu.loop=true;mu.volume=.8;
+const t=parseFloat(sessionStorage.getItem('mt')||'0');if(t>0)try{mu.currentTime=t}catch(e){}
+mu.play().catch(()=>{});
 document.addEventListener('click',()=>{mu.paused&&mu.play().catch(()=>{})},{once:true});
+setInterval(()=>{if(!mu.paused)sessionStorage.setItem('mt',mu.currentTime)},500);
+addEventListener('pagehide',()=>sessionStorage.setItem('mt',mu.currentTime));
 </script></body></html>
