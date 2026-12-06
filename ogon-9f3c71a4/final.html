@@ -56,7 +56,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 .cmd.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .cmd b{display:block;font:700 5.4cqw 'Montserrat',sans-serif;color:#fff;letter-spacing:.02em;
  text-shadow:0 0 2.6cqw rgba(120,190,255,.85),0 .3cqw .6cqw rgba(0,0,0,.7)}
-.cmd s{display:block;text-decoration:none;margin-top:1cqw;font:700 1.7cqw 'Montserrat',sans-serif;color:#9fd0ff;letter-spacing:.14em}
+.cmd s{display:block;text-decoration:none;margin-top:1.2cqw;font:700 1.85cqw 'Montserrat',sans-serif;color:#9fd0ff;letter-spacing:.08em;max-width:70cqw;margin-left:auto;margin-right:auto;line-height:1.35}
 .num{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);z-index:13;
  font:700 18cqw/1 'Montserrat',sans-serif;color:#fff;opacity:0;
  text-shadow:0 0 4cqw rgba(120,190,255,.9),0 0 9cqw rgba(60,140,255,.6)}
@@ -175,7 +175,7 @@ function hide(){cmd.classList.remove('on');}
 
 let step=0,cdTimer=null;
 nx.onclick=()=>{
- if(step===0){step=1;show('АПЛОДИСМЕНТЫ!','ВСЯ СТРАНА СМОТРИТ НА ВАС');nx.textContent='Зажечь первый квартал';}
+ if(step===0){step=1;show('ПОАПЛОДИРУЙТЕ СЕБЕ!','В ЭТОМ ГОДУ ВЫ СДЕЛАЛИ МНОГО ДЛЯ СЕБЯ И ДЛЯ ОКРУЖАЮЩИХ');nx.textContent='Зажечь первый квартал';}
  else if(step===1){step=2;hide();light(1,.85);sfx(sClap,'ok');
   setTimeout(()=>{show('ПОДНИМИТЕ БОКАЛЫ!','ЧОКНИТЕСЬ С СОСЕДНИМ СТОЛИКОМ');},900);
   nx.textContent='Зажечь второй квартал';}
