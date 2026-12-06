@@ -91,6 +91,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <audio id="sClap" src="sfx_clap.mp3?v=1" preload="auto"></audio>
  <audio id="sGlass" src="sfx_glass.mp3?v=1" preload="auto"></audio>
  <audio id="sFw" src="sfx_fw.mp3?v=1" preload="auto"></audio>
+ <audio id="sTick" src="sfx_tick.mp3?v=1" preload="auto"></audio>
  <div class="ttl">Вся страна у экрана</div>
  <div class="cmd" id="cmd"></div>
  <div class="num" id="num"></div>
@@ -102,7 +103,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 const city=document.getElementById('city'),cmd=document.getElementById('cmd'),num=document.getElementById('num'),
  fw=document.getElementById('fw'),cf=document.getElementById('conf'),tw=document.getElementById('tw'),
  gb=document.getElementById('gb'),nx=document.getElementById('nx');
-const sClap=document.getElementById('sClap'),sGlass=document.getElementById('sGlass'),sFw=document.getElementById('sFw');
+const sClap=document.getElementById('sClap'),sGlass=document.getElementById('sGlass'),sFw=document.getElementById('sFw'),sTick=document.getElementById('sTick');
 
 /* музыка */
 const mu=document.getElementById('mu'),msb=document.getElementById('ms');
@@ -122,7 +123,7 @@ addEventListener('beforeunload',()=>{try{sessionStorage.setItem('mt',mu.currentT
 
 let AC=null;
 function beep(kind){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;
- const seq=kind==='fw'?[[220,0,.5],[330,.25,.5],[440,.5,.7]]:[[523,0,.2],[659,.18,.2],[784,.36,.45]];
+ const seq=kind==='fw'?[[220,0,.5],[330,.25,.5],[440,.5,.7]]:(kind==='tick'?[[180,0,.18]]:[[523,0,.2],[659,.18,.2],[784,.36,.45]]);
  seq.forEach(([f,d,l])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;
   g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.3,t0+d+.02);
   g.gain.exponentialRampToValueAtTime(.0001,t0+d+l);o.connect(g);g.connect(AC.destination);o.start(t0+d);o.stop(t0+d+l+.05);});}catch(e){}}
@@ -185,7 +186,9 @@ nx.onclick=()=>{
  else if(step===3){step=4;hide();nx.disabled=true;nx.textContent='Отсчёт идёт...';
   let n=10;
   const tick=()=>{
-   if(n>0){num.textContent=n;num.classList.remove('go');void num.offsetWidth;num.classList.add('go');n--;cdTimer=setTimeout(tick,1000);}
+   if(n>0){num.textContent=n;num.classList.remove('go');void num.offsetWidth;num.classList.add('go');
+     try{sTick.currentTime=0;sTick.volume=n<=3?1:.85;const pr=sTick.play();if(pr&&pr.catch)pr.catch(()=>beep('tick'));}catch(e){beep('tick');}
+     n--;cdTimer=setTimeout(tick,1000);}
    else{num.classList.remove('go');num.textContent='';
     light(3,1);light(1,1);light(2,1);tw.classList.add('lit');gb.classList.add('on');
     show('С НОВЫМ ГОДОМ!','МЫ ЗАЖГЛИ ВСЮ СТРАНУ');
