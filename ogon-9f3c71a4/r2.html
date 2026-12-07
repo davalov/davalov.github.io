@@ -74,12 +74,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Показать ответ</button></div>
 </div>
 <script>
-/* полный экран держим на всех экранах */
-function goFs(){const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen){e.requestFullscreen().catch(()=>{});}}
-(function(){try{if(sessionStorage.getItem('fs')==='1'&&!document.fullscreenElement){
- const on=()=>{document.removeEventListener('pointerdown',on,true);document.removeEventListener('keydown',on,true);goFs();};
- document.addEventListener('pointerdown',on,true);document.addEventListener('keydown',on,true);}}catch(e){}})();
-addEventListener('fullscreenchange',()=>{try{sessionStorage.setItem('fs',document.fullscreenElement?'1':'0');}catch(e){}});
+/* ---- связь с оболочкой: музыка и полный экран живут в index.html ---- */
+const INFR = window.parent !== window;
+function pmsg(o){ if(INFR){ try{ parent.postMessage(o,'*'); return true; }catch(e){} } return false; }
+
 
 /* ===== ВОПРОСЫ: правятся тут ===== */
 const TEMY=[
@@ -154,16 +152,16 @@ const VOL=.3;
 function fadeTo(to,ms){clearInterval(fade);const f=mu.volume,st=Date.now();
  fade=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);mu.volume=Math.max(0,Math.min(1,f+(to-f)*k));
   if(k>=1){clearInterval(fade);if(to===0)mu.pause();}},40);}
-function muStart(){if(off)return;mu.volume=0;mu.play().then(()=>fadeTo(VOL,1200)).catch(()=>{
+function muStart(){if(INFR)return;if(off)return;mu.volume=0;mu.play().then(()=>fadeTo(VOL,1200)).catch(()=>{
  const go=()=>{document.removeEventListener('click',go);document.removeEventListener('keydown',go);muStart();};
  document.addEventListener('click',go);document.addEventListener('keydown',go);});}
 muStart();
-msb.onclick=e=>{e.stopPropagation();off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
+msb.onclick=e=>{e.stopPropagation();if(pmsg({mu:'toggle'}))return;off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
  if(off){fadeTo(0,350);}else{mu.volume=0;mu.play().catch(()=>{});fadeTo(VOL,600);}};
 setInterval(()=>{if(!mu.paused)sessionStorage.setItem('mt',mu.currentTime)},500);
 addEventListener('pagehide',()=>sessionStorage.setItem('mt',mu.currentTime));
-function muDown(){if(off)return;fadeTo(0.03,700);}
-function muUp(){if(off)return;if(mu.paused)mu.play().catch(()=>{});fadeTo(VOL,900);}
+function muDown(){if(pmsg({mu:'down'}))return;if(off)return;fadeTo(0.03,700);}
+function muUp(){if(pmsg({mu:'up'}))return;if(off)return;if(mu.paused)mu.play().catch(()=>{});fadeTo(VOL,900);}
 const sp=document.getElementById('sp');
 for(let i=0;i<30;i++){const e=document.createElement('i');const z=(Math.random()*.42+.14).toFixed(2);
  e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*95).toFixed(1)+'%;animation-duration:'+(Math.random()*8+7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s;opacity:0';sp.appendChild(e);}

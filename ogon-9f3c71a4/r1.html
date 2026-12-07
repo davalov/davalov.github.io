@@ -151,12 +151,10 @@ body.ans .hint{opacity:0}
  <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Показать ответ</button></div>
 </div>
 <script>
-/* полный экран держим на всех экранах */
-function goFs(){const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen){e.requestFullscreen().catch(()=>{});}}
-(function(){try{if(sessionStorage.getItem('fs')==='1'&&!document.fullscreenElement){
- const on=()=>{document.removeEventListener('pointerdown',on,true);document.removeEventListener('keydown',on,true);goFs();};
- document.addEventListener('pointerdown',on,true);document.addEventListener('keydown',on,true);}}catch(e){}})();
-addEventListener('fullscreenchange',()=>{try{sessionStorage.setItem('fs',document.fullscreenElement?'1':'0');}catch(e){}});
+/* ---- связь с оболочкой: музыка и полный экран живут в index.html ---- */
+const INFR = window.parent !== window;
+function pmsg(o){ if(INFR){ try{ parent.postMessage(o,'*'); return true; }catch(e){} } return false; }
+
 
 /* ===== ПЕСНИ: правятся тут ===== */
 const SONGS={
@@ -189,15 +187,17 @@ try{const t=parseFloat(sessionStorage.getItem('mt')||'0');if(t>0)mu.currentTime=
 function fade(to,ms){clearInterval(fdt);const from=mu.volume,st=Date.now();
  fdt=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);mu.volume=Math.max(0,Math.min(1,from+(to-from)*k));
   if(k>=1){clearInterval(fdt);if(to===0)mu.pause();}},40);}
-function muStart(){if(off)return;mu.volume=0;mu.play().then(()=>fade(VOL,1400)).catch(()=>{
+function muStart(){if(INFR)return;if(off)return;mu.volume=0;mu.play().then(()=>fade(VOL,1400)).catch(()=>{
  const go=()=>{document.removeEventListener('click',go);document.removeEventListener('keydown',go);muStart();};
  document.addEventListener('click',go);document.addEventListener('keydown',go);});}
-function muDown(){if(off)return;fade(0.04,700);}
-function muUp(){if(off)return;if(mu.paused)mu.play().catch(()=>{});fade(VOL,900);}
+function muDown(){if(pmsg({mu:'down'}))return;if(off)return;fade(0.04,700);}
+function muUp(){if(pmsg({mu:'up'}))return;if(off)return;if(mu.paused)mu.play().catch(()=>{});fade(VOL,900);}
 function msDraw(){msb.textContent=off?'♪ Музыка выкл':'♪ Музыка';msb.classList.toggle('off',off);}
-msb.onclick=()=>{off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
+msb.onclick=()=>{if(pmsg({mu:'toggle'}))return;off=!off;sessionStorage.setItem('mOff',off?'1':'0');msDraw();
  if(off){fade(0,400);}else{mu.volume=0;mu.play().catch(()=>{});fade(VOL,700);}};
 msDraw();muStart();
+addEventListener('message',e=>{const d=e.data||{};if('muState' in d){off=d.muState;msDraw();}});
+pmsg({mu:'state'});
 addEventListener('beforeunload',()=>{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}});
 
 /* ---------- кассеты ---------- */
@@ -207,6 +207,9 @@ function cas(n){return '<div class="cas"><div class="lid"></div><div class="vhs"
  '<div class="win wr"><div class="tape"></div><div class="hub"></div><div class="glass"></div></div>'+
  '<div class="lab"><b>'+n+'</b><u></u><s>ТЕЛЕАРХИВ</s></div></div>';}
 function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sorted(ids){for(let i=1;i<ids.length;i++)if(SONGS[ids[i-1]].y>SONGS[ids[i]].y)return false;return true;}
+function mix(ids){let a=ids.slice(),n=0;do{shuf(a);n++;}while(sorted(a)&&n<30);
+ if(sorted(a)){[a[0],a[1]]=[a[1],a[0]];}return a;}
 function flip(fn){const kids=[...row.children],was=kids.map(c=>c.getBoundingClientRect());
  fn();
  kids.forEach((c,i)=>{const d=was[i].left-c.getBoundingClientRect().left;if(!d)return;
@@ -215,7 +218,7 @@ function flip(fn){const kids=[...row.children],was=kids.map(c=>c.getBoundingClie
 function draw(){
  row.innerHTML='';ans=false;document.body.classList.remove('ans');
  nx.textContent='Показать ответ';cnt.innerHTML='ТРОЙКА <b>'+(cur+1)+'</b> / '+TROIKI.length;
- shuf(TROIKI[cur].slice()).forEach((id,i)=>{const s=SONGS[id];
+ mix(TROIKI[cur]).forEach((id,i)=>{const s=SONGS[id];
   const c=document.createElement('div');c.className='cell';c.dataset.id=id;c.draggable=true;
   c.innerHTML='<div class="yr">'+s.y+'</div>'+cas(i+1)+'<div class="nm">'+s.t+'</div>';
   c.querySelector('.cas').onclick=()=>play(c);
@@ -286,7 +289,7 @@ nx.onclick=()=>{
  }
 };
 document.getElementById('mn').onclick=()=>{try{sessionStorage.setItem('mt',mu.currentTime);}catch(e){}location.href='menu.html';};
-document.getElementById('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();};
+document.getElementById('fs').onclick=()=>{if(pmsg({fs:'on'}))return;if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();};
 /* фон */
 const bm=document.getElementById('bm');
 [[-26,8],[-14,22],[12,62],[24,78],[-4,40]].forEach(([a,l])=>{const e=document.createElement('i');
