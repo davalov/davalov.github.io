@@ -151,6 +151,13 @@ body.ans .hint{opacity:0}
  <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Показать ответ</button></div>
 </div>
 <script>
+/* полный экран держим на всех экранах */
+function goFs(){const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen){e.requestFullscreen().catch(()=>{});}}
+(function(){try{if(sessionStorage.getItem('fs')==='1'&&!document.fullscreenElement){
+ const on=()=>{document.removeEventListener('pointerdown',on,true);document.removeEventListener('keydown',on,true);goFs();};
+ document.addEventListener('pointerdown',on,true);document.addEventListener('keydown',on,true);}}catch(e){}})();
+addEventListener('fullscreenchange',()=>{try{sessionStorage.setItem('fs',document.fullscreenElement?'1':'0');}catch(e){}});
+
 /* ===== ПЕСНИ: правятся тут ===== */
 const SONGS={
  v01:{t:'Звенит январская вьюга',a:'Нина Бродская',y:1973},

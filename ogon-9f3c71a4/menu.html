@@ -62,6 +62,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <button class="fs" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">На весь экран</button>
 </div>
 <script>
+/* полный экран держим на всех экранах */
+function goFs(){const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen){e.requestFullscreen().catch(()=>{});}}
+(function(){try{if(sessionStorage.getItem('fs')==='1'&&!document.fullscreenElement){
+ const on=()=>{document.removeEventListener('pointerdown',on,true);document.removeEventListener('keydown',on,true);goFs();};
+ document.addEventListener('pointerdown',on,true);document.addEventListener('keydown',on,true);}}catch(e){}})();
+addEventListener('fullscreenchange',()=>{try{sessionStorage.setItem('fs',document.fullscreenElement?'1':'0');}catch(e){}});
+
 const gl=document.getElementById('glit');
 for(let i=0;i<55;i++){const e=document.createElement('i');const z=(Math.random()*.34+.18).toFixed(2);
  e.style.cssText='width:'+z+'cqw;height:'+z+'cqw;left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+(Math.random()*5+5).toFixed(1)+'s;animation-delay:-'+(Math.random()*9).toFixed(1)+'s';

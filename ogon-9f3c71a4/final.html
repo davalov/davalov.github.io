@@ -107,6 +107,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
  <div class="bar"><button class="mn" id="mn">← Меню</button><button class="nx" id="nx">Начать финал</button></div>
 </div>
 <script>
+/* полный экран держим на всех экранах */
+function goFs(){const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen){e.requestFullscreen().catch(()=>{});}}
+(function(){try{if(sessionStorage.getItem('fs')==='1'&&!document.fullscreenElement){
+ const on=()=>{document.removeEventListener('pointerdown',on,true);document.removeEventListener('keydown',on,true);goFs();};
+ document.addEventListener('pointerdown',on,true);document.addEventListener('keydown',on,true);}}catch(e){}})();
+addEventListener('fullscreenchange',()=>{try{sessionStorage.setItem('fs',document.fullscreenElement?'1':'0');}catch(e){}});
+
 const city=document.getElementById('city'),cmd=document.getElementById('cmd'),num=document.getElementById('num'),
  fw=document.getElementById('fw'),cf=document.getElementById('conf'),tw=document.getElementById('tw'),
  gb=document.getElementById('gb'),nx=document.getElementById('nx');
