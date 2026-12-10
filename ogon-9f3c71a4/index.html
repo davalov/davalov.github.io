@@ -33,7 +33,7 @@ const VOL=.3;let fdt=null,off=false;
 function fade(to,ms){clearInterval(fdt);const from=mu.volume,t0=Date.now();
  fdt=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);mu.volume=Math.max(0,Math.min(1,from+(to-from)*k));
   if(k>=1){clearInterval(fdt);if(to===0)mu.pause();}},40);}
-function muStart(){if(off)return;mu.volume=0;mu.play().then(()=>fade(VOL,1500)).catch(()=>{});}
+function muStart(){if(off)return;mu.play().then(()=>fade(VOL,1500)).catch(()=>{mu.volume=0;});}
 function sendState(){try{fr.contentWindow.postMessage({muState:off},'*');}catch(e){}}
 addEventListener('message',e=>{const d=e.data||{};
  if(d.mu==='down')fade(.04,700);
@@ -49,6 +49,7 @@ function toMenu(){if(going)return;going=true;scene.classList.add('out');
  setTimeout(()=>{fr.classList.add('on');scene.style.display='none';try{v.pause();}catch(e){}muStart();},900);}
 st.onclick=()=>{st.style.display='none';sk.style.display='block';
  if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+ try{mu.volume=0;mu.play().catch(()=>{});}catch(e){}
  v.play().catch(()=>{});};
 sk.onclick=toMenu; v.onended=toMenu;
 v.ontimeupdate=()=>{if(v.currentTime>6.2)toMenu();};
