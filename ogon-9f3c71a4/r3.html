@@ -73,6 +73,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 .bar .mn{font:700 1.5cqw 'Montserrat',sans-serif;color:#dbe7f7;background:rgba(10,20,45,.6);border:.12cqw solid rgba(190,215,245,.45);border-radius:1cqw;padding:.8cqw 1.6cqw;cursor:pointer}
 .bar .nx{font:700 1.9cqw 'Montserrat',sans-serif;color:#07142e;cursor:pointer;border:0;border-radius:1.1cqw;padding:1cqw 2.6cqw;
  background:linear-gradient(180deg,#eaf3ff,#a9c4e4 55%,#dceaff);box-shadow:0 .4cqw 1cqw rgba(0,0,0,.55),inset 0 .14cqw 0 rgba(255,255,255,.9)}
+
+/* fix 10.12: заголовки не перехватывают клики, кнопки поверх */
+.ttl,.vig,.sp,.glit{pointer-events:none}
+.hint,.ms,.fs,#fs,#fsb,#mn{z-index:30}
 </style></head><body>
 <div class="st" id="st">
  <video class="hall" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video>

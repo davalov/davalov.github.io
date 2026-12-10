@@ -131,6 +131,11 @@ body.ans .cell .nm{opacity:1}
 body.ans .hint{opacity:0}
 .fs{position:absolute;left:2.2%;top:4.4%;font:700 1.1cqw 'Montserrat',sans-serif;color:#cfe0f5;background:rgba(10,20,45,.5);
  border:.12cqw solid rgba(190,215,245,.4);border-radius:.8cqw;padding:.5cqw 1cqw;cursor:pointer;z-index:6}
+
+/* fix 10.12: заголовки не перехватывают клики, кнопки поверх */
+.ttl,.vig,.sp,.glit{pointer-events:none}
+.hint,.ms,.fs,#fs,#fsb,#mn{z-index:30}
+#hint{pointer-events:none}
 </style></head><body>
 <div class="st" id="st">
  <video class="hall" src="fon.mp4" poster="fon.jpg" autoplay muted loop playsinline></video><div class="beams" id="bm"></div><div class="bok" id="bk"></div><div class="glow"></div>

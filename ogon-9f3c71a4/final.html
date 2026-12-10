@@ -82,6 +82,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none}
 .glowbot{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:4;pointer-events:none;opacity:0;transition:opacity 1.2s;
  background:linear-gradient(180deg,rgba(70,150,255,0),rgba(90,170,255,.3))}
 .glowbot.on{opacity:1}
+
+/* fix 10.12: заголовки не перехватывают клики, кнопки поверх */
+.ttl,.vig,.sp,.glit{pointer-events:none}
+.hint,.ms,.fs,#fs,#fsb,#mn{z-index:30}
 </style></head><body>
 <div class="st" id="st">
  <div class="sky"></div>
