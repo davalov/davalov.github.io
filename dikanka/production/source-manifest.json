@@ -1,0 +1,221 @@
+{
+  "source_id": "ok-4207770079643-reference",
+  "source_url": "https://ok.ru/video/4207770079643",
+  "source_filename": "dikanka-2001-reference.mp4",
+  "size_bytes": 408185529,
+  "sha256": "1007df60d2e830b59ed9c41f605749caee5bd04f375830ffcd15d04d846faf4d",
+  "duration_seconds": 5356.541995,
+  "video": {
+    "codec_name": "h264",
+    "width": 586,
+    "height": 360,
+    "sample_aspect_ratio": "1:1",
+    "display_aspect_ratio": "293:180",
+    "r_frame_rate": "25/1",
+    "nb_frames": "133913"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "bit_rate": "64001"
+  },
+  "qc": {
+    "video_full_decode_exit_code": 0,
+    "audio_listening": "not_completed",
+    "all_frames_person_review": "not_completed"
+  },
+  "frames": [
+    {
+      "path": "frames/devil-0420_00.jpg",
+      "source_time_seconds": 420.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/devil-1712_00.jpg",
+      "source_time_seconds": 1712.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/devil-3338_00.jpg",
+      "source_time_seconds": 3338.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/devil-3562_00.jpg",
+      "source_time_seconds": 3562.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/divination-1850_00.jpg",
+      "source_time_seconds": 1850.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/flight-3687_00.jpg",
+      "source_time_seconds": 3687.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/oksana-0540_00.jpg",
+      "source_time_seconds": 540.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/palace-3737_00.jpg",
+      "source_time_seconds": 3737.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/solokha-1288_00.jpg",
+      "source_time_seconds": 1288.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/solokha-2532_00.jpg",
+      "source_time_seconds": 2532.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/solokha-room-1662_00.jpg",
+      "source_time_seconds": 1662.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/vakula-0520_00.jpg",
+      "source_time_seconds": 520.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/vakula-3280_00.jpg",
+      "source_time_seconds": 3280.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/vakula-3295_00.jpg",
+      "source_time_seconds": 3295.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/village-0035_50.jpg",
+      "source_time_seconds": 35.5,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    },
+    {
+      "path": "frames/village-courtyard-1464_00.jpg",
+      "source_time_seconds": 1464.0,
+      "size_pixels": [
+        586,
+        360
+      ],
+      "usage": "reference_only"
+    }
+  ],
+  "concepts": [
+    {
+      "path": "concepts/menu-v01.png",
+      "size_pixels": [
+        1672,
+        941
+      ],
+      "usage": "static_concept_only",
+      "approval": "revision_requested"
+    },
+    {
+      "path": "concepts/menu-v02.png",
+      "size_pixels": [
+        1672,
+        941
+      ],
+      "usage": "static_concept_only",
+      "approval": "revision_requested"
+    },
+    {
+      "path": "concepts/menu-v03.png",
+      "size_pixels": [
+        1672,
+        941
+      ],
+      "usage": "static_concept_only",
+      "approval": "revision_requested"
+    },
+    {
+      "path": "concepts/menu-v04.png",
+      "size_pixels": [
+        1672,
+        941
+      ],
+      "usage": "static_concept_only",
+      "approval": "revision_requested"
+    },
+    {
+      "path": "concepts/menu-v05.png",
+      "size_pixels": [
+        1672,
+        941
+      ],
+      "usage": "static_concept_only",
+      "approval": "pending"
+    }
+  ]
+}
