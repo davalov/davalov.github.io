@@ -1,0 +1,78 @@
+{
+  "type": "static_design_concept",
+  "size_pixels": [
+    1920,
+    1080
+  ],
+  "approval": "pending",
+  "source_url": "https://rutube.ru/video/7b00fb9f31627a3d8f22c16874d044e0/",
+  "source_stream_size_pixels": [
+    1280,
+    720
+  ],
+  "original_hd_or_no_prior_processing": "not_confirmed",
+  "background": {
+    "path": "menu-v06-background.png",
+    "reference": "frames-hd/courtyard-1464.jpg",
+    "processing": "image generation cleanup of people; no portraits in generated plate"
+  },
+  "portraits": [
+    {
+      "character": "oksana",
+      "path": "frames-hd/oksana-540.jpg",
+      "source_time_seconds": 540,
+      "sha256": "e129f3e80b638d1786005fce509b74e6bab10ca1857146278694115089be1c7e",
+      "image_bytes_unchanged_in_svg": true,
+      "viewport": [
+        75,
+        35,
+        665,
+        655
+      ]
+    },
+    {
+      "character": "vakula",
+      "path": "frames-hd/vakula-3280.jpg",
+      "source_time_seconds": 3280,
+      "sha256": "13ce27da22dea5606c7ea44189ee61f19282c5afdb8501a6c3702603027933bf",
+      "image_bytes_unchanged_in_svg": true,
+      "viewport": [
+        530,
+        0,
+        715,
+        720
+      ]
+    },
+    {
+      "character": "devil",
+      "path": "frames-hd/devil-3288.jpg",
+      "source_time_seconds": 3288,
+      "sha256": "e77b5af35adbbd6b45479ec1ddff67a74b44421c462b615590b9eec5b9c2e109",
+      "image_bytes_unchanged_in_svg": true,
+      "viewport": [
+        210,
+        0,
+        850,
+        720
+      ]
+    },
+    {
+      "character": "solokha",
+      "path": "frames-hd/solokha-2532.jpg",
+      "source_time_seconds": 2532,
+      "sha256": "fb661c17fb709b6d9d4b86cda81c69896aba5c8f7b7476922c842e72597dba4f",
+      "image_bytes_unchanged_in_svg": true,
+      "viewport": [
+        335,
+        0,
+        700,
+        720
+      ]
+    }
+  ],
+  "text": "embedded-font SVG text, not image-generated lettering",
+  "moon_visible": false,
+  "guest_service_controls_visible": false,
+  "final_location": "lower_right",
+  "game_implemented": false
+}

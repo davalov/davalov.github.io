@@ -215,7 +215,95 @@
         941
       ],
       "usage": "static_concept_only",
-      "approval": "pending"
+      "approval": "revision_requested"
+    },
+    {
+      "path": "concepts/menu-v06.png",
+      "size_pixels": [
+        1920,
+        1080
+      ],
+      "usage": "static_concept_only",
+      "approval": "pending",
+      "availability": "private_production_package"
+    }
+  ],
+  "additional_source": {
+    "source_id": "rutube-7b00fb9f31627a3d8f22c16874d044e0",
+    "source_url": "https://rutube.ru/video/7b00fb9f31627a3d8f22c16874d044e0/",
+    "source_filename": "dikanka-2001-rutube-720.mp4",
+    "size_bytes": 1142527903,
+    "sha256": "bb9b60d4684e7e1b05c8c6c665ad28f5121124e518de56ba0ab42e0f0757de1f",
+    "duration_seconds": 5467.16,
+    "video": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "25/1",
+      "start_time": "0.080000"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2
+    },
+    "native_hd_or_no_prior_processing": "not_confirmed",
+    "qc": {
+      "selected_frames_decoded": true,
+      "video_full_decode": "not_completed",
+      "audio_listening": "not_completed"
+    }
+  },
+  "frames_hd": [
+    {
+      "path": "frames-hd/courtyard-1464.jpg",
+      "source_time_seconds": 1464.0,
+      "size_pixels": [
+        1280,
+        720
+      ],
+      "sha256": "e2b002e1a5a4a29095c876707fc8f7f595202c7e831e3276e1fb0363dbd94146",
+      "availability": "private_production_package"
+    },
+    {
+      "path": "frames-hd/devil-3288.jpg",
+      "source_time_seconds": 3288.0,
+      "size_pixels": [
+        1280,
+        720
+      ],
+      "sha256": "e77b5af35adbbd6b45479ec1ddff67a74b44421c462b615590b9eec5b9c2e109",
+      "availability": "private_production_package"
+    },
+    {
+      "path": "frames-hd/oksana-540.jpg",
+      "source_time_seconds": 540.0,
+      "size_pixels": [
+        1280,
+        720
+      ],
+      "sha256": "e129f3e80b638d1786005fce509b74e6bab10ca1857146278694115089be1c7e",
+      "availability": "private_production_package"
+    },
+    {
+      "path": "frames-hd/solokha-2532.jpg",
+      "source_time_seconds": 2532.0,
+      "size_pixels": [
+        1280,
+        720
+      ],
+      "sha256": "fb661c17fb709b6d9d4b86cda81c69896aba5c8f7b7476922c842e72597dba4f",
+      "availability": "private_production_package"
+    },
+    {
+      "path": "frames-hd/vakula-3280.jpg",
+      "source_time_seconds": 3280.0,
+      "size_pixels": [
+        1280,
+        720
+      ],
+      "sha256": "13ce27da22dea5606c7ea44189ee61f19282c5afdb8501a6c3702603027933bf",
+      "availability": "private_production_package"
     }
   ]
 }
