@@ -1,3 +1,4 @@
+const V=new URL(location.href).searchParams.get('v')||'x',CN='el-'+V;
 const FRESH=/(\/|index\.html|files\.json|pravki\.js)$/;
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
@@ -9,7 +10,7 @@ async function serve(r){
     try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);const n=await fetch(r.url,{cache:'no-store',signal:ctl.signal});clearTimeout(tm);if(n.ok)return n}catch(e){}
     const c=await caches.match(k);return c||new Response('',{status:504});
   }
-  const hit=await caches.match(k);
+  const hit=await (await caches.open(CN)).match(k);
   if(!hit){try{return await fetch(r)}catch(e){return new Response('',{status:504})}}
   const rg=r.headers.get('range');
   if(!rg)return hit;
