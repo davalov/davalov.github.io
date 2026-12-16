@@ -7,7 +7,7 @@ function key(r){let u=new URL(r.url);u.search='';u.hash='';if(u.pathname.endsWit
 async function serve(r){
   const k=key(r);
   if(FRESH.test(new URL(k).pathname)){
-    try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);const n=await fetch(r.url,{cache:'no-store',signal:ctl.signal});clearTimeout(tm);if(n.ok)return n}catch(e){}
+    try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);const bu=new URL(r.url);bu.searchParams.set('_',Date.now());const n=await fetch(bu.href,{cache:'no-store',signal:ctl.signal});clearTimeout(tm);if(n.ok)return n}catch(e){}
     const c=await caches.match(k);return c||new Response('',{status:504});
   }
   const hit=await (await caches.open(CN)).match(k);

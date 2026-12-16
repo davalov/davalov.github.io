@@ -184,7 +184,7 @@ function f(t){x.clearRect(0,0,960,540);const st=mode==='slide'&&S[cur]?S[cur].ty
 </script>
 <script>window.EL_V='v22';(function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B=document.getElementById('offl');const say=(t,c)=>{B.style.display='block';B.style.background=c||'rgba(10,15,40,.85)';B.textContent=t};
 navigator.serviceWorker.register('sw.js?v='+window.EL_V).then(async()=>{await new Promise(ok=>{const w=()=>{if(window.mode==='menu'||localStorage.getItem('el_ok'))setTimeout(ok,2500);else setTimeout(w,1000)};w()});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-let L;try{L=await (await fetch('files.json',{cache:'no-store'})).json()}catch(e){if(localStorage.getItem('el_ok'))say('✓ Работает без интернета','rgba(30,120,60,.9)'),setTimeout(()=>B.style.display='none',4000);return}
+let L;try{L=await (await fetch('files.json?_='+Date.now(),{cache:'no-store'})).json()}catch(e){if(localStorage.getItem('el_ok'))say('✓ Работает без интернета','rgba(30,120,60,.9)'),setTimeout(()=>B.style.display='none',4000);return}
 const CN='el-'+L.v;const c=await caches.open(CN);const base=new URL('./',location.href);let done=0;const n=L.files.length;let fail=0;
 for(const f of L.files){const u=new URL(f,base);if(!(await c.match(u.href))){say('Загружаю для работы без интернета: '+Math.round(done/n*100)+'%. Не закрывайте вкладку');try{const r=await fetch(u.href,{cache:'no-store'});if(r.ok)await c.put(u.href,r);else fail++}catch(e){fail++}}done++}
 if(fail){say('Не всё загрузилось. Обновите страницу (F5)','rgba(170,40,30,.9)');return}
