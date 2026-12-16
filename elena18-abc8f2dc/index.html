@@ -13,8 +13,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:'CG
 .scr{position:absolute;inset:0;display:none}
 .scr.on{display:block}
 #intro{z-index:20}
-#intro.fadeout{animation:fo .85s ease-in forwards;pointer-events:none}
-#menu.mfade{animation:fin 1.2s ease both}
+#intro.fadeout{animation:fo .9s ease forwards;pointer-events:none}
+#menu.mfade{animation:fin .8s ease both}
 @keyframes fo{to{opacity:0}}
 .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gold{background:linear-gradient(180deg,#fff6dc 0%,#f2d184 45%,#c08f3e 75%,#f0d38c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -165,8 +165,8 @@ function startIntro(){
   mode='intro';screen('intro');const v=$('introV');v.currentTime=0;v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>goMenu())});}
 $('go').onclick=e=>{e.stopPropagation();startIntro()};
 $('skip').onclick=e=>{e.stopPropagation();introToMenu()};
-function introToMenu(){if(mode!=='intro')return;mode='trans';const I=$('intro'),M=$('menu');I.classList.add('fadeout');setTimeout(()=>{$('introV').pause();M.classList.add('mfade');goMenu();I.classList.remove('fadeout');setTimeout(()=>M.classList.remove('mfade'),1300)},850)}
-$('introV').addEventListener('timeupdate',function(){if(mode==='intro'&&this.duration&&this.currentTime>=this.duration-0.9)introToMenu()});
+function introToMenu(){if(mode!=='intro')return;mode='trans';const I=$('intro'),M=$('menu');I.classList.add('fadeout');{const iv=$('introV');const st=iv.volume;let k=0;const t=setInterval(()=>{k++;iv.volume=Math.max(0,st*(1-k/12));if(k>=12)clearInterval(t)},70)}setTimeout(()=>{$('introV').pause();M.classList.add('mfade');goMenu();I.classList.remove('fadeout');setTimeout(()=>M.classList.remove('mfade'),900)},650)}
+$('introV').addEventListener('timeupdate',function(){if(mode==='intro'&&this.duration&&this.currentTime>=6.4)introToMenu()});
 $('introV').addEventListener('ended',introToMenu);
 $('mMus').onclick=e=>{e.stopPropagation();musOn=!musOn;$('mMus').classList.toggle('off',!musOn);if(musOn)musicUp();else musicDown()};
 $('mFull').onclick=$('bFull').onclick=e=>{e&&e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
