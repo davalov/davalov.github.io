@@ -141,7 +141,7 @@ function show(i){
   else if(s.ty==='rend'){const r=ROUNDS[s.ri];
     h=`<img class="fill bgimg" src="img/slide_bg.jpg" alt=""><div class="center"><div class="kick gold">${r.n}</div><div class="rtxt gold" style="font-size:120px" data-k="rend">${esc(T('rend','Раунд завершён!'))}</div><div class="gbtn" id="toMenu" style="margin-top:70px"><span>В меню</span></div></div>`}
   slide.innerHTML=h;
-  if(s.ty==='clip'){const v=$('cv'),rp=$('rp');v.currentTime=0;v.play().catch(()=>{});v.onended=()=>{rp.style.display='block'};rp.onclick=e=>{e.stopPropagation();rp.style.display='none';v.currentTime=0;v.play()}}
+  if(s.ty==='clip'){const v=$('cv'),rp=$('rp');v.loop=true;v.currentTime=0;v.play().catch(()=>{});rp.onclick=e=>{e.stopPropagation();rp.style.display='none';v.currentTime=0;v.play()}}
   if(s.ty==='ans'&&s.ri===1){const v=$('av'),rp=$('rp');v.volume=1;v.currentTime=0;v.play().catch(()=>{});v.onended=()=>{rp.style.display='block'};rp.onclick=e=>{e.stopPropagation();rp.style.display='none';v.currentTime=0;v.play()}}
   else if(s.ty==='ans'){{const lv=$('lv');if(lv){lv.muted=true;lv.play().catch(()=>{})}}const k=ROUNDS[s.ri].items[s.ii][0];getSong(k).then(b=>{if(cur!==i)return;chorus.src=b?URL.createObjectURL(b):'a/'+k+'.mp3';chorus.volume=1;chorus.currentTime=0;chorus.play().catch(()=>{})});
     const a=$('addS');if(a)a.onclick=e=>{e.stopPropagation();const inp=$('songIn');inp.onchange=async()=>{const f=inp.files[0];if(!f)return;await putSong(k,f);inp.value='';a.textContent='✓ Песня добавлена';chorus.src=URL.createObjectURL(f);chorus.play().catch(()=>{})};inp.click()}}
