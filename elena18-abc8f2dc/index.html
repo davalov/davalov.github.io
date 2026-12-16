@@ -54,6 +54,10 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:'CG
 .addsong{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);font:700 26px 'CG';letter-spacing:2px;color:#f3d38a;border:1.5px dashed rgba(232,196,106,.8);padding:12px 26px;border-radius:12px;background:rgba(0,0,0,.5);cursor:pointer;display:none;z-index:7}
 body.edit .addsong{display:block}
 .fade-in{animation:fin .6s ease both}
+.fgrad{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0));z-index:3;pointer-events:none}
+.fans{position:absolute;left:0;right:0;bottom:60px;text-align:center;z-index:4;pointer-events:none}
+.fans .kick{font-size:34px;margin-bottom:4px}
+.fansT{font-size:96px!important}
 @keyframes fin{from{opacity:0}to{opacity:1}}
 #bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none}
 #bar.show{opacity:1;pointer-events:auto}
@@ -130,13 +134,16 @@ function show(i){
     h=`<img class="fill bgimg" src="img/slide_bg.jpg" alt=""><div class="center"><div class="kick gold">${r.n}</div><img class="rt" src="${r.img}" alt="" onerror="this.outerHTML='<div class=&quot;rtxt gold&quot;>${esc(r.t)}</div>'"><div class="rule" data-k="r${s.ri}_rule">${esc(T('r'+s.ri+'_rule',r.rule))}</div></div>`}
   else if(s.ty==='clip'){const r=ROUNDS[s.ri],it=r.items[s.ii];
     h=`<video class="fill fade-in" id="cv" src="v/${it[0]}.mp4" poster="v/${it[0]}.jpg" muted playsinline preload="auto"></video><div class="lbl">${r.kind} ${s.ii+1} из ${r.items.length}</div><div class="replay" id="rp">↻ Ещё раз</div>`}
+  else if(s.ty==='ans'&&s.ri===1){const r=ROUNDS[s.ri],it=r.items[s.ii],k=it[0];
+    h=`<video class="fill fade-in" id="av" src="av/${k}.mp4" playsinline preload="auto"></video><div class="fgrad"></div><div class="fans"><div class="kick gold" data-k="ak${s.ri}">${esc(T('ak'+s.ri,r.ansK))}</div><div class="ans gold fansT" data-k="a_${k}">«${esc(T('a_'+k,it[1]))}»</div></div><div class="lbl">${r.kind} ${s.ii+1} из ${r.items.length}</div><div class="replay" id="rp">↻ Ещё раз</div>`}
   else if(s.ty==='ans'){const r=ROUNDS[s.ri],it=r.items[s.ii],k=it[0];
     h=`<img class="fill bgimg" src="v/${k}_endb.jpg" alt=""><div class="center"><div class="kick gold" data-k="ak${s.ri}">${esc(T('ak'+s.ri,r.ansK))}</div><div class="ans gold" data-k="a_${k}">«${esc(T('a_'+k,it[1]))}»</div>${r.sing?`<div class="sing" data-k="sing">♪ ${esc(T('sing',r.sing))} ♪</div>`:''}</div><div class="lbl">${r.kind} ${s.ii+1} из ${r.items.length}</div>${s.ri===0?`<div class="addsong" id="addS">♪ Добавить фрагмент песни (mp3)</div>`:''}`}
   else if(s.ty==='rend'){const r=ROUNDS[s.ri];
     h=`<img class="fill bgimg" src="img/slide_bg.jpg" alt=""><div class="center"><div class="kick gold">${r.n}</div><div class="rtxt gold" style="font-size:120px" data-k="rend">${esc(T('rend','Раунд завершён!'))}</div><div class="gbtn" id="toMenu" style="margin-top:70px"><span>В меню</span></div></div>`}
   slide.innerHTML=h;
   if(s.ty==='clip'){const v=$('cv'),rp=$('rp');v.currentTime=0;v.play().catch(()=>{});v.onended=()=>{rp.style.display='block'};rp.onclick=e=>{e.stopPropagation();rp.style.display='none';v.currentTime=0;v.play()}}
-  if(s.ty==='ans'){const k=ROUNDS[s.ri].items[s.ii][0];getSong(k).then(b=>{if(cur!==i)return;chorus.src=b?URL.createObjectURL(b):'a/'+k+'.mp3';chorus.volume=1;chorus.currentTime=0;chorus.play().catch(()=>{})});
+  if(s.ty==='ans'&&s.ri===1){const v=$('av'),rp=$('rp');v.volume=1;v.currentTime=0;v.play().catch(()=>{});v.onended=()=>{rp.style.display='block'};rp.onclick=e=>{e.stopPropagation();rp.style.display='none';v.currentTime=0;v.play()}}
+  else if(s.ty==='ans'){const k=ROUNDS[s.ri].items[s.ii][0];getSong(k).then(b=>{if(cur!==i)return;chorus.src=b?URL.createObjectURL(b):'a/'+k+'.mp3';chorus.volume=1;chorus.currentTime=0;chorus.play().catch(()=>{})});
     const a=$('addS');if(a)a.onclick=e=>{e.stopPropagation();const inp=$('songIn');inp.onchange=async()=>{const f=inp.files[0];if(!f)return;await putSong(k,f);inp.value='';a.textContent='✓ Песня добавлена';chorus.src=URL.createObjectURL(f);chorus.play().catch(()=>{})};inp.click()}}
   if(s.ty==='rend'){$('toMenu').onclick=e=>{e.stopPropagation();goMenu()}}
   if(document.body.classList.contains('edit'))slide.querySelectorAll('[data-k]').forEach(el=>el.contentEditable='true');
