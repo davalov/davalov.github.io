@@ -80,7 +80,7 @@ body.edit [data-k]{outline:3px dashed #F2B630;outline-offset:8px;cursor:text;use
     <div class="gbtn" id="go"><span>Начать</span></div>
   </div>
   <div id="intro" class="scr">
-    <video class="fill" id="introV" src="intro.mp4?v=21" playsinline preload="auto"></video>
+    <video class="fill" id="introV" src="intro.mp4?v=22" playsinline preload="auto"></video>
     <div id="skip">Пропустить ›</div>
   </div>
   <div id="menu" class="scr">
@@ -182,7 +182,7 @@ $('eReset').onclick=()=>{if(!confirm('Вернуть все тексты как 
 (function(){const c=$('snow'),x=c.getContext('2d');const P=[...Array(110)].map(()=>({x:Math.random()*960,y:Math.random()*540,r:.6+Math.random()*1.5,s:.2+Math.random()*.6,w:Math.random()*6}));
 function f(t){x.clearRect(0,0,960,540);const st=mode==='slide'&&S[cur]?S[cur].ty:'';if(mode==='menu'||(mode==='slide'&&st!=='clip')){x.fillStyle='rgba(255,255,255,.75)';for(const p of P){p.y+=p.s;p.x+=Math.sin(t/1500+p.w)*.4;if(p.y>543){p.y=-3;p.x=Math.random()*960}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}requestAnimationFrame(f)}requestAnimationFrame(f)})();
 </script>
-<script>window.EL_V='v21';(function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B=document.getElementById('offl');const say=(t,c)=>{B.style.display='block';B.style.background=c||'rgba(10,15,40,.85)';B.textContent=t};
+<script>window.EL_V='v22';(function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B=document.getElementById('offl');const say=(t,c)=>{B.style.display='block';B.style.background=c||'rgba(10,15,40,.85)';B.textContent=t};
 navigator.serviceWorker.register('sw.js?v='+window.EL_V).then(async()=>{await new Promise(ok=>{const w=()=>{if(window.mode==='menu'||localStorage.getItem('el_ok'))setTimeout(ok,2500);else setTimeout(w,1000)};w()});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let L;try{L=await (await fetch('files.json',{cache:'no-store'})).json()}catch(e){if(localStorage.getItem('el_ok'))say('✓ Работает без интернета','rgba(30,120,60,.9)'),setTimeout(()=>B.style.display='none',4000);return}
 const CN='el-'+L.v;const c=await caches.open(CN);const base=new URL('./',location.href);let done=0;const n=L.files.length;let fail=0;
