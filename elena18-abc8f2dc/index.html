@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Однажды под Новый год</title>
+<style>
+@font-face{font-family:'PF';font-weight:700;src:url(fonts/playfair-display-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'PF';font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'PFI';font-style:italic;src:url(fonts/playfair-display-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'PFI';font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'JO';font-weight:500;src:url(fonts/jost-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JO';font-weight:500;src:url(fonts/jost-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'OS';font-weight:700;src:url(fonts/oswald-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'OS';font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--gold:#E8C46A;--cream:#FFF4DC;--bg:#07060a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:'JO',Arial,sans-serif;color:var(--cream);user-select:none}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--bg);overflow:hidden}
+.scr{position:absolute;inset:0;display:none}
+.scr.on{display:block}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 0%,rgba(0,0,0,.65) 75%,rgba(0,0,0,.85) 100%)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 160px}
+.ttl{font-family:'PF',Georgia,serif;font-weight:700;color:var(--gold);font-size:132px;line-height:1.08;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.sub{font-family:'PFI',Georgia,serif;font-style:italic;font-size:58px;margin-top:22px;text-shadow:0 4px 18px rgba(0,0,0,.9)}
+.kick{font-family:'OS',Arial,sans-serif;font-weight:700;letter-spacing:10px;font-size:40px;color:var(--gold);text-transform:uppercase;margin-bottom:26px;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+.rule{font-size:46px;line-height:1.35;margin-top:44px;max-width:1400px;text-shadow:0 3px 14px rgba(0,0,0,.95)}
+.btn{font-family:'OS',Arial,sans-serif;font-weight:700;letter-spacing:4px;text-transform:uppercase;cursor:pointer;border:3px solid var(--gold);color:var(--gold);background:rgba(10,8,14,.55);border-radius:14px;padding:26px 60px;font-size:40px;transition:transform .15s,background .15s}
+.btn:hover{transform:scale(1.04);background:rgba(232,196,106,.18)}
+#start .btn{margin-top:70px}
+#menu .list{display:flex;gap:60px;margin-top:80px}
+.ticket{width:620px;height:300px;border-radius:22px;border:3px solid var(--gold);background:rgba(8,6,12,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,background .15s;position:relative}
+.ticket:hover{transform:scale(1.04);background:rgba(232,196,106,.16)}
+.ticket::before,.ticket::after{content:'';position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#07060a;border:3px solid var(--gold)}
+.ticket::before{left:-25px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-25px;clip-path:inset(0 50% 0 0)}
+.ticket .n{font-family:'OS';font-weight:700;letter-spacing:8px;font-size:34px;color:var(--gold)}
+.ticket .t{font-family:'PF';font-weight:700;font-size:66px;margin-top:14px;line-height:1.1}
+#fin-btn{position:absolute;right:70px;bottom:60px;font-size:30px;padding:16px 36px}
+#menu .ttl{font-size:110px}
+.lbl{position:absolute;left:60px;top:46px;font-family:'OS';font-weight:700;letter-spacing:6px;font-size:36px;color:var(--gold);background:rgba(0,0,0,.5);padding:12px 26px;border-radius:10px;text-transform:uppercase}
+.blur{filter:blur(22px) brightness(.45);transform:scale(1.1)}
+.ans{font-family:'PF';font-weight:700;font-size:150px;line-height:1.05;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.9)}
+.sing{font-family:'PFI';font-style:italic;font-size:56px;color:var(--gold);margin-top:40px}
+.replay{position:absolute;right:60px;top:46px;font-size:30px;padding:12px 26px;display:none}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;z-index:50;opacity:0;transition:opacity .3s}
+#bar.show{opacity:1}
+#bar button{font:600 16px Arial,sans-serif;color:#fff;background:rgba(20,18,28,.8);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:9px 14px;cursor:pointer}
+#bar button:hover{background:rgba(232,196,106,.35)}
+#editbar{position:fixed;left:0;right:0;top:0;z-index:60;background:#F2B630;color:#111;font:600 17px Arial,sans-serif;padding:10px 16px;display:none;gap:12px;align-items:center}
+#editbar button{font:600 15px Arial;padding:6px 12px;border-radius:6px;border:1px solid #111;background:#fff;cursor:pointer}
+body.edit [data-k]{outline:3px dashed #F2B630;outline-offset:6px;cursor:text;user-select:text}
+#offl{position:fixed;right:14px;top:14px;z-index:70;display:none;font:600 15px Arial;color:#fff;padding:8px 14px;border-radius:8px}
+#skip{position:absolute;right:50px;bottom:50px;font-size:26px;padding:12px 28px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="start" class="scr on">
+    <img class="fill" src="menu_bg.jpg" alt=""><div class="shade"></div>
+    <div class="center">
+      <div class="ttl" data-k="title">Однажды под Новый год</div>
+      <div class="sub" data-k="subtitle">все свои в главных ролях</div>
+      <div class="btn" id="go">▶ Начать</div>
+    </div>
+  </div>
+  <div id="intro" class="scr">
+    <video class="fill" id="introV" src="intro.mp4" playsinline preload="auto"></video>
+    <div class="btn" id="skip">Пропустить ›</div>
+  </div>
+  <div id="menu" class="scr">
+    <video class="fill" id="menuV" src="menu_bg.mp4" poster="menu_bg.jpg" muted loop playsinline preload="auto"></video><div class="shade"></div>
+    <div class="center">
+      <div class="ttl" id="title2" data-k="title2">Однажды под Новый год</div>
+      <div class="list" id="tickets"></div>
+    </div>
+    <div class="btn" id="fin-btn">Финал ›</div>
+  </div>
+  <div id="slide" class="scr"></div>
+</div>
+<div id="bar"><button id="bBack">← Назад</button><button id="bMenu">☰ Меню</button><button id="bFull">⛶ На весь экран</button><button id="bEdit">✎ Редактировать</button></div>
+<div id="editbar">Режим редактирования: нажмите на любой текст и исправьте его. Правки сохраняются сами.<button id="eSave">Сохранить правки для всех (pravki.js)</button><button id="eReset">Вернуть как было</button><button id="eDone">Готово</button></div>
+<div id="offl"></div>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="chorus" preload="auto"></audio>
+<script src="pravki.js"></script>
+<script>
+const ROUNDS=[
+ {n:'Раунд 1',t:'Угадай песню',rule:'Смотрим, как наши коллеги «сыграли» песню, и угадываем её. Отгадали? Поём припев всем залом!',kind:'Песня',ansK:'Это песня',sing:'Поём вместе!',items:[
+  ['s1_koni','Три белых коня'],['s2_inei','Синий иней'],['s3_sedaya','Седая ночь'],['s4_matushka','Матушка-земля'],
+  ['s5_zhenshina','Ах, какая женщина'],['s6_vino','Розовое вино'],['s7_moroz','Ой, мороз, мороз'],['s8_led','Между нами тает лёд']]},
+ {n:'Раунд 2',t:'Коллеги и кино',rule:'Наши коллеги снялись в главных ролях. Угадайте фильм, в который они попали!',kind:'Фильм',ansK:'Это фильм',sing:'',items:[
+  ['f1_plennica','Кавказская пленница'],['f2_jack','Пираты Карибского моря'],['f3_direktor','Иван Васильевич меняет профессию'],['f4_titanic','Титаник'],
+  ['f5_ironiya','Ирония судьбы, или С лёгким паром!'],['f6_morozko','Морозко'],['f7_brat','Брат']]}
+];
+const FIN={t:'С Новым годом!',s:'Спасибо нашим звёздам!'};
+let ED={};try{ED=JSON.parse(localStorage.getItem('el_edits')||'null')||Object.assign({},window.PRAVKI||{})}catch(e){ED=Object.assign({},window.PRAVKI||{})}
+const T=(k,d)=>ED[k]!=null?ED[k]:d;
+// slides
+const S=[];
+ROUNDS.forEach((r,ri)=>{S.push({ty:'rint',ri});r.items.forEach((it,ii)=>{S.push({ty:'clip',ri,ii});S.push({ty:'ans',ri,ii})});S.push({ty:'rend',ri})});
+S.push({ty:'fin'});
+const $=id=>document.getElementById(id);
+const stage=$('stage'),slide=$('slide'),music=$('music'),chorus=$('chorus');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+let mode='start',cur=-1,lock=0;
+function screen(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id))}
+function stopMedia(){slide.querySelectorAll('video').forEach(v=>{v.pause()});fadeOut(chorus)}
+function fadeOut(a){if(a.paused)return;const st=a.volume;let i=0;const t=setInterval(()=>{i++;a.volume=Math.max(0,st*(1-i/10));if(i>=10){clearInterval(t);a.pause();a.volume=1}},40)}
+function musicOn(){music.volume=.6;music.play().catch(()=>{})}
+function goMenu(){stopMedia();mode='menu';cur=-1;screen('menu');const v=$('menuV');v.play().catch(()=>{});musicOn();renderMenu()}
+function renderMenu(){$('title2').textContent=T('title2','Однажды под Новый год');$('tickets').innerHTML='';ROUNDS.forEach((r,ri)=>{const d=document.createElement('div');d.className='ticket';d.innerHTML=`<div class="n">${r.n.toUpperCase()}</div><div class="t" data-k="r${ri}_t">${T('r'+ri+'_t',r.t)}</div>`;d.onclick=e=>{if(document.body.classList.contains('edit'))return;show(S.findIndex(x=>x.ty==='rint'&&x.ri===ri))};$('tickets').appendChild(d)})}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function show(i){
+  if(i<0||i>=S.length)return;stopMedia();cur=i;mode='slide';screen('slide');
+  const s=S[i];let h='';
+  if(s.ty!=='clip'&&s.ty!=='ans'){}else{music.pause()}
+  if(s.ty==='rint'||s.ty==='rend'||s.ty==='fin'){ if(music.paused)musicOn() }
+  if(s.ty==='rint'){const r=ROUNDS[s.ri];
+    h=`<video class="fill" src="menu_bg.mp4" poster="menu_bg.jpg" muted loop autoplay playsinline></video><div class="shade"></div><div class="center"><div class="kick">${r.n}</div><div class="ttl" data-k="r${s.ri}_t">${esc(T('r'+s.ri+'_t',r.t))}</div><div class="rule" data-k="r${s.ri}_rule">${esc(T('r'+s.ri+'_rule',r.rule))}</div></div>`}
+  else if(s.ty==='clip'){const r=ROUNDS[s.ri],it=r.items[s.ii];
+    h=`<video class="fill" id="cv" src="v/${it[0]}.mp4" poster="v/${it[0]}.jpg" muted playsinline preload="auto"></video><div class="lbl">${r.kind} ${s.ii+1} из ${r.items.length}</div><div class="btn replay" id="rp">↻ Ещё раз</div>`}
+  else if(s.ty==='ans'){const r=ROUNDS[s.ri],it=r.items[s.ii],k=it[0];
+    h=`<img class="fill blur" src="v/${k}_end.jpg" alt=""><div class="shade"></div><div class="center"><div class="kick" data-k="${'ak'+s.ri}">${esc(T('ak'+s.ri,r.ansK))}</div><div class="ans" data-k="a_${k}">«${esc(T('a_'+k,it[1]))}»</div>${r.sing?`<div class="sing" data-k="sing">${esc(T('sing',r.sing))}</div>`:''}</div><div class="lbl">${r.kind} ${s.ii+1} из ${r.items.length}</div>`}
+  else if(s.ty==='rend'){const r=ROUNDS[s.ri];
+    h=`<video class="fill" src="menu_bg.mp4" poster="menu_bg.jpg" muted loop autoplay playsinline></video><div class="shade"></div><div class="center"><div class="kick">${r.n}</div><div class="ttl" data-k="rend">${esc(T('rend','Раунд завершён!'))}</div><div class="btn" id="toMenu" style="margin-top:70px">☰ В меню</div></div>`}
+  else if(s.ty==='fin'){
+    h=`<video class="fill" src="menu_bg.mp4" poster="menu_bg.jpg" muted loop autoplay playsinline></video><div class="shade"></div><div class="center"><div class="ttl" data-k="fin_t" style="font-size:170px">${esc(T('fin_t',FIN.t))}</div><div class="sub" data-k="fin_s">${esc(T('fin_s',FIN.s))}</div></div>`}
+  slide.innerHTML=h;
+  if(s.ty==='clip'){const v=$('cv'),rp=$('rp');v.currentTime=0;v.play().catch(()=>{});v.onended=()=>{rp.style.display='block'};rp.onclick=e=>{e.stopPropagation();rp.style.display='none';v.currentTime=0;v.play()}}
+  if(s.ty==='ans'){const k=ROUNDS[s.ri].items[s.ii][0];if(s.ri===0){chorus.src='a/'+k+'.mp3';chorus.volume=1;chorus.currentTime=0;chorus.play().catch(()=>{})}}
+  if(s.ty==='rend'){$('toMenu').onclick=e=>{e.stopPropagation();goMenu()}}
+}
+function fwd(){if(document.body.classList.contains('edit'))return;const n=Date.now();if(n-lock<450)return;lock=n;
+  if(mode==='start'){startIntro();return}
+  if(mode==='intro'){goMenu();return}
+  if(mode==='menu'){show(0);return}
+  const s=S[cur];if(s.ty==='rend'){goMenu();return}
+  if(cur<S.length-1)show(cur+1)}
+function back(){if(document.body.classList.contains('edit'))return;if(mode==='slide'){if(cur>0&&S[cur].ty!=='rint')show(cur-1);else goMenu()}else if(mode==='menu'){}}
+function startIntro(){mode='intro';screen('intro');music.pause();const v=$('introV');v.currentTime=0;v.play().catch(()=>goMenu());v.onended=goMenu}
+$('go').onclick=e=>{e.stopPropagation();startIntro()};
+$('skip').onclick=e=>{e.stopPropagation();$('introV').pause();goMenu()};
+$('fin-btn').onclick=e=>{e.stopPropagation();if(!document.body.classList.contains('edit'))show(S.length-1)};
+$('stage').addEventListener('click',e=>{if(e.target.closest('.btn,.ticket,[data-k]')&&document.body.classList.contains('edit'))return;if(e.target.closest('.btn,.ticket'))return;if(mode==='slide'||mode==='intro')fwd()});
+addEventListener('keydown',e=>{if(document.body.classList.contains('edit'))return;if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}else if(e.key==='Escape'&&mode==='slide'){goMenu()}});
+$('bBack').onclick=back;$('bMenu').onclick=goMenu;
+$('bFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
+let hideT;addEventListener('mousemove',()=>{$('bar').classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>$('bar').classList.remove('show'),2500)});
+// edit mode
+function applyStatic(){document.querySelectorAll('#start [data-k],#menu [data-k]').forEach(el=>{const k=el.dataset.k;if(ED[k]!=null)el.textContent=ED[k]})}
+applyStatic();
+function setEdit(on){document.body.classList.toggle('edit',on);$('editbar').style.display=on?'flex':'none';document.querySelectorAll('[data-k]').forEach(el=>el.contentEditable=on?'true':'false')}
+$('bEdit').onclick=()=>setEdit(true);$('eDone').onclick=()=>{setEdit(false);if(mode==='slide')show(cur);else if(mode==='menu')renderMenu()};
+document.addEventListener('input',e=>{const el=e.target.closest('[data-k]');if(!el)return;let v=el.textContent.trim();if(el.classList.contains('ans'))v=v.replace(/^«|»$/g,'');ED[el.dataset.k]=v;try{localStorage.setItem('el_edits',JSON.stringify(ED))}catch(e){}});
+new MutationObserver(()=>{if(document.body.classList.contains('edit'))document.querySelectorAll('[data-k]').forEach(el=>el.contentEditable='true')}).observe(slide,{childList:true});
+$('eSave').onclick=()=>{const b=new Blob(['window.PRAVKI='+JSON.stringify(ED,null,1)+';'],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pravki.js';a.click()};
+$('eReset').onclick=()=>{if(!confirm('Вернуть все тексты как было?'))return;ED=Object.assign({},window.PRAVKI||{});try{localStorage.removeItem('el_edits')}catch(e){}location.reload()};
+</script>
+<script>(function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B=document.getElementById('offl');const say=(t,c)=>{B.style.display='block';B.style.background=c||'rgba(10,15,40,.85)';B.textContent=t};
+navigator.serviceWorker.register('sw.js').then(async()=>{try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+let L;try{L=await (await fetch('files.json',{cache:'no-store'})).json()}catch(e){if(localStorage.getItem('el_ok'))say('✓ Работает без интернета','rgba(30,120,60,.9)'),setTimeout(()=>B.style.display='none',4000);return}
+const CN='el-'+L.v;const c=await caches.open(CN);const base=new URL('./',location.href);let done=0;const n=L.files.length;let fail=0;
+for(const f of L.files){const u=new URL(f,base);if(!(await c.match(u.href))){say('Загружаю для работы без интернета: '+Math.round(done/n*100)+'%. Не закрывайте вкладку');try{const r=await fetch(u.href,{cache:'no-store'});if(r.ok)await c.put(u.href,r);else fail++}catch(e){fail++}}done++}
+if(fail){say('Не всё загрузилось. Обновите страницу (F5)','rgba(170,40,30,.9)');return}
+try{for(const k of await caches.keys())if(k.startsWith('el-')&&k!==CN)await caches.delete(k)}catch(e){}try{localStorage.setItem('el_ok','1')}catch(e){}say('✓ Готово, можно без интернета','rgba(30,120,60,.9)');setTimeout(()=>B.style.display='none',6000)}).catch(()=>{})})();</script>
+</body>
+</html>
