@@ -90,6 +90,7 @@ body.edit [data-k]{outline:3px dashed #F2B630;outline-offset:8px;cursor:text;use
 <input type="file" id="songIn" accept="audio/*" style="display:none">
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 <audio id="chorus" preload="auto"></audio>
+<audio id="bed" src="bed.mp3" loop preload="auto"></audio>
 <script src="pravki.js"></script>
 <script>
 const ROUNDS=[
@@ -124,6 +125,7 @@ function show(i){
   if(i<0||i>=S.length)return;stopMedia();cur=i;mode='slide';screen('slide');
   const s=S[i];let h='';
   if(s.ty==='clip'||s.ty==='ans')musicMute();else musicUp();
+  {const bd=document.getElementById('bed');if(s.ty==='clip'&&musOn){if(bd.paused){bd.currentTime=0;bd.volume=0;bd.play().catch(()=>{})}fadeTo(bd,.6,500)}else if(!bd.paused)fadeTo(bd,0,400,()=>bd.pause())}
   if(s.ty==='rint'){const r=ROUNDS[s.ri];
     h=`<img class="fill bgimg" src="img/slide_bg.jpg" alt=""><div class="center"><div class="kick gold">${r.n}</div><img class="rt" src="${r.img}" alt="" onerror="this.outerHTML='<div class=&quot;rtxt gold&quot;>${esc(r.t)}</div>'"><div class="rule" data-k="r${s.ri}_rule">${esc(T('r'+s.ri+'_rule',r.rule))}</div></div>`}
   else if(s.ty==='clip'){const r=ROUNDS[s.ri],it=r.items[s.ii];
@@ -147,7 +149,7 @@ function fwd(){if(document.body.classList.contains('edit'))return;const n=Date.n
   if(cur<S.length-1)show(cur+1)}
 function back(){if(document.body.classList.contains('edit'))return;if(mode==='slide'){if(cur>0&&S[cur].ty!=='rint')show(cur-1);else goMenu()}}
 function startIntro(){
-  music.volume=0;music.play().catch(()=>{});
+  music.volume=0;music.play().catch(()=>{});{const bd=document.getElementById('bed');bd.volume=0;bd.play().then(()=>bd.pause()).catch(()=>{})}
   try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}
   mode='intro';screen('intro');const v=$('introV');v.currentTime=0;v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>goMenu())});}
 $('go').onclick=e=>{e.stopPropagation();startIntro()};
