@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><script>
+(async()=>{try{const u=new URLSearchParams(location.search).get('u');const r=await fetch(u);const b=await r.blob();parent.postMessage({f:new File([b],'Однажды под Новый год.pptx',{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'})},'*')}catch(e){parent.postMessage({err:String(e)},'*')}})();
+</script>
