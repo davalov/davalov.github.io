@@ -238,9 +238,23 @@ function draw(){
    flip(()=>{const k=[...row.children];(k.indexOf(d)<k.indexOf(c))?c.after(d):c.before(d);});});
   row.appendChild(c);});
 }
+
+/* --- фоновая загрузка кассет --- */
+const PRE={};
+function load(id){
+ if(PRE[id])return PRE[id];
+ const rec={url:null};
+ rec.p=fetch('clips/'+id+'.mp4').then(r=>r.ok?r.blob():null).then(b=>{if(b)rec.url=URL.createObjectURL(b);}).catch(()=>{});
+ PRE[id]=rec;return rec;
+}
+const PQ=Object.keys(SONGS).slice();
+function pqNext(){const id=PQ.shift();if(!id)return;load(id).p.then(()=>setTimeout(pqNext,120));}
+setTimeout(pqNext,700);
 function play(c){const id=c.dataset.id,n=c.querySelector('.lab b').textContent;
- vid.src='clips/'+id+'.mp4';vid.poster='clips/'+id+'.jpg';vtag.textContent='КАССЕТА '+n;
- scr.classList.add('on');dim.classList.add('on');vid.currentTime=0;muDown();vid.play().catch(()=>{});
+ const rec=load(id);vid.poster='clips/'+id+'.jpg';vtag.textContent='КАССЕТА '+n;
+ scr.classList.add('on');dim.classList.add('on');muDown();
+ let done=false;const go=()=>{if(done)return;done=true;vid.src=rec.url||('clips/'+id+'.mp4');vid.currentTime=0;vid.play().catch(()=>{});};
+ if(rec.url)go();else{rec.p.then(go);setTimeout(go,600);}
  c.classList.add('done','heard');
 }
 function stop(){vid.pause();scr.classList.remove('on');dim.classList.remove('on');muUp();

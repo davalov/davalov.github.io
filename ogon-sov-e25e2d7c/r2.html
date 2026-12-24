@@ -125,7 +125,7 @@ let curId='';
 function open(c,i,el){
  cur=el;const t=TEMY[c];curId='q'+(c+1)+(i+1);
  qt.textContent=t.n+' · вопрос '+(i+1);qx.textContent=t.q[i][0];qa.textContent=t.q[i][1];
- q.classList.remove('show');q.classList.add('on');dim.classList.add('on');
+ q.classList.remove('show');q.classList.add('on');dim.classList.add('on');try{load(curId);}catch(e){}
  nx.classList.add('on');nx.textContent='Показать ответ';
 }
 function close(){q.classList.remove('on','show','clip');dim.classList.remove('on');nx.classList.remove('on');
@@ -133,11 +133,27 @@ function close(){q.classList.remove('on','show','clip');dim.classList.remove('on
  muUp();
  if(cur){cur.classList.add('done');cur=null;}}
 const qv=document.getElementById('qv');
+/* --- фоновая загрузка клипов, чтобы ответ открывался мгновенно --- */
+const PRE={};
+function load(id){
+ if(PRE[id])return PRE[id];
+ const rec={url:null};
+ rec.p=fetch('clips2/'+id+'.mp4').then(r=>r.ok?r.blob():null).then(b=>{if(b)rec.url=URL.createObjectURL(b);}).catch(()=>{});
+ PRE[id]=rec;return rec;
+}
+const PQ=[];for(let c=1;c<=5;c++)for(let i=1;i<=4;i++)PQ.push('q'+c+i);
+function pqNext(){const id=PQ.shift();if(!id)return;const r=load(id);r.p.then(()=>setTimeout(pqNext,120));}
+setTimeout(pqNext,700);
+function playClip(id){
+ const rec=load(id);let done=false;
+ const go=()=>{if(done)return;done=true;qv.src=rec.url||('clips2/'+id+'.mp4');qv.play().catch(()=>{});};
+ if(rec.url)go();else{rec.p.then(go);setTimeout(go,600);}
+}
+
 nx.onclick=()=>{
  if(!q.classList.contains('show')){
   q.classList.add('show');nx.textContent='Закрыть →';
-  qv.src='clips2/'+curId+'.mp4';q.classList.add('clip');muDown();
-  qv.play().catch(()=>{});
+  q.classList.add('clip');muDown();playClip(curId);
  } else close();
 };
 qv.onended=()=>{muUp();};
