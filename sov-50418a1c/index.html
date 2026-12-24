@@ -142,7 +142,8 @@ function edSave(){try{localStorage.setItem('edits_v1',JSON.stringify(ED))}catch(
 FILMS1.forEach((f,i)=>{const e=ED.f[i];if(!e)return;if(e.l)f.l=e.l.slice();if(e.c)Object.keys(e.c).forEach(j=>f.c[j]=e.c[j])});
 Q2.forEach((x,i)=>{const e=ED.q[i];if(!e)return;['f','q','o','a'].forEach(k=>{if(e[k]!==undefined)x[k]=Array.isArray(e[k])?e[k].slice():e[k]})});
 const S=[{v:'intro.mp4',n:'Заставка интерактива'},{n:'Меню',menu:1}];
-R.forEach((r,i)=>{S.push({n:'Раунд '+(i+1),rn:i+1,r:r});if(i===0)FILMS1.forEach((f,j)=>S.push({n:'Раунд 1 · фильм '+(j+1),film:f}));if(i===1)Q2.forEach((x,j)=>S.push({n:'Раунд 2 · вопрос '+(j+1),qz:x}));if(i===2){S.push({n:'Раунд 3 · проверка микрофона',mic:1});DUB.forEach((x,j)=>S.push({n:'Раунд 3 · сцена '+(j+1),dub:x}))}if(i===3){SONGS.forEach((x,j)=>S.push({n:'Раунд 4 · финальная песня',song:x}));S.push({n:'Финал · Огурцов',fin:'fin/og.mp4'})}});
+const ON=(()=>{let r='';try{r=new URLSearchParams(location.search).get('rounds')||''}catch(e){}const x=[...new Set(r.split('').map(Number).filter(n=>n>=1&&n<=4))];return x.length?x:[1,2,3,4]})();
+R.forEach((r,i)=>{if(!ON.includes(i+1)){if(i===3)S.push({n:'Финал · Огурцов',fin:'fin/og.mp4'});return}S.push({n:'Раунд '+(i+1),rn:i+1,r:r});if(i===0)FILMS1.forEach((f,j)=>S.push({n:'Раунд 1 · фильм '+(j+1),film:f}));if(i===1)Q2.forEach((x,j)=>S.push({n:'Раунд 2 · вопрос '+(j+1),qz:x}));if(i===2){S.push({n:'Раунд 3 · проверка микрофона',mic:1});DUB.forEach((x,j)=>S.push({n:'Раунд 3 · сцена '+(j+1),dub:x}))}if(i===3){SONGS.forEach((x,j)=>S.push({n:'Раунд 4 · финальная песня',song:x}));S.push({n:'Финал · Огурцов',fin:'fin/og.mp4'})}});
 const F=document.getElementById('frame'),L=document.getElementById('lbl');let k=-1;
 const music=new Audio('music.mp3');music.preload='auto';
 let MV=1;try{const x=localStorage.getItem('music_vol');if(x!==null&&!isNaN(+x))MV=Math.min(1,Math.max(0,+x))}catch(e){}
