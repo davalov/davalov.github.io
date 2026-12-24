@@ -108,6 +108,8 @@ body.editing [contenteditable]{outline:2px dashed #F2B630;outline-offset:3px;cur
 #mvp.on{display:block}
 #mvp .vol{color:#FFF4DC;font-size:15px}
 #mvp .vol input{width:140px}
+#mvp .mtg{display:block;margin-top:10px;width:100%;border:1px solid rgba(255,244,220,.45);background:rgba(255,255,255,.08);color:#FFF4DC;border-radius:8px;padding:7px 10px;font:600 14px system-ui,sans-serif;cursor:pointer}
+#mvp .mtg:hover{background:rgba(255,255,255,.18)}
 </style></head><body>
 <script>(function(){try{var k=new URLSearchParams(location.search).get('nl');var ok=['arb2026'];if(k&&ok.indexOf(k)>=0){try{localStorage.setItem('sov_nl',k)}catch(e){}}var cur=k||(function(){try{return localStorage.getItem('sov_nl')}catch(e){return null}})();if(cur&&ok.indexOf(cur)>=0){var st=document.createElement('style');st.textContent='.lg{display:none!important}';(document.head||document.documentElement).appendChild(st)}}catch(e){}})();</script>
 <div id="ebar"><b>Режим редактирования.</b> Кликните на текст, чтобы изменить его. Кликните на картинку улики, чтобы заменить. Во втором раунде кликните на букву, чтобы отметить правильный ответ. <span class="eb2"><button id="exAll">Сохранить правки для всех (pravki.js)</button><button id="imAll">Загрузить правки</button><button id="rsAll">Сбросить всё</button><button id="edDone">Готово</button></span><input type="file" id="imFile" accept=".js,.json" hidden><input type="file" id="imgFile" accept="image/*" hidden></div><div id="stage"><div id="frame"></div></div>
@@ -344,4 +346,8 @@ const pn=document.createElement('div');pn.id='mvp';pn.appendChild(lab);F.appendC
 let t=null;const close=()=>pn.classList.remove('on');const arm=ms=>{clearTimeout(t);t=setTimeout(close,ms)};
 b.onclick=e=>{e.stopPropagation();pn.classList.toggle('on');arm(5000)};
 ['click','pointerdown','mousedown'].forEach(ev=>pn.addEventListener(ev,e=>e.stopPropagation()));pn.addEventListener('input',()=>arm(4000));
+const mv=document.getElementById('mvol'),tb=document.createElement('button');tb.className='mtg';tb.type='button';pn.appendChild(tb);
+const upd=()=>{const off=+mv.value===0;tb.textContent=off?'🔈 Включить музыку':'🔇 Выключить музыку';b.textContent=off?'🔇':'🎵';b.title=off?'Музыка выключена':'Громкость музыки'};
+tb.onclick=e=>{e.stopPropagation();if(+mv.value===0){let p=70;try{p=Math.round((+localStorage.getItem('music_vol_prev')||0.7)*100)}catch(e){}mv.value=p||70}else{try{localStorage.setItem('music_vol_prev',String(mv.value/100))}catch(e){}mv.value=0}mv.dispatchEvent(new Event('input'));upd();arm(4000)};
+mv.addEventListener('input',upd);upd();
 document.addEventListener('click',close)})();</script></body></html>
