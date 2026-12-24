@@ -116,7 +116,7 @@ const b=document.getElementById('b'),q=document.getElementById('q'),dim=document
  qt=document.getElementById('qt'),qx=document.getElementById('qx'),qa=document.getElementById('qa'),
  nx=document.getElementById('nx'),hint=document.getElementById('hint'),hc=document.getElementById('hc');
 let cur=null,hints=2;
-TEMY.forEach((t,ti)=>{const d=document.createElement('div');d.className='th';d.textContent=ti+1;b.appendChild(d);});
+TEMY.forEach(t=>{const d=document.createElement('div');d.className='th';d.textContent=t.n;b.appendChild(d);});
 for(let i=0;i<4;i++){
  TEMY.forEach((t,c)=>{const d=document.createElement('div');d.className='cl';d.textContent=i+1;
   d.onclick=()=>open(c,i,d);b.appendChild(d);});
@@ -124,7 +124,7 @@ for(let i=0;i<4;i++){
 let curId='';
 function open(c,i,el){
  cur=el;const t=TEMY[c];curId='q'+(c+1)+(i+1);
- qt.textContent='Тема '+(c+1)+' · вопрос '+(i+1);qx.textContent=t.q[i][0];qa.textContent=t.q[i][1];
+ qt.textContent=t.n+' · вопрос '+(i+1);qx.textContent=t.q[i][0];qa.textContent=t.q[i][1];
  q.classList.remove('show');q.classList.add('on');dim.classList.add('on');
  nx.classList.add('on');nx.textContent='Показать ответ';
 }
