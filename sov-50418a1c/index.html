@@ -375,7 +375,7 @@ L.textContent='Нажмите ▶, чтобы начать';
 <script>(function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B=document.getElementById('offl');const say=(t,c)=>{B.style.display='block';B.style.background=c||'rgba(10,15,40,.85)';B.textContent=t};
 navigator.serviceWorker.register('sw.js').then(async()=>{try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let L;try{L=await (await fetch('files.json',{cache:'no-store'})).json()}catch(e){if(localStorage.getItem('sov_ok'))say('✓ Работает без интернета','rgba(30,120,60,.9)'),setTimeout(()=>B.style.display='none',4000);return}
-if(PLUS)L.files=L.files.concat(PLUS_FILES);const CN='sov-'+L.v;const c=await caches.open(CN);const base=new URL('./',location.href);let done=0;const n=L.files.length;let fail=0;
+const CN='sov-'+L.v;const c=await caches.open(CN);const base=new URL('./',location.href);let done=0;const n=L.files.length;let fail=0;
 for(const f of L.files){const u=new URL(f,base);if(f==='./'){done++;continue}if(!(await c.match(u.href))){say('Загружаю для работы без интернета: '+Math.round(done/n*100)+'%. Не закрывайте вкладку');try{const r=await fetch(u.href,{cache:'no-store'});if(r.ok)await c.put(u.href,r);else fail++}catch(e){fail++}}done++}
 if(!fail)for(const f of['index.html','pravki.js'])try{const u=new URL(f,base).href,r=await fetch(u,{cache:'no-store'});if(r.ok)await c.put(u,r)}catch(e){}
 if(fail){say('Не всё загрузилось. Обновите страницу (F5)','rgba(170,40,30,.9)');return}
