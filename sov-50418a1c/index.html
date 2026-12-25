@@ -147,7 +147,15 @@ const SEG={"sr4":[[[0.62,2.95,"А у вас на корпоратив плать
 const DOLD={};DUB.forEach(d=>DOLD[d.id]=d.L.map(l=>[l[1],l[2]]));
 // время по губам; если ведущий сам менял время реплики, его правку не трогаем
 function dubFix(d){if(!DUB2)return;const g=SEG[d.id],o=DOLD[d.id];if(!g)return;d.L.forEach(l=>{const i=o.findIndex(q=>Math.abs(l[1]-q[0])<.02&&Math.abs(l[2]-q[1])<.02);if(i>=0){l[1]=g[i][0][0];l[2]=g[i][g[i].length-1][1]}})}
-const dubSeg=(d,l)=>(SEG[d.id]||[]).find(g=>g[0][0]===l[1]&&g[g.length-1][1]===l[2]);
+const dubOrig=(d,l)=>(SEG[d.id]||[]).find(g=>g[0][0]===l[1]&&g[g.length-1][1]===l[2]);
+// новая или сдвинутая реплика: берём отрезки, где в это время двигаются губы; если текст в них не влезает, заливаем ровно
+function dubSeg(d,l){const o=dubOrig(d,l);if(o)return o;const P=(SEG[d.id]||[]).flat().map(x=>[Math.max(x[0],l[1]),Math.min(x[1],l[2]),'']).filter(x=>x[1]-x[0]>.12).sort((a,b)=>a[0]-b[0]);
+ if(!P.length)return null;const T=P.reduce((q,x)=>q+x[1]-x[0],0);return l[3].trim().length<=Math.max(4,T*22)?P:null}
+// прилипание к губам: ближайшее начало (k=0) или конец (k=1) речи не дальше 0,4 с
+function dubSnap(d,t,k){if(!DUB2)return t;let r=t,m=.4;(SEG[d.id]||[]).flat().forEach(x=>{const q=Math.abs(x[k]-t);if(q<m){m=q;r=x[k]}});return r}
+// предупреждения для ведущего
+function dubWarn(d,l){if(l[2]-l[1]<.2)return'Конец раньше начала. Поправьте время';const o=d.L.find(q=>q!==l&&Math.min(q[2],l[2])-Math.max(q[1],l[1])>.15);if(o)return'Накладывается на реплику «'+(o[3].length>28?o[3].slice(0,28)+'…':o[3])+'». Сдвиньте время или удалите одну из них';
+ if(!(SEG[d.id]||[]).flat().some(x=>Math.min(x[1],l[2])-Math.max(x[0],l[1])>.12))return'Здесь актёр молчит: голос будет за кадром';return''}
 // куски заливки: для своего текста слова раскладываются по тем же отрезкам, где актёр говорит
 function dubParts(d,l){const g=dubSeg(d,l);if(!g)return null;const len=t=>t.split(/\s+/).filter(Boolean).reduce((q,y)=>q+y.length+1,0);let z=0;
  if(g.map(x=>x[2]).join('')===l[3])return g.map(x=>{const w=len(x[2]);z+=w;return[x[0],x[1],z-w,w]});
@@ -255,16 +263,17 @@ function openEd(s){const d=s.dub,ed=s.ed;if(s.step===1||s.step===3)s.clip.pause(
  const v=ed.querySelector('video'),R=ed.querySelector('.rows');ed.querySelector('.et').value=d.t;ed.querySelector('.p0').value=d.p[0];ed.querySelector('.p1').value=d.p[1];
  const sync=()=>{d.t=ed.querySelector('.et').value;d.p=[ed.querySelector('.p0').value,ed.querySelector('.p1').value];dubSave(d)};
  ed.querySelector('.et').oninput=sync;ed.querySelector('.p0').oninput=()=>{sync();draw()};ed.querySelector('.p1').oninput=()=>{sync();draw()};
+ const fits=()=>R.querySelectorAll('.row').forEach(x=>x._fit&&x._fit());
  function draw(){d.L.sort((a,b)=>a[1]-b[1]);R.innerHTML='';d.L.forEach((l,i)=>{const r=document.createElement('div');r.className='row';
-  r.innerHTML='<select><option value="0">'+d.p[0]+'</option><option value="1">'+d.p[1]+'</option></select><div class="tm">с <input type="number" step="0.1" min="0" class="a"> до <input type="number" step="0.1" min="0" class="b"><button class="sa">Начало здесь</button><button class="sb">Конец здесь</button><button class="pl">▶</button><button class="dx">🗑</button></div><div></div><textarea rows="2"></textarea>'+(DUB2?'<div></div><small class="fit" style="font-size:13px"></small>':'');const fit=()=>{const e=r.querySelector('.fit');if(!e)return;const q=dubFit(d,l);e.textContent=q[0]?'✓ гость успеет сказать':'Длинно: сейчас '+q[2]+' букв, гость успеет около '+q[1]+'. Сократите';e.style.color=q[0]?'#7bd88f':'#ff9b8a'};
-  const [sel]=r.getElementsByTagName('select'),a=r.querySelector('.a'),b=r.querySelector('.b'),ta=r.querySelector('textarea');sel.value=l[0];a.value=f2(l[1]);b.value=f2(l[2]);ta.value=l[3];fit();
-  sel.onchange=()=>{l[0]=+sel.value;dubSave(d)};a.onchange=()=>{l[1]=+a.value||0;dubSave(d);fit()};b.onchange=()=>{l[2]=+b.value||0;dubSave(d);fit()};ta.oninput=()=>{l[3]=ta.value;dubSave(d);fit()};
-  r.querySelector('.sa').onclick=()=>{l[1]=v.currentTime;a.value=f2(l[1]);dubSave(d)};r.querySelector('.sb').onclick=()=>{l[2]=v.currentTime;b.value=f2(l[2]);dubSave(d)};
+  r.innerHTML='<select><option value="0">'+d.p[0]+'</option><option value="1">'+d.p[1]+'</option></select><div class="tm">с <input type="number" step="0.1" min="0" class="a"> до <input type="number" step="0.1" min="0" class="b"><button class="sa">Начало здесь</button><button class="sb">Конец здесь</button><button class="pl">▶</button><button class="dx">🗑</button></div><div></div><textarea rows="2"></textarea>'+(DUB2?'<div></div><small class="fit" style="font-size:13px"></small>':'');const fit=()=>{const e=r.querySelector('.fit');if(!e)return;const w=dubWarn(d,l),q=dubFit(d,l);if(w&&q[0]){e.textContent=w;e.style.color='#F2B630';return}e.textContent=q[0]?'✓ гость успеет сказать':'Длинно: сейчас '+q[2]+' знаков, гость успеет около '+q[1]+'. Сократите'+(w?'. '+w:'');e.style.color=q[0]?'#7bd88f':'#ff9b8a'};
+  const [sel]=r.getElementsByTagName('select'),a=r.querySelector('.a'),b=r.querySelector('.b'),ta=r.querySelector('textarea');sel.value=l[0];a.value=f2(l[1]);b.value=f2(l[2]);ta.value=l[3];r._fit=fit;fit();
+  sel.onchange=()=>{l[0]=+sel.value;dubSave(d)};a.onchange=()=>{l[1]=+a.value||0;dubSave(d);fits()};b.onchange=()=>{l[2]=+b.value||0;dubSave(d);fits()};ta.oninput=()=>{l[3]=ta.value;dubSave(d);fit()};
+  r.querySelector('.sa').onclick=()=>{l[1]=dubSnap(d,v.currentTime,0);a.value=f2(l[1]);dubSave(d);fits()};r.querySelector('.sb').onclick=()=>{l[2]=dubSnap(d,v.currentTime,1);b.value=f2(l[2]);dubSave(d);fits()};
   r.querySelector('.pl').onclick=()=>{v.currentTime=l[1];v.play().catch(()=>{});const stop=()=>{if(v.currentTime>=l[2]){v.pause();v.removeEventListener('timeupdate',stop)}};v.addEventListener('timeupdate',stop)};
   r.querySelector('.dx').onclick=()=>{d.L.splice(i,1);dubSave(d);draw()};
   r.onclick=e=>{if(e.target.tagName==='DIV'||e.target===r){v.currentTime=l[1]}R.querySelectorAll('.row').forEach(x=>x.classList.remove('cur'));r.classList.add('cur')};R.appendChild(r)})}
  draw();
- ed.querySelector('.add').onclick=()=>{const t=v.currentTime||0;d.L.push([0,t,t+2,'Новая реплика']);dubSave(d);draw()};
+ ed.querySelector('.add').onclick=()=>{const t=dubSnap(d,v.currentTime||0,0);d.L.push([0,t,DUB2?dubSnap(d,t+2,1):t+2,'Новая реплика']);dubSave(d);draw()};
  ed.querySelector('.ok').onclick=()=>{v.pause();ed.classList.remove('on');ed.innerHTML='';dStep(s,0)};
  ed.querySelector('.rs').onclick=()=>{if(!confirm('Вернуть исходные реплики? Ваши правки в этой сцене пропадут.'))return;const x=JSON.parse(d.def);d.t=x.t;d.p=x.p;d.L=x.L;dubSave(d);openEd(s)};
  ed.querySelector('.dl').onclick=async()=>{const txt=JSON.stringify({id:d.id,t:d.t,p:d.p,L:d.L},null,1),fn='replicas_'+d.id+'.json';let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}if(dl){try{await dl.save({filename:fn,data:txt})}catch(e){}return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=fn;a.click()};
