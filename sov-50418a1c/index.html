@@ -142,9 +142,9 @@ function songSave(d){try{localStorage.setItem('song_'+d.id,JSON.stringify({S:d.S
 let ED={f:{},q:{}};try{const x=JSON.parse(LSG('edits_v1')||'null');if(x)ED=Object.assign(ED,x)}catch(e){}
 function edSave(){try{localStorage.setItem('edits_v1',JSON.stringify(ED))}catch(e){alert('Не хватает места для сохранения. Попробуйте картинки поменьше.')}}
 const PLUS=(()=>{try{return new URLSearchParams(location.search).get('v')==='10'}catch(e){return false}})();
-const PLUS_FILES=['r1/oy_1.jpg','r1/oy_2.jpg','r1/oy_3.jpg','r1/clip_oy.mp4','r1/t_oy.png','r1/dz_1.jpg','r1/dz_2.jpg','r1/dz_3.jpg','r1/clip_dz.mp4','r1/t_dz.png','r2/r2_kn.mp4','r2/r2_kn.jpg'];
+const PLUS_FILES=['r1/oy_1.jpg','r1/oy_2.jpg','r1/oy_3.jpg','r1/clip_oy.mp4','r1/t_oy.png','r1/dz_1.jpg','r1/dz_2.jpg','r1/dz_3.jpg','r1/clip_dz.mp4','r1/t_dz.png','r2/r2_kn2.mp4','r2/r2_kn2.jpg'];
 if(PLUS){FILMS1.push({c:['r1/oy_1.jpg','r1/oy_2.jpg','r1/oy_3.jpg'],l:['РУЛОН ОБОЕВ','КОВРИК','КОПИЛКА'],v:'r1/clip_oy.mp4',t:'r1/t_oy.png',name:'Операция «Ы»'},{c:['r1/dz_1.jpg','r1/dz_2.jpg','r1/dz_3.jpg'],l:['ВЕРБЛЮД','ЦИСТЕРНА','ШЛЕМ'],v:'r1/clip_dz.mp4',t:'r1/t_dz.png',name:'Джентльмены удачи'});
-Q2.push({v:'r2/r2_kn.mp4',st:18.63,f:'Карнавальная ночь',q:'Огурцов на репетиции: «Костюмы надо заменить, ноги…» Что сделать с ногами?',o:['Прикрыть','Изолировать','Удлинить'],a:1})}
+Q2.push({v:'r2/r2_kn2.mp4',st:18.63,f:'Карнавальная ночь',q:'Огурцов на репетиции: «Костюмы надо заменить, ноги…» Что сделать с ногами?',o:['Прикрыть','Изолировать','Удлинить'],a:1})}
 FILMS1.forEach((f,i)=>{const e=ED.f[i];if(!e)return;if(e.l)f.l=e.l.slice();if(e.c)Object.keys(e.c).forEach(j=>f.c[j]=e.c[j])});
 Q2.forEach((x,i)=>{const e=ED.q[i];if(!e)return;['f','q','o','a'].forEach(k=>{if(e[k]!==undefined)x[k]=Array.isArray(e[k])?e[k].slice():e[k]})});
 const S=[{v:'intro.mp4',n:'Заставка интерактива'},{n:'Меню',menu:1}];
