@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Голубой огонёк</title>
+<style>
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.st{transition:opacity .9s ease}
+.st.out{opacity:0}
+.st{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);overflow:hidden;container-type:inline-size;background:#000}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 45%,rgba(20,50,120,.65),rgba(2,6,22,.92));cursor:pointer;z-index:5}
+.start b{font:700 2.4cqw 'Montserrat',sans-serif;letter-spacing:.14em;color:#eaf3ff;border:.14cqw solid rgba(190,215,245,.6);border-radius:1.2cqw;padding:1.4cqw 3.4cqw;
+ background:linear-gradient(180deg,rgba(28,48,96,.8),rgba(8,18,48,.85));box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.6),inset 0 .14cqw 0 rgba(255,255,255,.25)}
+.skip{position:absolute;right:2%;bottom:3%;z-index:6;font:700 1.2cqw 'Montserrat',sans-serif;color:#dbe7f7;background:rgba(10,20,45,.55);
+ border:.12cqw solid rgba(190,215,245,.45);border-radius:1cqw;padding:.7cqw 1.5cqw;cursor:pointer;display:none}
+#fr{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#000}
+#fr.on{display:block}
+</style><link rel="prefetch" href="menu.html"><link rel="prefetch" href="r1.html"><link rel="prefetch" href="r2.html"><link rel="prefetch" href="r3.html"><link rel="prefetch" href="fon.mp4" as="video"><link rel="prefetch" href="music.mp3" as="audio">
+</head><body>
+<div class="st" id="scene">
+ <video id="v" src="zastavka.mp4" poster="fon.jpg" playsinline preload="auto"></video>
+ <div class="start" id="start"><b>НАЧАТЬ</b></div>
+ <button class="skip" id="skip">Пропустить →</button>
+</div>
+<iframe id="fr" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<audio id="mu" src="music.mp3" loop preload="auto"></audio>
+<script>
+const v=document.getElementById('v'),st=document.getElementById('start'),sk=document.getElementById('skip'),
+ fr=document.getElementById('fr'),scene=document.getElementById('scene'),mu=document.getElementById('mu');
+let going=false;
+/* ---- фоновая музыка живёт здесь и не прерывается между экранами ---- */
+const VOL=.3;let fdt=null,off=false;
+function fade(to,ms){clearInterval(fdt);const from=mu.volume,t0=Date.now();
+ fdt=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);mu.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+  if(k>=1){clearInterval(fdt);if(to===0)mu.pause();}},40);}
+function muStart(){if(off)return;mu.play().then(()=>fade(VOL,1500)).catch(()=>{mu.volume=0;});}
+function sendState(){try{fr.contentWindow.postMessage({muState:off},'*');}catch(e){}}
+addEventListener('message',e=>{const d=e.data||{};
+ if(d.mu==='down')fade(.04,700);
+ else if(d.mu==='up'){if(!off){if(mu.paused)mu.play().catch(()=>{});fade(VOL,900);}}
+ else if(d.mu==='toggle'){off=!off;if(off)fade(0,400);else{mu.volume=0;mu.play().catch(()=>{});fade(VOL,700);}sendState();}
+ else if(d.mu==='state')sendState();
+ else if(d.fs==='on'){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});}
+ else if(d.fs==='off'){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+});
+function toMenu(){if(going)return;going=true;scene.classList.add('out');
+ try{const f=setInterval(()=>{v.volume=Math.max(0,v.volume-0.08);if(v.volume<=0.01)clearInterval(f);},70);}catch(e){}
+ fr.src='menu.html';
+ setTimeout(()=>{fr.classList.add('on');scene.style.display='none';try{v.pause();}catch(e){}muStart();},900);}
+st.onclick=()=>{st.style.display='none';sk.style.display='block';
+ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+ try{mu.volume=0;mu.play().catch(()=>{});}catch(e){}
+ v.play().catch(()=>{});};
+sk.onclick=toMenu; v.onended=toMenu;
+v.ontimeupdate=()=>{if(v.currentTime>6.2)toMenu();};
+addEventListener('keydown',e=>{if(e.key===' ')toMenu();});
+</script></body></html>
