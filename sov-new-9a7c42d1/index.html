@@ -163,6 +163,8 @@ body.editing [contenteditable]{outline:2px dashed #F2B630;outline-offset:3px;cur
 .ctv{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;display:flex;align-items:center;justify-content:center;z-index:3}
 .ctv video{width:100%;height:100%;object-fit:contain}
 .frm.v .ctv,div.v .ctv{opacity:1;pointer-events:auto}
+.skiph{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:600 clamp(11px,1.5vw,24px) Jost,sans-serif;color:#FFF4DC;text-shadow:0 2px 10px rgba(0,0,0,.8);opacity:0;transition:opacity .4s;pointer-events:none;z-index:8}
+.skiph.on{opacity:1}
 </style><style id="ovnav">
 #bar{display:none!important}
 .onv{position:absolute;z-index:45;border:0;border-radius:50%;width:clamp(30px,3.2vw,48px);height:clamp(30px,3.2vw,48px);min-height:0;padding:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:600 clamp(13px,1.4vw,20px)/1 system-ui,sans-serif;cursor:pointer;opacity:.45;transition:opacity .2s;display:flex;align-items:center;justify-content:center}
@@ -282,7 +284,7 @@ let MV=1;try{const x=localStorage.getItem('music_vol');if(x!==null&&!isNaN(+x))M
 // одно фоновое видео на все слайды (раньше качалось заново для каждого)
 const BG=document.createElement('video');BG.src='menu_bg.mp4';BG.muted=true;BG.loop=true;BG.playsInline=true;BG.autoplay=false;BG.preload='auto';BG.style.visibility='hidden';F.appendChild(BG);
 const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.cssText='position:absolute;inset:0;visibility:hidden';
- if(s.v){const v=document.createElement('video');v.src=s.v;v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('poster',s.v.replace('.mp4','.jpg'));v.style.cssText='width:100%;height:100%;object-fit:cover';box.appendChild(v);v.onended=()=>{if(k===idx)show(idx+1)};s.el=v}
+ if(s.v){const v=document.createElement('video');v.src=s.v;v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('poster',s.v.replace('.mp4','.jpg'));v.style.cssText='width:100%;height:100%;object-fit:cover';box.appendChild(v);v.onended=()=>{if(k===idx)show(idx+1)};s.el=v;box.onclick=()=>{if(k===idx)show(idx+1)};const sk=document.createElement('div');sk.className='skiph';sk.textContent='Нажмите, чтобы пропустить заставку';box.appendChild(sk);setTimeout(()=>{if(k===idx&&(v.paused||v.readyState<2))sk.classList.add('on')},3000);v.addEventListener('playing',()=>sk.classList.remove('on'));}
  else if(s.fin){box.innerHTML='<div class="dv" style="background-image:url(fin/og.jpg)"><video playsinline preload="none" src="'+s.fin+'"></video></div>';s.box=box;s.clip=box.querySelector('video');
   box.onclick=()=>show(1);const h=document.createElement('button');h.className='back';h.textContent='◀  В МЕНЮ';h.onclick=e=>{e.stopPropagation();show(1)};box.appendChild(h)}
  else if(s.song){const d=s.song;box.innerHTML='<div class="dv" style="background-image:url('+d.v.replace('.mp4','.jpg')+')"><video playsinline preload="none" src="'+d.v+'"></video></div><div class="tk"></div><div class="nxt"></div><div class="ly"><div class="c"></div><div class="n"></div></div><div class="ps">❚❚</div><div class="dc"></div>';
