@@ -145,12 +145,15 @@ body.editing [contenteditable]{outline:2px dashed #F2B630;outline-offset:3px;cur
 .pzs{font:400 clamp(9px,1.1vw,18px) Jost,sans-serif;color:rgba(255,244,220,.45);margin-top:auto}
 .hintb{position:absolute;right:3.5%;bottom:5%;background:rgba(18,28,80,.85);border:2px solid #FFF4DC;border-radius:10px;color:#FFF4DC;font:600 clamp(12px,1.6vw,26px) Jost,sans-serif;letter-spacing:.08em;padding:.55em 1.3em;cursor:pointer;z-index:4}
 .hintb:hover{background:rgba(242,182,48,.25)}
-.phb{position:absolute;left:2%;right:auto;bottom:3%;transform:none;margin:0;background:rgba(18,28,80,.9);font-size:clamp(9px,1.1vw,18px);padding:.3em .8em;border-width:2px;box-shadow:0 3px 8px rgba(0,0,0,.45);z-index:6}
+.phb{position:absolute;right:2%;left:auto;top:3%;bottom:auto;transform:none;margin:0;background:rgba(18,28,80,.9);font-size:clamp(9px,1.1vw,18px);padding:.3em .8em;border-width:2px;box-shadow:0 3px 8px rgba(0,0,0,.45);z-index:6}
 .phb:hover{background:#D9412B}
 .pick{position:absolute;left:12%;right:12%;bottom:9%;display:flex;gap:4%;z-index:5}
 .pick button{flex:1;background:rgba(18,28,80,.88);border:3px solid #FFF4DC;border-radius:16px;color:#FFF4DC;font:700 clamp(13px,2vw,34px) Jost,sans-serif;padding:.7em .4em;cursor:pointer;display:flex;flex-direction:column;gap:.25em;transition:background .2s,transform .15s}
 .pick button span{font:400 clamp(10px,1.5vw,26px) Jost,sans-serif;color:#F2B630}
 .pick button:hover{background:#D9412B;transform:translateY(-2px)}
+.ctv{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;display:flex;align-items:center;justify-content:center;z-index:3}
+.ctv video{width:100%;height:100%;object-fit:contain}
+.frm.v .ctv,div.v .ctv{opacity:1;pointer-events:auto}
 </style><style id="ovnav">
 #bar{display:none!important}
 .onv{position:absolute;z-index:45;border:0;border-radius:50%;width:clamp(30px,3.2vw,48px);height:clamp(30px,3.2vw,48px);min-height:0;padding:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:600 clamp(13px,1.4vw,20px)/1 system-ui,sans-serif;cursor:pointer;opacity:.45;transition:opacity .2s;display:flex;align-items:center;justify-content:center}
@@ -220,13 +223,13 @@ DUB.forEach(dubFix);
 DUB.forEach(d=>{d.def=JSON.stringify({t:d.t,p:d.p,L:d.L});try{const x=JSON.parse(LSG('dub_'+d.id)||'null');if(x&&x.L){d.t=x.t;d.p=x.p;d.L=x.L;dubFix(d)}}catch(e){}});
 function dubSave(d){try{localStorage.setItem('dub_'+d.id,JSON.stringify({t:d.t,p:d.p,L:d.L}))}catch(e){}}
 const CIT=[
- {t:'Заметьте, не я это предложил.',h:'Савва Игнатьевич',f:'Покровские ворота',o:[['Савва Игнатьевич','Покровские ворота'],['Бывалый','Операция «Ы»'],['Ипполит','Ирония судьбы']],a:0},
- {t:'Тебя посодют, а ты не воруй.',h:'Мать Деточкина',f:'Берегись автомобиля',o:[['Тёща Лукашина','Ирония судьбы'],['Мать Деточкина','Берегись автомобиля'],['Баба Шура','Любовь и голуби']],a:1},
- {t:'Огласите весь список, пожалуйста.',h:'Федя',f:'Операция «Ы»',o:[['Доцент','Джентльмены удачи'],['Шурик','Кавказская пленница'],['Федя','Операция «Ы»']],a:2},
- {t:'Шампанское по утрам пьют или аристократы, или дегенераты.',h:'Лёлик',f:'Бриллиантовая рука',o:[['Лёлик','Бриллиантовая рука'],['Гоша','Москва слезам не верит'],['Велюров','Покровские ворота']],a:0},
- {t:'Я мзду не беру, мне за державу обидно.',h:'Верещагин',f:'Белое солнце пустыни',o:[['Сухов','Белое солнце пустыни'],['Верещагин','Белое солнце пустыни'],['Глеб Жеглов','Место встречи изменить нельзя']],a:1},
- {t:'Бабу Ягу со стороны брать не будем, воспитаем в своём коллективе.',h:'Огурцов',f:'Карнавальная ночь',o:[['Огурцов','Карнавальная ночь'],['Бунша','Иван Васильевич меняет профессию'],['Новосельцев','Служебный роман']],a:0},
- {t:'Украл, выпил, в тюрьму. Романтика!',h:'Косой',f:'Джентльмены удачи',o:[['Василий Алибабаевич','Джентльмены удачи'],['Косой','Джентльмены удачи'],['Афоня','Афоня']],a:1}
+ {t:'Заметьте, не я это предложил.',h:'Велюров',f:'Покровские ворота',v:'r3/k1.mp4',o:[['Велюров','Покровские ворота'],['Бывалый','Операция «Ы»'],['Ипполит','Ирония судьбы']],a:0},
+ {t:'Тебя посодют, а ты не воруй.',h:'Мать Деточкина',f:'Берегись автомобиля',v:'r3/k2.mp4',o:[['Тёща Лукашина','Ирония судьбы'],['Мать Деточкина','Берегись автомобиля'],['Баба Шура','Любовь и голуби']],a:1},
+ {t:'Огласите весь список, пожалуйста.',h:'Федя',f:'Операция «Ы»',v:'r3/k3.mp4',o:[['Доцент','Джентльмены удачи'],['Шурик','Кавказская пленница'],['Федя','Операция «Ы»']],a:2},
+ {t:'Шампанское по утрам пьют или аристократы, или дегенераты.',h:'Лёлик',f:'Бриллиантовая рука',v:'r3/k4.mp4',o:[['Лёлик','Бриллиантовая рука'],['Гоша','Москва слезам не верит'],['Велюров','Покровские ворота']],a:0},
+ {t:'Я мзду не беру, мне за державу обидно.',h:'Верещагин',f:'Белое солнце пустыни',v:'r3/k5.mp4',o:[['Сухов','Белое солнце пустыни'],['Верещагин','Белое солнце пустыни'],['Глеб Жеглов','Место встречи изменить нельзя']],a:1},
+ {t:'Бабу Ягу со стороны брать не будем, воспитаем в своём коллективе.',h:'Огурцов',f:'Карнавальная ночь',v:'r3/k6.mp4',o:[['Огурцов','Карнавальная ночь'],['Бунша','Иван Васильевич меняет профессию'],['Новосельцев','Служебный роман']],a:0},
+ {t:'Украл, выпил, в тюрьму. Романтика!',h:'Косой',f:'Джентльмены удачи',v:'r3/k7.mp4',o:[['Василий Алибабаевич','Джентльмены удачи'],['Косой','Джентльмены удачи'],['Афоня','Афоня']],a:1}
 ];
 const EXPL=[
  {t:'Какая гадость эта ваша заливная рыба.',m:0,h:'Ипполит',f:'Ирония судьбы'},
@@ -287,16 +290,16 @@ const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.c
   box.onclick=()=>fwd();const h=document.createElement('button');h.className='back';h.textContent='◀  В МЕНЮ';h.onclick=e=>{e.stopPropagation();show(1)};box.appendChild(h);
   const eb=document.createElement('button');eb.className='eb';eb.textContent='✎ Реплики';eb.onclick=e=>{e.stopPropagation();openEd(s)};box.appendChild(eb);
   const ed=document.createElement('div');ed.className='ed';ed.onclick=e=>e.stopPropagation();box.appendChild(ed);s.ed=ed}
- else if(s.cit){s.bg=BG;box.appendChild(Object.assign(document.createElement('div'),{className:'ovr'}));const x=s.cit;box.insertAdjacentHTML('beforeend','<div class="ct"><div class="ctk">Кто это сказал?</div><div class="ctp"></div><div class="cto"></div><div class="cta"><b></b><i></i></div></div>');
+ else if(s.cit){s.bg=BG;box.appendChild(Object.assign(document.createElement('div'),{className:'ovr'}));const x=s.cit;box.insertAdjacentHTML('beforeend','<div class="ct"><div class="ctk">Кто это сказал?</div><div class="ctp"></div><div class="cto"></div><div class="cta"><b></b><i></i></div></div><div class="ctv"><video playsinline preload="none" poster="'+(x.v?x.v.replace('.mp4','.jpg'):'')+'" src="'+(x.v||'')+'"></video></div>');
   s.box=box;s.step=0;const ph=box.querySelector('.ctp'),oo=box.querySelector('.cto'),aa=box.querySelector('.cta');
   ph.textContent='\u00ab'+x.t+'\u00bb';
   oo.innerHTML=x.o.map((o,i)=>'<div class="cop" data-i="'+i+'"><b>'+'АБВ'[i]+'</b><span>'+o[0]+'<em>'+o[1]+'</em></span></div>').join('');
   aa.querySelector('b').textContent=x.h;aa.querySelector('i').textContent=x.f;
   const hint=document.createElement('button');hint.className='hintb';hint.textContent='Подсказка: варианты';box.appendChild(hint);
-  const ctw=box.querySelector('.ct');s.set=(n)=>{s.step=n;ctw.classList.toggle('s1',n>=1);ctw.classList.toggle('s2',n>=2);if(n>=1)hint.style.display='none';if(n>=2)[...oo.children].forEach((c,i)=>c.classList.toggle('ok',i===x.a))};
+  const ctw=box.querySelector('.ct');s.vid=box.querySelector('.ctv video');s.set=(n)=>{s.step=n;ctw.classList.toggle('s1',n>=1);ctw.classList.toggle('s2',n>=2);if(n>=1)hint.style.display='none';if(n>=2)[...oo.children].forEach((c,i)=>c.classList.toggle('ok',i===x.a));if(n>=3&&s.vid){box.classList.add('v');s.vid.play().catch(()=>{})}};
   hint.onclick=e=>{e.stopPropagation();s.set(1)};
-  box.onclick=()=>{if(s.step<2)s.set(2);else fwd()};
-  const h2=document.createElement('button');h2.className='back';h2.textContent='\u25c0  В МЕНЮ';h2.onclick=e=>{e.stopPropagation();show(1)};box.appendChild(h2)}
+  box.onclick=()=>{if(s.step<2)s.set(2);else if(s.step===2&&s.vid&&x.v)s.set(3);else fwd()};
+  const h2=document.createElement('button');h2.className='back';h2.textContent='\u25c0  В МЕНЮ';h2.onclick=e=>{e.stopPropagation();if(s.vid)s.vid.pause();show(1)};box.appendChild(h2)}
  else if(s.expl){s.bg=BG;box.appendChild(Object.assign(document.createElement('div'),{className:'ovr'}));const x=s.expl;box.insertAdjacentHTML('beforeend','<div class="ex"><div class="exm">'+(x.m?'Объяснить словами':'Показать без слов')+'</div><div class="exr">'+(x.m?'Называть слова из фразы нельзя':'Говорить нельзя, только жесты')+'</div><div class="exp"></div><div class="exh">Все отвернулись или закрыли глаза!<br><span>Фразу видит только тот, кто объясняет</span></div><div class="ext"><span>40</span></div><div class="exa"><b></b><i></i></div></div>');
   s.box=box;s.step=0;const pp=box.querySelector('.exp'),tt=box.querySelector('.ext span'),aa=box.querySelector('.exa');
   pp.textContent='\u00ab'+x.t+'\u00bb';aa.querySelector('b').textContent=x.h;aa.querySelector('i').textContent=x.f;
