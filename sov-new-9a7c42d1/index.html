@@ -102,50 +102,55 @@ button:focus-visible{outline:2px solid #f2b630}
 body.editing [contenteditable]{outline:2px dashed #F2B630;outline-offset:3px;cursor:text}body.editing .cd img{opacity:1!important;cursor:pointer}body.editing .cd .cb{display:none}body.editing .cl{opacity:1!important;visibility:visible!important;transform:none!important}body.editing .qo{opacity:1!important;pointer-events:auto!important}body.editing .qo .op{opacity:1!important;transform:none!important}body.editing .qo .op b{cursor:pointer}body.editing .qo .op.ok{border-color:#F2B630;box-shadow:0 0 0 4px #F2B630}
 .qpb{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2%;background:rgba(5,8,25,.35);cursor:pointer}.qpb.on{display:flex}.qpb div{width:clamp(60px,11vw,190px);height:clamp(60px,11vw,190px);border-radius:50%;background:rgba(217,65,43,.92);border:4px solid #FFF4DC;display:grid;place-items:center;font:700 clamp(28px,5vw,90px)/1 Jost,sans-serif;color:#FFF4DC;padding-left:.12em;box-shadow:0 8px 30px rgba(0,0,0,.5)}.qpb span{font:700 clamp(14px,2.2vw,38px) 'PT Sans Narrow',sans-serif;color:#FFF4DC;text-shadow:0 2px 8px rgba(0,0,0,.8);letter-spacing:.04em}.qo .op.sel{background:#F2B630;border-color:#FFF4DC;color:#1a1f4a}.qo .op.sel b{background:#1a1f4a;color:#F2B630}body:not(.editing) .qo.rev .op.ok{opacity:1;background:#2E9E5B;border-color:#FFF4DC;color:#fff;transform:scale(1.04)}body:not(.editing) .qo.rev .op.ok b{background:#fff;color:#2E9E5B}body:not(.editing) .qo.rev .op.bad{opacity:1;background:#B3261E;border-color:#FFF4DC;color:#fff}body:not(.editing) .qo.rev .op.bad b{background:#fff;color:#B3261E}.mc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6%;text-align:center;padding:0 12%;background:radial-gradient(ellipse at center,#1d2a6b 0%,#0b1030 75%)}.mtx{font:500 clamp(12px,1.5vw,26px)/1.35 Jost,sans-serif;color:#FFF4DC;max-width:80%}.mrow{display:flex;gap:2%;justify-content:center;align-items:center;width:100%}.mc button{font:700 clamp(13px,1.6vw,28px) 'PT Sans Narrow',sans-serif;color:#FFF4DC;background:#D9412B;border:3px solid #FFF4DC;border-radius:14px;padding:.5em 1.2em;cursor:pointer;min-height:0;height:auto}.mc button.ok{background:#2E9E5B}.mc button:disabled{opacity:.4;cursor:default}.mc .mtest{background:rgba(18,28,80,.9)}.msel{font:500 clamp(11px,1.2vw,20px) Jost,sans-serif;max-width:40%;padding:.5em;border-radius:10px;border:2px solid #FFF4DC;background:#121c50;color:#FFF4DC}.mlv{width:60%;height:clamp(10px,1.4vw,24px);border-radius:99px;background:rgba(255,244,220,.15);overflow:hidden;border:2px solid rgba(255,244,220,.5)}.mlv i{display:block;height:100%;width:0;background:#AEB8DD;transition:width .08s}.mst{font:500 clamp(11px,1.3vw,22px)/1.35 Jost,sans-serif;color:#F2B630;min-height:2.7em;max-width:80%}.lg{position:absolute;left:1.6%;top:2.5%;width:13%;aspect-ratio:1;background:url(logo.png) center/contain no-repeat;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));pointer-events:none}body:not(.editing) .ebs{display:none}
 .ct{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 8%;gap:2.4%;text-align:center}
-.ctk{font:600 clamp(10px,1.3vw,22px) Jost,sans-serif;letter-spacing:.16em;color:#F2B630;text-transform:uppercase}
-.ctp{font:500 clamp(16px,3vw,54px)/1.25 Jost,sans-serif;color:#FFF4DC;text-shadow:0 3px 12px rgba(0,0,0,.65);max-width:86%}
+.ctk{font:600 clamp(12px,1.7vw,29px) Jost,sans-serif;letter-spacing:.16em;color:#F2B630;text-transform:uppercase}
+.ctp{font:600 clamp(20px,4vw,74px)/1.2 Jost,sans-serif;color:#FFF4DC;text-shadow:0 3px 14px rgba(0,0,0,.7);max-width:92%}
 .cto{display:none;width:100%;max-width:70%;flex-direction:column;gap:1.6%}
 .ct.s1 .cto{display:flex}
 .cop{display:flex;align-items:center;gap:3%;background:rgba(10,14,40,.55);border:2px solid rgba(255,244,220,.35);border-radius:12px;padding:.7em 1.1em;text-align:left;transition:all .25s}
-.cop b{font:700 clamp(12px,1.6vw,26px) Jost,sans-serif;color:#F2B630;min-width:1.4em}
-.cop span{font:500 clamp(11px,1.5vw,25px) Jost,sans-serif;color:#FFF4DC;display:flex;flex-direction:column}
-.cop em{font:400 clamp(9px,1.1vw,18px) Jost,sans-serif;font-style:normal;color:rgba(255,244,220,.62)}
+.cop b{font:700 clamp(15px,2.2vw,38px) Jost,sans-serif;color:#F2B630;min-width:1.4em}
+.cop span{font:600 clamp(14px,2.1vw,36px) Jost,sans-serif;color:#FFF4DC;display:flex;flex-direction:column}
+.cop em{font:400 clamp(11px,1.5vw,25px) Jost,sans-serif;font-style:normal;color:rgba(255,244,220,.62)}
 .ct.s2 .cop{opacity:.35}
 .ct.s2 .cop.ok{opacity:1;border-color:#F2B630;background:rgba(242,182,48,.18)}
 .cta{display:none;flex-direction:column;gap:.3em;margin-top:1%}
 .ct.s2 .cta{display:flex}
-.ct.s2 .ctp{font-size:clamp(13px,2.2vw,38px)}
-.cta b{font:700 clamp(14px,2.2vw,40px) Jost,sans-serif;color:#F2B630}
-.cta i{font:400 clamp(10px,1.4vw,24px) Jost,sans-serif;font-style:normal;color:#FFF4DC;letter-spacing:.06em}
+.ct.s2 .ctp{font-size:clamp(16px,2.8vw,50px)}
+.cta b{font:700 clamp(18px,3vw,54px) Jost,sans-serif;color:#F2B630}
+.cta i{font:400 clamp(13px,1.9vw,33px) Jost,sans-serif;font-style:normal;color:#FFF4DC;letter-spacing:.06em}
 .ex{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 8%;gap:2%;text-align:center}
-.exm{font:700 clamp(12px,1.8vw,30px) Jost,sans-serif;letter-spacing:.14em;color:#F2B630;text-transform:uppercase}
-.exr{font:400 clamp(9px,1.2vw,20px) Jost,sans-serif;color:rgba(255,244,220,.7)}
-.exp{font:500 clamp(16px,3vw,54px)/1.25 Jost,sans-serif;color:#FFF4DC;text-shadow:0 3px 12px rgba(0,0,0,.65);max-width:88%;margin-top:1.5%}
-.exh{font:400 clamp(9px,1.2vw,20px) Jost,sans-serif;color:rgba(255,244,220,.55);margin-top:.6%}
+.exm{font:700 clamp(15px,2.5vw,44px) Jost,sans-serif;letter-spacing:.14em;color:#F2B630;text-transform:uppercase}
+.exr{font:400 clamp(12px,1.6vw,28px) Jost,sans-serif;color:rgba(255,244,220,.7)}
+.exp{font:600 clamp(20px,4vw,74px)/1.2 Jost,sans-serif;color:#FFF4DC;text-shadow:0 3px 14px rgba(0,0,0,.7);max-width:92%;margin-top:1%}
+.exh{font:700 clamp(14px,2.2vw,38px)/1.25 Jost,sans-serif;color:#F2B630;margin-top:1.2%;background:rgba(10,14,40,.5);border:2px solid rgba(242,182,48,.5);border-radius:14px;padding:.5em 1em}
+.exh span{display:block;font:400 clamp(10px,1.4vw,24px) Jost,sans-serif;color:rgba(255,244,220,.8);margin-top:.25em}
 .ex.s1 .exp,.ex.s1 .exh{display:none}
 .ext{display:none;font:700 clamp(30px,8vw,150px) Jost,sans-serif;color:#F2B630;text-shadow:0 4px 18px rgba(0,0,0,.6)}
 .ex.s1 .ext{display:block}
 .ex.s2 .ext{display:none}
-.ex.s2 .exp{display:block;font-size:clamp(14px,2.4vw,42px)}
+.ex.s2 .exp{display:block;font-size:clamp(17px,3vw,54px)}
 .exa{display:none;flex-direction:column;gap:.25em;margin-top:1%}
 .ex.s2 .exa{display:flex}
-.exa b{font:700 clamp(13px,2vw,34px) Jost,sans-serif;color:#F2B630}
-.exa i{font:400 clamp(10px,1.3vw,22px) Jost,sans-serif;font-style:normal;color:#FFF4DC}
+.exa b{font:700 clamp(17px,2.8vw,50px) Jost,sans-serif;color:#F2B630}
+.exa i{font:400 clamp(13px,1.8vw,31px) Jost,sans-serif;font-style:normal;color:#FFF4DC}
 .p2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.6%;text-align:center;padding:0 10%}
 .p2a{font:600 clamp(10px,1.4vw,24px) Jost,sans-serif;letter-spacing:.18em;color:#F2B630;text-transform:uppercase}
 .p2b{font:700 clamp(22px,5vw,90px) Jost,sans-serif;color:#FFF4DC;letter-spacing:.02em}
-.p2c{font:400 clamp(10px,1.5vw,26px)/1.4 Jost,sans-serif;color:rgba(255,244,220,.8);max-width:70%}
+.p2c{font:400 clamp(13px,1.9vw,33px)/1.35 Jost,sans-serif;color:rgba(255,244,220,.8);max-width:70%}
 .pz{position:absolute;inset:0;display:flex;align-items:center;gap:4%;padding:6% 7%}
 .pzi{flex:1 1 52%;align-self:stretch;background:#000 center/cover no-repeat;border:3px solid #FFF4DC;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .pzt{flex:1 1 42%;display:flex;flex-direction:column;gap:3%}
-.pzn{font:700 clamp(16px,3vw,52px) Jost,sans-serif;color:#FFF4DC}
-.pzc{font:600 clamp(10px,1.3vw,22px) Jost,sans-serif;letter-spacing:.12em;color:#F2B630;text-transform:uppercase}
-.pzd{font:400 clamp(11px,1.6vw,28px)/1.35 Jost,sans-serif;color:rgba(255,244,220,.85)}
+.pzn{font:700 clamp(19px,3.5vw,62px) Jost,sans-serif;color:#FFF4DC}
+.pzc{font:600 clamp(12px,1.6vw,28px) Jost,sans-serif;letter-spacing:.12em;color:#F2B630;text-transform:uppercase}
+.pzd{font:400 clamp(13px,2vw,35px)/1.3 Jost,sans-serif;color:rgba(255,244,220,.85)}
 .pzs{font:400 clamp(9px,1.1vw,18px) Jost,sans-serif;color:rgba(255,244,220,.45);margin-top:auto}
-.hintb{position:absolute;right:3.5%;bottom:5%;background:rgba(18,28,80,.85);border:2px solid #FFF4DC;border-radius:10px;color:#FFF4DC;font:600 clamp(10px,1.3vw,19px) Jost,sans-serif;letter-spacing:.08em;padding:.55em 1.3em;cursor:pointer;z-index:4}
+.hintb{position:absolute;right:3.5%;bottom:5%;background:rgba(18,28,80,.85);border:2px solid #FFF4DC;border-radius:10px;color:#FFF4DC;font:600 clamp(12px,1.6vw,26px) Jost,sans-serif;letter-spacing:.08em;padding:.55em 1.3em;cursor:pointer;z-index:4}
 .hintb:hover{background:rgba(242,182,48,.25)}
 .phb{position:absolute;left:2%;right:auto;bottom:3%;transform:none;margin:0;background:rgba(18,28,80,.9);font-size:clamp(9px,1.1vw,18px);padding:.3em .8em;border-width:2px;box-shadow:0 3px 8px rgba(0,0,0,.45);z-index:6}
 .phb:hover{background:#D9412B}
+.pick{position:absolute;left:12%;right:12%;bottom:9%;display:flex;gap:4%;z-index:5}
+.pick button{flex:1;background:rgba(18,28,80,.88);border:3px solid #FFF4DC;border-radius:16px;color:#FFF4DC;font:700 clamp(13px,2vw,34px) Jost,sans-serif;padding:.7em .4em;cursor:pointer;display:flex;flex-direction:column;gap:.25em;transition:background .2s,transform .15s}
+.pick button span{font:400 clamp(10px,1.5vw,26px) Jost,sans-serif;color:#F2B630}
+.pick button:hover{background:#D9412B;transform:translateY(-2px)}
 </style><style id="ovnav">
 #bar{display:none!important}
 .onv{position:absolute;z-index:45;border:0;border-radius:50%;width:clamp(30px,3.2vw,48px);height:clamp(30px,3.2vw,48px);min-height:0;padding:0;background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);font:600 clamp(13px,1.4vw,20px)/1 system-ui,sans-serif;cursor:pointer;opacity:.45;transition:opacity .2s;display:flex;align-items:center;justify-content:center}
@@ -292,14 +297,13 @@ const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.c
   hint.onclick=e=>{e.stopPropagation();s.set(1)};
   box.onclick=()=>{if(s.step<2)s.set(2);else fwd()};
   const h2=document.createElement('button');h2.className='back';h2.textContent='\u25c0  В МЕНЮ';h2.onclick=e=>{e.stopPropagation();show(1)};box.appendChild(h2)}
- else if(s.expl){s.bg=BG;box.appendChild(Object.assign(document.createElement('div'),{className:'ovr'}));const x=s.expl;box.insertAdjacentHTML('beforeend','<div class="ex"><div class="exm">'+(x.m?'Объяснить словами':'Показать без слов')+'</div><div class="exr">'+(x.m?'Называть слова из фразы нельзя':'Говорить нельзя, только жесты')+'</div><div class="exp"></div><div class="exh">Все закрыли глаза, фразу видит только тот, кто объясняет</div><div class="ext"><span>40</span></div><div class="exa"><b></b><i></i></div></div>');
+ else if(s.expl){s.bg=BG;box.appendChild(Object.assign(document.createElement('div'),{className:'ovr'}));const x=s.expl;box.insertAdjacentHTML('beforeend','<div class="ex"><div class="exm">'+(x.m?'Объяснить словами':'Показать без слов')+'</div><div class="exr">'+(x.m?'Называть слова из фразы нельзя':'Говорить нельзя, только жесты')+'</div><div class="exp"></div><div class="exh">Все отвернулись или закрыли глаза!<br><span>Фразу видит только тот, кто объясняет</span></div><div class="ext"><span>40</span></div><div class="exa"><b></b><i></i></div></div>');
   s.box=box;s.step=0;const pp=box.querySelector('.exp'),tt=box.querySelector('.ext span'),aa=box.querySelector('.exa');
   pp.textContent='\u00ab'+x.t+'\u00bb';aa.querySelector('b').textContent=x.h;aa.querySelector('i').textContent=x.f;
-  let tmr=0,left=40;
+  let tmr=0,left=40;const st=document.createElement('button');st.className='hintb';st.textContent='Спрятать фразу и запустить таймер';box.appendChild(st);
   const exw=box.querySelector('.ex');const go=()=>{exw.classList.add('s1');left=40;tt.textContent=left;clearInterval(tmr);tmr=setInterval(()=>{left--;tt.textContent=left;if(left<=0){clearInterval(tmr);exw.classList.add('s2')}},1000)};
-  const st=document.createElement('button');st.className='hintb';st.textContent='Спрятать фразу и запустить таймер';box.appendChild(st);
   st.onclick=e=>{e.stopPropagation();st.style.display='none';s.step=1;go()};
-  box.onclick=()=>{if(s.step===0)return;if(!exw.classList.contains('s2')){clearInterval(tmr);exw.classList.add('s2')}else fwd()};
+  box.onclick=()=>{if(s.step===0){st.style.display='none';s.step=1;go();return}if(!exw.classList.contains('s2')){clearInterval(tmr);exw.classList.add('s2')}else fwd()};
   s.stop=()=>clearInterval(tmr);
   const h2=document.createElement('button');h2.className='back';h2.textContent='\u25c0  В МЕНЮ';h2.onclick=e=>{e.stopPropagation();clearInterval(tmr);show(1)};box.appendChild(h2)}
  else if(s.part2){s.bg=BG;box.appendChild(Object.assign(document.createElement('div'),{className:'ovr'}));box.insertAdjacentHTML('beforeend','<div class="p2"><div class="p2a">Часть вторая</div><div class="p2b">ОБЪЯСНИ ФРАЗУ</div><div class="p2c">Семь фраз. Одни показываем без слов, другие объясняем словами, не называя слов из самой фразы. Что именно выпало, написано на экране.</div></div>');
@@ -318,7 +322,7 @@ const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.c
    const g=document.createElement('div');g.className='btns';S.forEach((r,j)=>{if(!r.rn)return;const b=document.createElement('button');b.className='rb';b.style.backgroundImage='url(r'+r.rn+'.png)';b.setAttribute('aria-label',r.r[0]+'. '+r.r[1]);b.onclick=()=>show(j);g.appendChild(b)});box.appendChild(g);const pb=document.createElement('button');pb.className='ogb phb';pb.textContent='\uD83D\uDCF8  Небанальные фотки';pb.onclick=e=>{e.stopPropagation();const j=S.findIndex(x=>x.ph);if(j>0)show(j)};box.appendChild(pb);const ob=document.createElement('button');ob.className='ogb ogm';ob.textContent='Слово товарищу Огурцову  ▶';ob.onclick=e=>{e.stopPropagation();show(S.findIndex(x=>x.fin))};box.appendChild(ob)}
   else if(s.film){const f=s.film;const w=document.createElement('div');w.className='fw';w.innerHTML=f.c.map((src,i)=>'<div class="cw"><div class="cd cd'+i+'"><div class="cb">?</div><img alt="'+f.l[i]+'" src="'+src+'"></div><div class="cl" data-fi="'+FILMS1.indexOf(f)+'" data-li="'+i+'">'+f.l[i]+'</div></div>').join('');box.appendChild(w);const an=document.createElement('div');an.className='ans';an.innerHTML=(f.v?'<video playsinline preload="none" src="'+f.v+'"></video>':'<img alt="" src="'+f.a+'">')+'<div class="at" role="img"></div>';an.lastChild.style.backgroundImage='url('+f.t+')';an.lastChild.setAttribute('aria-label',f.name);box.appendChild(an);s.step=0;s.box=box;s.clip=an.querySelector('video');w.querySelectorAll('.cw').forEach((c,i)=>c.onclick=e=>{e.stopPropagation();if(document.body.classList.contains('editing')){if(e.target.tagName==='IMG')pickImg(FILMS1.indexOf(f),i,e.target);return}if(s.step<4&&!(s.ord||[]).includes(i)){(s.ord=s.ord||[]).push(i);setStep(s,s.ord.length)}else fwd()});an.style.pointerEvents='';an.onclick=()=>fwd();
    const h=document.createElement('button');h.className='back';h.textContent='◀  В МЕНЮ';h.onclick=()=>show(1);box.appendChild(h)}
-  else{const c=document.createElement('div');c.className='rc';c.innerHTML='<div class="ri" role="img"></div>';c.children[0].style.backgroundImage='url(r'+s.rn+'.png)';c.children[0].setAttribute('aria-label',s.r[0]+'. '+s.r[1]);c.style.cursor='pointer';c.onclick=()=>fwd();box.appendChild(c);
+  else{const c=document.createElement('div');c.className='rc';c.innerHTML='<div class="ri" role="img"></div>';c.children[0].style.backgroundImage='url(r'+s.rn+'.png)';c.children[0].setAttribute('aria-label',s.r[0]+'. '+s.r[1]);c.style.cursor='pointer';c.onclick=()=>fwd();box.appendChild(c);if(s.rn===3){const pk=document.createElement('div');pk.className='pick';pk.innerHTML='<button data-p="1">Часть 1<span>Кто это сказал</span></button><button data-p="2">Часть 2<span>Объясни фразу</span></button>';pk.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const j=b.dataset.p==='1'?S.findIndex(x=>x.cit):S.findIndex(x=>x.part2);if(j>0)show(j)};box.appendChild(pk);c.onclick=e=>{e.stopPropagation()}}
    const h=document.createElement('button');h.className='back';h.textContent='◀  В МЕНЮ';h.onclick=()=>show(1);box.appendChild(h)}}
  F.appendChild(box);return box});
 S.forEach((s,i)=>{if(!s.dub)return;const b=document.createElement('button');b.className='skip';b.textContent='пропустить сцену ▸';b.onclick=e=>{e.stopPropagation();show(i+1<S.length?i+1:1)};layers[i].appendChild(b)});
