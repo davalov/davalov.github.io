@@ -274,7 +274,7 @@ let MV=1;try{const x=localStorage.getItem('music_vol');if(x!==null&&!isNaN(+x))M
 // одно фоновое видео на все слайды (раньше качалось заново для каждого)
 const BG=document.createElement('video');BG.src='menu_bg.mp4';BG.muted=true;BG.loop=true;BG.playsInline=true;BG.autoplay=false;BG.preload='auto';BG.style.visibility='hidden';F.appendChild(BG);
 const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.cssText='position:absolute;inset:0;visibility:hidden';
- if(s.v){const v=document.createElement('video');v.src=s.v;v.muted=true;v.playsInline=true;v.preload='auto';box.appendChild(v);v.onended=()=>{if(k===idx)show(idx+1)};s.el=v}
+ if(s.v){const v=document.createElement('video');v.src=s.v;v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('poster',s.v.replace('.mp4','.jpg'));v.style.cssText='width:100%;height:100%;object-fit:cover';box.appendChild(v);v.onended=()=>{if(k===idx)show(idx+1)};s.el=v}
  else if(s.fin){box.innerHTML='<div class="dv" style="background-image:url(fin/og.jpg)"><video playsinline preload="none" src="'+s.fin+'"></video></div>';s.box=box;s.clip=box.querySelector('video');
   box.onclick=()=>show(1);const h=document.createElement('button');h.className='back';h.textContent='◀  В МЕНЮ';h.onclick=e=>{e.stopPropagation();show(1)};box.appendChild(h)}
  else if(s.song){const d=s.song;box.innerHTML='<div class="dv" style="background-image:url('+d.v.replace('.mp4','.jpg')+')"><video playsinline preload="none" src="'+d.v+'"></video></div><div class="tk"></div><div class="nxt"></div><div class="ly"><div class="c"></div><div class="n"></div></div><div class="ps">❚❚</div><div class="dc"></div>';
