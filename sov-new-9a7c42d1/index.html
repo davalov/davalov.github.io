@@ -308,10 +308,10 @@ const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.c
   oo.innerHTML=x.o.map((o,i)=>'<div class="cop" data-i="'+i+'"><b>'+'АБВ'[i]+'</b><span>'+o[0]+'<em>'+o[1]+'</em></span></div>').join('');
   aa.querySelector('b').textContent=x.h;aa.querySelector('i').textContent=x.f;
   const hint=document.createElement('button');hint.className='hintb';hint.textContent='Подсказка: варианты';box.appendChild(hint);
-  const ctw=box.querySelector('.ct');s.vid=box.querySelector('.ctv video');s.set=(n)=>{s.step=n;ctw.classList.toggle('s1',n>=1);ctw.classList.toggle('s2',n>=2);if(n>=1)hint.style.display='none';if(n>=2)[...oo.children].forEach((c,i)=>c.classList.toggle('ok',i===x.a));if(n>=3&&s.vid){box.classList.add('v');s.vid.play().catch(()=>{})}};
-  hint.onclick=e=>{e.stopPropagation();s.set(1)};
-  box.onclick=()=>{if(s.step<2)s.set(2);else if(s.step===2&&s.vid&&x.v)s.set(3);else fwd()};
-  const h2=document.createElement('button');h2.className='back';h2.textContent='\u25c0  В МЕНЮ';h2.onclick=e=>{e.stopPropagation();if(s.vid)s.vid.pause();show(1)};box.appendChild(h2)}
+  const ctw=box.querySelector('.ct');s.clip=box.querySelector('.ctv video');s.set=(n)=>{s.step=n;ctw.classList.toggle('s1',n>=1);ctw.classList.toggle('s2',n>=2);if(n>=1)hint.style.display='none';if(n>=2)[...oo.children].forEach((c,i)=>c.classList.toggle('ok',i===x.a));if(n>=3&&s.clip){box.classList.add('v');fadeMusic(0);s.clip.currentTime=0;s.clip.play().catch(()=>{})}else{box.classList.remove('v')}};
+  s.onshow=()=>{hint.style.display='';s.set(0);fadeMusic(1)};hint.onclick=e=>{e.stopPropagation();s.set(1)};
+  box.onclick=()=>{if(s.step<2)s.set(2);else if(s.step===2&&s.clip&&x.v)s.set(3);else fwd()};
+  const h2=document.createElement('button');h2.className='back';h2.textContent='\u25c0  В МЕНЮ';h2.onclick=e=>{e.stopPropagation();if(s.clip)s.clip.pause();show(1)};box.appendChild(h2)}
  else if(s.expl){s.bg=BG;box.appendChild(Object.assign(document.createElement('div'),{className:'ovr'}));const x=s.expl;
   box.insertAdjacentHTML('beforeend','<div class="ex"><div class="exm">'+(x.m?'Объяснить словами':'Показать без слов')+'</div><div class="exr">'+(x.m?'Называть слова из фразы нельзя':'Говорить нельзя, только жесты')+'</div><div class="exh">Все отвернулись или закрыли глаза!<span>Фразу сейчас увидит только тот, кто объясняет</span></div><div class="exp"></div><div class="ext"><span>40</span></div><div class="exa"><b></b><i></i></div></div>');
   const exw=box.querySelector('.ex'),pp=box.querySelector('.exp'),tt=box.querySelector('.ext span'),aa=box.querySelector('.exa');
@@ -327,6 +327,7 @@ const layers=S.map((s,idx)=>{const box=document.createElement('div');box.style.c
   const go=n=>{s.step=n;paint();clearInterval(tmr);
    if(n===2){left=40;tt.textContent=left;tmr=setInterval(()=>{left--;tt.textContent=left;if(left<=0){clearInterval(tmr);go(3)}},1000)}};
   paint();
+  s.onshow=()=>{clearInterval(tmr);s.step=0;paint()};
   btn.onclick=e=>{e.stopPropagation();if(s.step<3)go(s.step+1);else{clearInterval(tmr);fwd()}};
   box.onclick=()=>{if(s.step<3)go(s.step+1);else{clearInterval(tmr);fwd()}};
   s.stop=()=>clearInterval(tmr);
